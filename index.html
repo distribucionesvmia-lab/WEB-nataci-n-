@@ -962,6 +962,8 @@ footer{margin-top:60px;padding:40px 22px;background:#082646}
 tr.realizadas td{font-weight:400;color:var(--suave);font-style:italic;font-size:.84rem;padding-top:2px}
 tr.realizadas td:first-child{padding-left:18px}
 tr.realizadas small{display:block;font-style:normal;font-size:.72rem;color:#8a97a8;margin-top:2px}
+
+.detalle-error{display:block;margin-top:8px;font-weight:500;font-size:.74rem;line-height:1.4;opacity:.85;word-break:break-word}
 </style>
 </head>
 <body>
@@ -1285,8 +1287,19 @@ function guardarLocal(l){ try{ localStorage.setItem("cpc_inscritos",JSON.stringi
 async function cargar(){
   if(demo){ todos = leerLocal(); }
   else{
-    try{ todos = await (await fetch(CONFIG.ENDPOINT)).json(); }
-    catch(e){ todos = []; mostrar("No se ha podido cargar la lista de inscritos. Recarga la página en un rato.","err"); }
+    try{
+      const t = await (await fetch(CONFIG.ENDPOINT)).text();
+      try{ todos = JSON.parse(t); }
+      catch(_){ throw new Error("Google no ha devuelto la lista, sino esto: "+t.replace(/<(script|style)[\s\S]*?<\/\1>/gi," ").replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim().slice(0,220)); }
+      if(!Array.isArray(todos)) throw new Error("Respuesta inesperada de Google: "+JSON.stringify(todos).slice(0,160));
+    }
+    catch(e){
+      todos = [];
+      mostrar("No se ha podido cargar la lista de inscritos. Recarga la página en un rato.","err");
+      const d = document.createElement("small"); d.className = "detalle-error";
+      d.textContent = "Detalle técnico: "+(e && e.message ? e.message : e)+(/fetch|load|network/i.test(String(e&&e.message)) ? " (la dirección del script no responde o no es pública)" : "");
+      $("msg").appendChild(d);
+    }
   }
   inscritos = todos.filter(p=>!p.espera);
   espera = todos.filter(p=>p.espera);
