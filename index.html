@@ -967,6 +967,12 @@ tr.realizadas small{display:block;font-style:normal;font-size:.72rem;color:#8a97
 
 tr.especie td small{display:block;font-weight:400;font-size:.74rem;color:var(--suave);margin-top:2px}
 tr.especie td:last-child{font-weight:600;font-size:.8rem;color:var(--suave);white-space:nowrap}
+
+/* Equipo amarillo (Voz Esponja): el texto va en tono oscuro para que se lea sobre el amarillo */
+.equipo.amarillo{--tc:#f5c400}
+.equipo.amarillo h3{color:#7a5a00}
+.equipo.amarillo .unir:not(.soy){color:#3d2f00}
+.equipo.amarillo .estado{color:#6b5000}
 </style>
 </head>
 <body>
@@ -1350,6 +1356,8 @@ function el(tag,cls,txt){ const e=document.createElement(tag); if(cls) e.classNa
 
 /* Cada equipo tiene su color, fijo según su número: se ve igual para todo el mundo */
 const COLORES = ["#1a6fc0","#d6336c","#2f9e44","#7048e8","#0c8599","#e03131","#f08c00","#364fc7","#66a80f","#ae3ec9","#1098ad","#9c6644","#087f5b","#a61e4d","#495057","#5c940d"];
+/* Equipos con color fijo elegido por la organización: "Voz Esponja" va en amarillo */
+const esAmarillo = nombre => /esponja/.test(String(nombre||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase());
 const colorEquipo = id => COLORES[((Number(id)||1)-1) % COLORES.length];
 
 function pintar(){
@@ -1361,7 +1369,9 @@ function pintar(){
   if(!total) lista.appendChild(el("p","vacio","Aún no hay nadie. ¡Sé la primera persona en apuntarte!"));
   eq.forEach(e=>{
     const n = e.miembros.length, c = el("div","equipo"), h = el("header");
-    c.style.setProperty("--tc", colorEquipo(e.id));
+    const amarillo = esAmarillo(e.nombre);
+    c.style.setProperty("--tc", amarillo ? "#f5c400" : colorEquipo(e.id));
+    if(amarillo) c.classList.add("amarillo");
     const t = el("h3",null,"Equipo "+(e.nombre||e.id));
     let st;
     if(n>=CONFIG.MAX_EQUIPO) st = el("span","estado lleno","Completo");
