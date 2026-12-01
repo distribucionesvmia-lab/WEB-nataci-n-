@@ -1100,6 +1100,13 @@ tr.especie td:last-child{font-weight:600;font-size:.8rem;color:var(--suave);whit
 .pool{--H:430px}
 @media (min-width:760px){.pool{--H:520px}}
 @media (max-width:420px){.pool{--H:420px}}
+
+/* Los números de calle 1 a 6, en grande (los de 7 a 10, más pequeños) */
+.lane-txt .num{font-size:3rem}
+.lane.doble .seg .lane-txt .num.gr{font-size:2.5rem;line-height:.95}
+.lane.doble .seg .lane-txt .num:not(.gr){font-size:1.1rem}
+@media (min-width:760px){.lane.doble .seg .lane-txt .num.gr{font-size:3.4rem}.lane.doble .seg .lane-txt .num:not(.gr){font-size:1.5rem}.lane-txt .num{font-size:3.6rem}}
+@media (max-width:420px){.lane-txt .num{font-size:2.6rem}}
 </style>
 </head>
 <body>
@@ -1846,7 +1853,7 @@ function pintarPiscina(eq){
       else b.append(el("b",null,"Libre"));
       return b;
     };
-    const rotulo = n => { const tx = el("div","lane-txt"); tx.append(el("span","cal","CALLE"), el("span","num",String(n))); return tx; };
+    const rotulo = n => { const tx = el("div","lane-txt"); tx.append(el("span","cal","CALLE"), el("span","num"+(n<=NUM_CALLES?" gr":""),String(n))); return tx; };
     let lane;
     if(otra){
       // calle compartida: dos tramos uno detrás de otro en vertical (calle 1 → equipo 1, y más abajo el equipo 7)
