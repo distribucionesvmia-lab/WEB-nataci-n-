@@ -1076,27 +1076,30 @@ tr.especie td:last-child{font-weight:600;font-size:.8rem;color:var(--suave);whit
 #inscripcion .buscan-card .btn.soy{background:#0c3563;box-shadow:none!important}
 @media (hover:hover){#inscripcion .buscan-card .btn.soy:hover{background:#1a4f8a}}
 
-/* Calle compartida: dos tramos en vertical, cada uno con su equipo (o en gris si aún no hay equipo) */
-.lane.doble{display:flex;flex-direction:column;background:none}
-.lane.doble .seg{--tc:#9fb3c8;--blk:60px;position:relative;flex:1;overflow:hidden;
-  background:linear-gradient(180deg,color-mix(in srgb,var(--tc) 85%,#fff) 0%,color-mix(in srgb,var(--tc) 40%,#fff) 40%,color-mix(in srgb,var(--tc) 12%,#fff) 100%)}
-.lane.doble .seg+.seg{border-top:3px solid #fff}
-.lane.doble .seg.libre{background:linear-gradient(180deg,#d5dfe9 0%,#e9f0f6 60%,#f4f8fb 100%)}
+/* Calle compartida: dos tiras una al lado de la otra, cada una a lo largo de TODA la calle */
+.lane.doble{display:flex;flex-direction:row;background:none}
+.lane.doble .seg{--tc:#9fb3c8;--blk:118px;position:relative;flex:1;min-width:0;overflow:hidden;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--tc) 85%,#fff) 0%,color-mix(in srgb,var(--tc) 52%,#fff) 38%,color-mix(in srgb,var(--tc) 18%,#fff) 74%,#f6fbff 100%)}
+.lane.doble .seg+.seg{border-left:2px solid #fff}
+.lane.doble .seg.libre{background:linear-gradient(180deg,#d5dfe9 0%,#e9f0f6 60%,#f6fbff 100%)}
+.lane.doble .seg .lane-eq{left:0!important;right:0;padding:5px 1px;gap:3px}
 .lane.doble .seg.libre .lane-eq{background:#b9c7d6;color:#fff;box-shadow:none}
 .lane.doble .seg.claro .lane-eq{color:#1c1500}
-.lane.doble .seg .lane-eq b{font-size:.7rem}
-.lane.doble .seg .lane-eq small{font-size:.6rem}
-.lane.doble .seg .lane-txt{top:calc(var(--blk) + 8px)!important;gap:4px}
-.lane.doble .seg.s1 .lane-txt{top:calc(var(--blk) + 34px)!important}
-.lane.doble .seg .lane-txt .cal{font-size:.8rem;letter-spacing:.02em}
-.lane.doble .seg .lane-txt .num{font-size:1.7rem}
+/* el nombre va en vertical dentro de la tira estrecha */
+.lane.doble .seg .lane-eq b{flex:1;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;transform:rotate(180deg);font-size:.66rem;line-height:1;letter-spacing:0;max-height:92px;overflow:hidden}
+.lane.doble .seg .lane-eq b .largo{display:none!important}
+.lane.doble .seg .lane-eq b .corto{display:block!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-height:92px}
+.lane.doble .seg .lane-eq small{font-size:.5rem;letter-spacing:0;white-space:nowrap}
+.lane.doble .seg .lane-txt{left:0!important;right:0;top:calc(var(--blk) + 36px)!important;gap:4px}
+.lane.doble .seg .lane-txt .cal{font-size:.72rem;letter-spacing:.02em}
+.lane.doble .seg .lane-txt .num{font-size:1.25rem}
 .lane.doble .seg.libre .lane-txt{opacity:.45}
-.lane+.lane.doble .seg .lane-eq,.lane+.lane.doble .seg .lane-txt,.lane+.lane.doble .seg .tramp{left:3px}
+.lane.doble .tramp{left:0!important;right:0;top:calc(118px + 8px);z-index:4}
 .lane.doble::before{z-index:5}
-@media (min-width:760px){.lane.doble .seg{--blk:64px}.lane.doble .seg .lane-eq b{font-size:.82rem}.lane.doble .seg .lane-txt .cal{font-size:.95rem}.lane.doble .seg .lane-txt .num{font-size:2rem}}
-.pool{--H:480px}
-@media (min-width:760px){.pool{--H:560px}}
-@media (max-width:420px){.pool{--H:470px}}
+@media (min-width:760px){.lane.doble .seg{--blk:124px}.lane.doble .tramp{top:132px}.lane.doble .seg .lane-eq b{font-size:.84rem;max-height:98px}.lane.doble .seg .lane-eq b .corto{max-height:98px}.lane.doble .seg .lane-txt .cal{font-size:.9rem}.lane.doble .seg .lane-txt .num{font-size:1.7rem}}
+.pool{--H:430px}
+@media (min-width:760px){.pool{--H:520px}}
+@media (max-width:420px){.pool{--H:420px}}
 </style>
 </head>
 <body>
@@ -1851,9 +1854,10 @@ function pintarPiscina(eq){
       [c,otra].forEach((n,k)=>{
         const x = porSlot.get(n), seg = el("div","seg"+(k?"":" s1")+(x?"":" libre"));
         if(x){ const col = colDe(x); seg.style.setProperty("--tc",col); if(esClaro(col)) seg.classList.add("claro"); }
-        seg.append(caja(x)); if(!k) seg.appendChild(trampolin()); seg.appendChild(rotulo(n));
+        seg.append(caja(x), rotulo(n));
         lane.appendChild(seg);
       });
+      lane.appendChild(trampolin());
     }else{
       const x = porSlot.get(c); lane = el("div","lane"+(x?"":" libre"));
       if(x){ const col = colDe(x); lane.style.setProperty("--tc",col); if(esClaro(col)) lane.classList.add("claro"); }
