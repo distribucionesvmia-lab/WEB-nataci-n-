@@ -1335,6 +1335,14 @@ tr.especie td:last-child{font-weight:600;font-size:.8rem;color:var(--suave);whit
     linear-gradient(#fff,#fff) top/100% 48px no-repeat,
     linear-gradient(#fff,#fff) bottom/100% 48px no-repeat,
     repeating-linear-gradient(180deg,#d3262f 0 9px,#fff 9px 10px,#1a6fc0 10px 19px,#fff 19px 20px)!important}
+
+/* La raya negra continúa por el otro extremo: acaba en una T a la misma distancia del borde que la de abajo.
+   Por donde pasa el color y el nombre del equipo va "por debajo del agua": mucho menos negra y algo difuminada */
+.raya-alta{position:absolute;left:50%;margin-left:-15px;width:30px;top:var(--d2);height:calc(var(--blk) * 2 + 42px - var(--d2));z-index:5;pointer-events:none;
+  background:linear-gradient(#0a1a33,#0a1a33) center bottom/7px 100% no-repeat,linear-gradient(#0a1a33,#0a1a33) center top/30px 10px no-repeat;
+  opacity:.3;filter:blur(.5px)}
+@media (min-width:760px){.raya-alta{height:calc(var(--blk) * 2 + 46px - var(--d2))}}
+.lane.libre .raya-alta{opacity:.2}
 </style>
 </head>
 <body>
@@ -2094,10 +2102,12 @@ function pintarPiscina(eq){
         lane.appendChild(seg);
       });
       lane.appendChild(trampolin());
+      { const ra = el("div","raya-alta"); ra.setAttribute("aria-hidden","true"); lane.appendChild(ra); }
     }else{
       const x = porSlot.get(c); lane = el("div","lane"+(x?"":" libre"));
       if(x){ const col = colDe(x); lane.style.setProperty("--tc",col); if(esClaro(col)) lane.classList.add("claro"); }
       lane.append(caja(x), trampolin(), rotulo(c));
+    { const ra = el("div","raya-alta"); ra.setAttribute("aria-hidden","true"); lane.appendChild(ra); }   // tramo de la raya que cruza el nombre y el color, como bajo el agua
     }
     lanes.appendChild(lane);
   }
