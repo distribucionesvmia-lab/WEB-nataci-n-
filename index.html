@@ -968,11 +968,10 @@ tr.realizadas small{display:block;font-style:normal;font-size:.72rem;color:#8a97
 tr.especie td small{display:block;font-weight:400;font-size:.74rem;color:var(--suave);margin-top:2px}
 tr.especie td:last-child{font-weight:600;font-size:.8rem;color:var(--suave);white-space:nowrap}
 
-/* Equipo amarillo (Voz Esponja): el texto va en tono oscuro para que se lea sobre el amarillo */
-.equipo.amarillo{--tc:#fdf403}
-.equipo.amarillo h3{color:#7a5a00}
-.equipo.amarillo .unir:not(.soy){color:#3d2f00}
-.equipo.amarillo .estado{color:#6b5000}
+/* Equipos con color claro: texto en un tono oscuro del propio color */
+.equipo.claro h3{color:color-mix(in srgb,var(--tc) 36%,#150f00)}
+.equipo.claro .unir:not(.soy){color:#1c1500}
+.equipo.claro .estado{color:#4a3d00}
 </style>
 </head>
 <body>
@@ -1356,8 +1355,11 @@ function nombreConInicial(nombre, apellidos){
 function el(tag,cls,txt){ const e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
 
 /* Cada equipo tiene su color, fijo según su número: se ve igual para todo el mundo */
-const COLORES = ["#1a6fc0","#d6336c","#2f9e44","#7048e8","#0c8599","#e03131","#f08c00","#364fc7","#66a80f","#ae3ec9","#1098ad","#9c6644","#087f5b","#a61e4d","#495057","#5c940d"];
+/* azul 0315fe · rosa · verde 54fc02 · morado ca03fc · turquesa · rojo d03038 · naranja fcb305 … */
+const COLORES = ["#0315fe","#d6336c","#54fc02","#ca03fc","#0c8599","#d03038","#fcb305","#364fc7","#66a80f","#ae3ec9","#1098ad","#9c6644","#087f5b","#a61e4d","#495057","#5c940d"];
 /* Equipos con color fijo elegido por la organización: "Voz Esponja" va en amarillo */
+/* Colores muy claros (amarillo, verde lima, naranja dorado): el texto va en tono oscuro para que se lea */
+const esClaro = hex => { const n=parseInt(hex.slice(1),16), lin=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)}; return .2126*lin(n>>16&255)+.7152*lin(n>>8&255)+.0722*lin(n&255) > .38; };
 const esAmarillo = nombre => /esponja/.test(String(nombre||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase());
 const colorEquipo = id => COLORES[((Number(id)||1)-1) % COLORES.length];
 
@@ -1370,9 +1372,9 @@ function pintar(){
   if(!total) lista.appendChild(el("p","vacio","Aún no hay nadie. ¡Sé la primera persona en apuntarte!"));
   eq.forEach(e=>{
     const n = e.miembros.length, c = el("div","equipo"), h = el("header");
-    const amarillo = esAmarillo(e.nombre);
-    c.style.setProperty("--tc", amarillo ? "#fdf403" : colorEquipo(e.id));
-    if(amarillo) c.classList.add("amarillo");
+    const color = esAmarillo(e.nombre) ? "#fdf403" : colorEquipo(e.id);
+    c.style.setProperty("--tc", color);
+    if(esClaro(color)) c.classList.add("claro");
     const t = el("h3",null,"Equipo "+(e.nombre||e.id));
     let st;
     if(n>=CONFIG.MAX_EQUIPO) st = el("span","estado lleno","Completo");
