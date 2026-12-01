@@ -1422,7 +1422,7 @@ const COLORES_FIJOS = [ // [nombre, color, calle de la piscina, nombre corto (m�
   [/peces en el rio/,    "#54fc02", 3, "Peces en..."], // Los peces en el río · verde
   [/atomico/,            "#ca03fc", 4, "Atómico"],         // Atómico · morado
   [/clarios|memesa/,     "#fcb305", 5, "Clarios Memesa"],  // Clarios Memesa · naranja claro
-  [/rebe/,                  "#d03038", 6, "Rebe y..."],         // La Rebe Tú y Yo · rojo
+  [/rebe/,                  "#d03039", 6, "Rebe y..."],         // La Rebe Tú y Yo · rojo
 ];
 const sinTildes = t => String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 const equipoFijo = nombre => { const n = sinTildes(nombre); return COLORES_FIJOS.find(([re])=>re.test(n)) || null; };
