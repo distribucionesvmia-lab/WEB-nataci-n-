@@ -1018,7 +1018,9 @@ tr.especie td:last-child{font-weight:600;font-size:.8rem;color:var(--suave);whit
   99.9%{transform:translateY(0) rotate(180deg)}
   100%{transform:translateY(0) rotate(0)}}
 @media (min-width:760px){.pool{--H:520px;--blk:118px}.lane-eq b{font-size:1.05rem}.lane-txt .cal{font-size:1.5rem}.lane-txt .num{font-size:3rem}.sw{width:16px;height:38px;left:calc(50% - 8px + var(--x) * 1.4)}.sw::before{width:14px;height:14px;left:1px}}
-@media (max-width:420px){.pool{--H:420px;--blk:108px}.lane-eq{padding:6px 1px}.lane-eq b{font-size:.6rem;letter-spacing:0;word-break:normal;overflow-wrap:normal;-webkit-line-clamp:6}.lane-eq small{font-size:.58rem}.sw{left:calc(50% - 7px + var(--x) * .8)}}
+.lane-eq .corto{display:none}
+@media (max-width:600px){.lane-eq .largo{display:none}.lane-eq .corto{display:inline}}
+@media (max-width:420px){.pool{--H:420px;--blk:96px}.lane-eq{padding:6px 1px}.lane-eq b{font-size:.7rem;letter-spacing:0;word-break:normal;overflow-wrap:normal;-webkit-line-clamp:5}.lane-eq small{font-size:.6rem}.sw{left:calc(50% - 7px + var(--x) * .8)}}
 @media (prefers-reduced-motion:reduce){.sw{animation:none}}
 </style>
 </head>
@@ -1414,18 +1416,19 @@ function el(tag,cls,txt){ const e=document.createElement(tag); if(cls) e.classNa
 const esClaro = hex => { const n=parseInt(hex.slice(1),16), lin=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)}; return .2126*lin(n>>16&255)+.7152*lin(n>>8&255)+.0722*lin(n&255) > .38; };
 
 /* Colores fijos de cada equipo, según su nombre (la organización los ha elegido) */
-const COLORES_FIJOS = [ // [nombre, color, calle de la piscina]
-  [/esponja/,            "#fdf403", 1], // Bob Esponja y compañía · amarillo
-  [/\borcas?\b/,         "#0315fe", 2], // Las Orcas · azul
-  [/peces en el rio/,    "#54fc02", 3], // Los peces en el río · verde
-  [/atomico/,            "#ca03fc", 4], // Atómico · morado
-  [/clarios|memesa/,     "#fcb305", 5], // Clarios Memesa · naranja claro
-  [/\brebe\b/,           "#d03038", 6], // La Rebe Tú y Yo · rojo
+const COLORES_FIJOS = [ // [nombre, color, calle de la piscina, nombre corto (móvil)]
+  [/esponja/,            "#fdf403", 1, "Bob Esponja"],     // Bob Esponja y compañía · amarillo
+  [/\borcas?\b/,         "#0315fe", 2, "Las Orcas"],       // Las Orcas · azul
+  [/peces en el rio/,    "#54fc02", 3, "Peces en el río"], // Los peces en el río · verde
+  [/atomico/,            "#ca03fc", 4, "Atómico"],         // Atómico · morado
+  [/clarios|memesa/,     "#fcb305", 5, "Clarios Memesa"],  // Clarios Memesa · naranja claro
+  [/\brebe\b/,           "#d03038", 6, "La Rebe"],         // La Rebe Tú y Yo · rojo
 ];
 const sinTildes = t => String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 const equipoFijo = nombre => { const n = sinTildes(nombre); return COLORES_FIJOS.find(([re])=>re.test(n)) || null; };
 const colorFijo = nombre => { const f = equipoFijo(nombre); return f ? f[1] : null; };
 const calleDe = nombre => { const f = equipoFijo(nombre); return f ? f[2] : null; };
+const cortoDe = nombre => { const f = equipoFijo(nombre); return f ? f[3] : String(nombre||""); };
 
 /* Colores automáticos para los demás equipos (sin repetir los fijos de arriba) */
 const COLORES = ["#d6336c","#0c8599","#364fc7","#66a80f","#ae3ec9","#1098ad","#9c6644","#087f5b","#a61e4d","#495057","#5c940d","#e8590c","#862e9c","#2b8a3e"];
@@ -1720,7 +1723,7 @@ function pintarPiscina(eq){
     const col = e ? (colorFijo(e.nombre) || colorEquipo(e.id)) : null;
     if(col){ lane.style.setProperty("--tc",col); if(esClaro(col)) lane.classList.add("claro"); }
     const b = el("div","lane-eq");
-    if(e){ b.append(el("b",null,e.nombre||("Equipo "+e.id)), el("small",null,e.miembros.length+"/"+CONFIG.MAX_EQUIPO)); }
+    if(e){ const nb = el("b"); nb.append(el("span","largo",e.nombre||("Equipo "+e.id)), el("span","corto",cortoDe(e.nombre)||("Equipo "+e.id))); b.append(nb, el("small",null,e.miembros.length+"/"+CONFIG.MAX_EQUIPO)); }
     else b.append(el("b",null,"Libre"));
     lane.appendChild(b);
     const tx = el("div","lane-txt"); tx.append(el("span","cal","CALLE"), el("span","num",String(c)));
