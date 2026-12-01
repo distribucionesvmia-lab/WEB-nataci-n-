@@ -1239,6 +1239,47 @@ tr.especie td:last-child{font-weight:600;font-size:.8rem;color:var(--suave);whit
 /* Escaleras en los dos bordes de la piscina: dos junto al borde del trampolín y dos junto al borde del otro extremo */
 .esc.e1,.esc.e3{top:8px!important;bottom:auto!important}
 .esc.e2,.esc.e4{top:auto!important;bottom:46px!important}
+
+/* Los dos banderines a la misma distancia de su borde: el de arriba del borde del trampolín y el de abajo del borde del otro extremo */
+.ban.b1{top:150px!important}
+.ban.b2{top:auto!important;bottom:calc(34px + 150px)!important}
+@media (min-width:760px){.ban.b1{top:158px!important}.ban.b2{bottom:calc(34px + 158px)!important}}
+
+/* Los dos banderines, a la misma distancia de su borde (150 px); la piscina es más larga para que quepan sin tapar los números */
+.pool{--H:640px}
+@media (min-width:760px){.pool{--H:720px}}
+@media (max-width:420px){.pool{--H:630px}}
+
+/* Piscina de 25 m: los banderines cuelgan a 5 m (el 20 %) de cada pared y la T del fondo está a 2 m (el 8 %) */
+.pool{--H:750px}
+@media (min-width:760px){.pool{--H:800px}}
+@media (max-width:420px){.pool{--H:740px}}
+.ban.b1{top:calc(var(--H) * .2)!important}
+.ban.b2{top:auto!important;bottom:calc(34px + var(--H) * .2)!important}
+.lane::after{bottom:calc(var(--H) * .08)!important}
+@media (min-width:760px){.ban.b1{top:calc(var(--H) * .2)!important}.ban.b2{bottom:calc(34px + var(--H) * .2)!important}}
+
+/* Piscina de 25 m: el agua empieza bajo el trampolín; los banderines están a 3 m (el 12 %) de cada pared y la T del fondo a 2 m (el 8 %) */
+.pool{--y0:150px;--L:calc(var(--H) - var(--y0));--d3:calc(var(--L) * .12);--d2:calc(var(--L) * .08)}
+@media (min-width:760px){.pool{--y0:158px}}
+.ban.b1,.ban.b1{top:calc(var(--y0) + var(--d3))!important}
+.ban.b2{top:auto!important;bottom:calc(34px + var(--d3))!important}
+.lane-txt,.lane.doble .seg .lane-txt{top:calc(var(--y0) + var(--d3) + 38px)!important}
+.lane::after{top:calc(var(--y0) + var(--d3) + 38px)!important;bottom:var(--d2)!important}
+@media (min-width:760px){.ban.b1{top:calc(var(--y0) + var(--d3))!important}.ban.b2{bottom:calc(34px + var(--d3))!important}.lane-txt,.lane.doble .seg .lane-txt{top:calc(var(--y0) + var(--d3) + 38px)!important}.lane::after{top:calc(var(--y0) + var(--d3) + 38px)!important}}
+
+/* Escaleras vistas desde arriba: pasamanos curvado sobre la orilla y peldaños hacia el agua */
+.esc{width:30px!important;height:17px!important}
+.esc svg{width:30px!important;height:17px!important;transform:none!important}
+.esc.der svg{transform:scaleX(-1)!important}
+.esc.izq{left:0!important}.esc.der{right:0!important}
+.esc.e1,.esc.e3{top:16px!important;bottom:auto!important}
+.esc.e2,.esc.e4{top:auto!important;bottom:56px!important}
+@media (max-width:420px){.esc{width:24px!important}.esc svg{width:24px!important;height:14px!important}.esc.izq{left:0!important}.esc.der{right:0!important}}
+
+.esc{width:34px!important;height:19px!important}
+.esc svg{width:34px!important;height:19px!important}
+@media (max-width:420px){.esc{width:26px!important}.esc svg{width:26px!important;height:15px!important}}
 </style>
 </head>
 <body>
@@ -1434,7 +1475,7 @@ tr.especie td:last-child{font-weight:600;font-size:.8rem;color:var(--suave);whit
     <!-- Piscina simulada -->
     <section class="card piscina-card" aria-labelledby="pi">
       <h2 class="titulo deporte" id="pi">La piscina</h2>
-      <p class="pi-sub">Cada equipo nada en su calle.</p>
+      <p class="pi-sub">Cada equipo nada en su calle. Piscina de 25 m: los banderines están a 3 m de cada pared.</p>
       <div class="pool" id="pool" role="img" aria-label="Piscina vista desde arriba con la calle y los nadadores de cada equipo"></div>
       <p class="pi-nota" id="pi-nota"></p>
     </section>
@@ -2005,7 +2046,7 @@ function pintarPiscina(eq){
     }
     lanes.appendChild(lane);
   }
-  const esc = '<svg viewBox="0 0 22 46" width="20" height="42" aria-hidden="true"><path d="M5 3v38M17 3v38" stroke="#7d8d9e" stroke-width="2.4" stroke-linecap="round"/><path d="M5 3q-3 0-3 4M17 3q3 0 3 4" stroke="#7d8d9e" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M5 12h12M5 21h12M5 30h12M5 38h12" stroke="#c4cfda" stroke-width="2.6" stroke-linecap="round"/></svg>';
+  const esc = '<svg viewBox="0 0 36 20" width="30" height="17" aria-hidden="true"><path d="M33 5H12Q3 5 3 10Q3 15 12 15H33" fill="none" stroke="#8796a8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 6.2V13.8M25 6.2V13.8M30 6.2V13.8" stroke="#dbe5ee" stroke-width="2.2" stroke-linecap="round" opacity=".95"/></svg>';
   ["esc e1 izq","esc e2 izq","esc e3 der","esc e4 der"].forEach(c=>{ const d = el("div",c); d.setAttribute("aria-hidden","true"); d.innerHTML = esc; d.title = "Escalera"; pool.appendChild(d); });   // 4 escaleras: 2 a cada lado
   ["ban b1","ban b2"].forEach(c=>{ const d = el("div",c); d.setAttribute("aria-hidden","true"); pool.appendChild(d); });   // banderines a cada extremo
   pool.appendChild(lanes);
