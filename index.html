@@ -1328,6 +1328,13 @@ tr.especie td:last-child{font-weight:600;font-size:.8rem;color:var(--suave);whit
 .lane-txt,.lane.doble .seg .lane-txt{top:calc(var(--blk) * 2 + 42px)!important}
 .lane::after{top:calc(var(--blk) * 2 + 42px)!important}
 @media (min-width:760px){.lane-eq,.lane.doble .seg .lane-eq{top:calc(var(--blk) + 32px)!important}.lane-txt,.lane.doble .seg .lane-txt{top:calc(var(--blk) * 2 + 46px)!important}.lane::after{top:calc(var(--blk) * 2 + 46px)!important}}
+
+/* Corcheras: el tramo blanco de cada extremo, 3 veces más largo (48 px en vez de 16) */
+.lane+.lane::before{
+  background:
+    linear-gradient(#fff,#fff) top/100% 48px no-repeat,
+    linear-gradient(#fff,#fff) bottom/100% 48px no-repeat,
+    repeating-linear-gradient(180deg,#d3262f 0 9px,#fff 9px 10px,#1a6fc0 10px 19px,#fff 19px 20px)!important}
 </style>
 </head>
 <body>
