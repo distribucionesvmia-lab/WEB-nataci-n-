@@ -972,6 +972,7 @@ tr.especie td:last-child{font-weight:600;font-size:.8rem;color:var(--suave);whit
 .equipo.claro h3{color:color-mix(in srgb,var(--tc) 36%,#150f00)}
 .equipo.claro .unir:not(.soy){color:#1c1500}
 .equipo.claro .estado{color:#4a3d00}
+.equipo.claro .estado.lleno{color:#fff}
 
 /* Calle de la piscina asignada al equipo */
 .tit-eq{min-width:0}
@@ -1397,6 +1398,14 @@ function equipos(){
 }
 
 /* Cómo se ve a una persona en la web: nombre de pila + inicial del primer apellido (p. ej. "Ana G.") */
+function bonito(txt){
+  const w = String(txt||"").trim().split(/\s+/).filter(Boolean);
+  if(!w.length) return "";
+  return w.map((t,i)=>{
+    if(i===w.length-1 && w.length>1 && /^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]\.?$/.test(t)) return t.charAt(0).toUpperCase()+".";
+    return t.charAt(0).toUpperCase()+t.slice(1).toLowerCase();
+  }).join(" ");
+}
 function visible(p){
   /* El script nuevo manda "inicial" aparte. El antiguo no: en ese caso la hoja trae la inicial pegada al
      nombre con un guion bajo ("Ana_G."), porque el script antiguo corta por el primer espacio normal.
@@ -1405,9 +1414,9 @@ function visible(p){
   if(p.inicial || p.apellidos){
     const n = base.split(" ")[0];
     const i = String(p.inicial || String(p.apellidos||"").trim().charAt(0) || "").charAt(0).toUpperCase();
-    return i ? n+" "+i+"." : n;
+    return bonito(i ? n+" "+i+"." : n);
   }
-  return base;
+  return bonito(base);
 }
 /* Lo que se guarda en la casilla "nombre" de la hoja: "Ana_G." con guion bajo, para que el script
    antiguo (que corta por el primer espacio normal) devuelva el nombre y la inicial juntos. */
