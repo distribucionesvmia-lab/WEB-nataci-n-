@@ -1075,6 +1075,28 @@ tr.especie td:last-child{font-weight:600;font-size:.8rem;color:var(--suave);whit
 #inscripcion .buscan-card .bc-n{background:#0c3563;box-shadow:none}
 #inscripcion .buscan-card .btn.soy{background:#0c3563;box-shadow:none!important}
 @media (hover:hover){#inscripcion .buscan-card .btn.soy:hover{background:#1a4f8a}}
+
+/* Calle compartida: dos tramos en vertical, cada uno con su equipo (o en gris si aún no hay equipo) */
+.lane.doble{display:flex;flex-direction:column;background:none}
+.lane.doble .seg{--tc:#9fb3c8;--blk:60px;position:relative;flex:1;overflow:hidden;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--tc) 85%,#fff) 0%,color-mix(in srgb,var(--tc) 40%,#fff) 40%,color-mix(in srgb,var(--tc) 12%,#fff) 100%)}
+.lane.doble .seg+.seg{border-top:3px solid #fff}
+.lane.doble .seg.libre{background:linear-gradient(180deg,#d5dfe9 0%,#e9f0f6 60%,#f4f8fb 100%)}
+.lane.doble .seg.libre .lane-eq{background:#b9c7d6;color:#fff;box-shadow:none}
+.lane.doble .seg.claro .lane-eq{color:#1c1500}
+.lane.doble .seg .lane-eq b{font-size:.7rem}
+.lane.doble .seg .lane-eq small{font-size:.6rem}
+.lane.doble .seg .lane-txt{top:calc(var(--blk) + 8px)!important;gap:4px}
+.lane.doble .seg.s1 .lane-txt{top:calc(var(--blk) + 34px)!important}
+.lane.doble .seg .lane-txt .cal{font-size:.8rem;letter-spacing:.02em}
+.lane.doble .seg .lane-txt .num{font-size:1.7rem}
+.lane.doble .seg.libre .lane-txt{opacity:.45}
+.lane+.lane.doble .seg .lane-eq,.lane+.lane.doble .seg .lane-txt,.lane+.lane.doble .seg .tramp{left:3px}
+.lane.doble::before{z-index:5}
+@media (min-width:760px){.lane.doble .seg{--blk:64px}.lane.doble .seg .lane-eq b{font-size:.82rem}.lane.doble .seg .lane-txt .cal{font-size:.95rem}.lane.doble .seg .lane-txt .num{font-size:2rem}}
+.pool{--H:480px}
+@media (min-width:760px){.pool{--H:560px}}
+@media (max-width:420px){.pool{--H:470px}}
 </style>
 </head>
 <body>
@@ -1496,6 +1518,8 @@ const cortoDe = nombre => { const f = equipoFijo(nombre); return f ? f[3] : Stri
 
 /* Colores automáticos para los demás equipos (sin repetir los fijos de arriba) */
 const COLORES = ["#d6336c","#0c8599","#364fc7","#66a80f","#ae3ec9","#1098ad","#9c6644","#087f5b","#a61e4d","#495057","#5c940d","#e8590c","#862e9c","#2b8a3e"];
+const GRIS_SIN_NOMBRE = "#c9d3de";   // equipo todavía sin nombre: gris claro
+const colorDeEq = e => colorFijo(e.nombre) || (e.nombre ? colorEquipo(e.id) : GRIS_SIN_NOMBRE);
 const colorEquipo = id => COLORES[((Number(id)||1)-1) % COLORES.length];
 
 let CALLES_EXTRA = new Map();   // id de equipo -> calle (7 a 10) para los que no tienen una fija
@@ -1520,7 +1544,7 @@ function pintar(){
   if(!total) lista.appendChild(el("p","vacio","Aún no hay nadie. ¡Sé la primera persona en apuntarte!"));
   grupos.forEach(e=>{
     const n = e.miembros.length, c = el("div","equipo"), h = el("header");
-    const color = colorFijo(e.nombre) || colorEquipo(e.id);
+    const color = colorDeEq(e);
     c.style.setProperty("--tc", color);
     if(esClaro(color)) c.classList.add("claro");
     const t = el("h3",null,"Equipo "+(e.nombre||e.id));
@@ -1809,29 +1833,32 @@ function pintarPiscina(eq){
   eq.forEach(e=>{ const c = calleDeEq(e); if(c) porSlot.set(c,e); else sinCalle.push(e); });
 
   const lanes = el("div","pool-lanes"); let nadando = 0;
-  const colDe = x => colorFijo(x.nombre) || colorEquipo(x.id);
+  const colDe = colorDeEq;
   for(let c=NUM_CALLES;c>=1;c--){
     const otra = compañeraDe(c);                                   // equipo 7-10 que comparte esta calle
-    const slots = otra ? [c, otra] : [c];
-    const eqs = slots.map(n=>porSlot.get(n)).filter(Boolean);
-    const e = eqs[0], lane = el("div","lane"+(e?"":" libre")+(otra?" doble":""));
-    if(e){ const col = colDe(e); lane.style.setProperty("--tc",col); if(esClaro(col)) lane.classList.add("claro"); }
-    const b = el("div","lane-eq");
-    slots.forEach(n=>{
-      const x = porSlot.get(n), it = el("div","eq-item"+(x?"":" it-libre"));
-      if(x){
-        const cx = colDe(x); it.style.background = cx; it.style.color = esClaro(cx) ? "#1c1500" : "#fff";
-        const nb = el("b"); nb.append(el("span","largo",x.nombre||("Equipo "+x.id)), el("span","corto",cortoDe(x.nombre)||("Equipo "+x.id)));
-        it.append(nb, el("small",null,x.miembros.length+"/"+CONFIG.MAX_EQUIPO)); nadando += x.miembros.length;
-      }else it.appendChild(el("b",null,"Libre"));
-      b.appendChild(it);
-    });
-    lane.appendChild(b);
-    const tr = el("div","tramp"); tr.innerHTML = '<svg viewBox="0 0 60 26" width="44" height="19" aria-hidden="true"><rect x="2" y="16" width="16" height="8" rx="1.5" fill="currentColor" opacity=".55"/><path d="M6 16h40l12-6v6l-12 4H6z" fill="currentColor"/></svg>'; tr.title = "Trampolín de la calle "+c;
-    lane.appendChild(tr);
-    const tx = el("div","lane-txt"); tx.append(el("span","cal","CALLE"), el("span","num",String(c)));
-    if(otra) tx.appendChild(el("span","comp","y "+otra));
-    lane.appendChild(tx);
+    const trampolin = () => { const tr = el("div","tramp"); tr.innerHTML = '<svg viewBox="0 0 60 26" width="44" height="19" aria-hidden="true"><rect x="2" y="16" width="16" height="8" rx="1.5" fill="currentColor" opacity=".55"/><path d="M6 16h40l12-6v6l-12 4H6z" fill="currentColor"/></svg>'; tr.title = "Trampolín de la calle "+c; return tr; };
+    const caja = x => {
+      const b = el("div","lane-eq");
+      if(x){ const nb = el("b"); nb.append(el("span","largo",x.nombre||("Equipo "+x.id)), el("span","corto",cortoDe(x.nombre)||("Equipo "+x.id))); b.append(nb, el("small",null,x.miembros.length+"/"+CONFIG.MAX_EQUIPO)); nadando += x.miembros.length; }
+      else b.append(el("b",null,"Libre"));
+      return b;
+    };
+    const rotulo = n => { const tx = el("div","lane-txt"); tx.append(el("span","cal","CALLE"), el("span","num",String(n))); return tx; };
+    let lane;
+    if(otra){
+      // calle compartida: dos tramos uno detrás de otro en vertical (calle 1 → equipo 1, y más abajo el equipo 7)
+      lane = el("div","lane doble");
+      [c,otra].forEach((n,k)=>{
+        const x = porSlot.get(n), seg = el("div","seg"+(k?"":" s1")+(x?"":" libre"));
+        if(x){ const col = colDe(x); seg.style.setProperty("--tc",col); if(esClaro(col)) seg.classList.add("claro"); }
+        seg.append(caja(x)); if(!k) seg.appendChild(trampolin()); seg.appendChild(rotulo(n));
+        lane.appendChild(seg);
+      });
+    }else{
+      const x = porSlot.get(c); lane = el("div","lane"+(x?"":" libre"));
+      if(x){ const col = colDe(x); lane.style.setProperty("--tc",col); if(esClaro(col)) lane.classList.add("claro"); }
+      lane.append(caja(x), trampolin(), rotulo(c));
+    }
     lanes.appendChild(lane);
   }
   pool.appendChild(lanes);
