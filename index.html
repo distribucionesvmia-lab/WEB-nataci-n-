@@ -1280,6 +1280,13 @@ tr.especie td:last-child{font-weight:600;font-size:.8rem;color:var(--suave);whit
 .esc{width:34px!important;height:19px!important}
 .esc svg{width:34px!important;height:19px!important}
 @media (max-width:420px){.esc{width:26px!important}.esc svg{width:26px!important;height:15px!important}}
+
+/* Trampolines: todos a la misma altura, pegados al borde donde empieza la calle (justo bajo la caja del nombre) */
+.tramp,.lane .tramp,.lane.doble .tramp{top:calc(var(--blk) - 2px)!important}
+
+/* Todas las cajas de nombre con la misma altura, para que todos los trampolines queden a la misma altura */
+.pool,.lane.doble .seg{--blk:118px}
+@media (min-width:760px){.pool,.lane.doble .seg{--blk:124px}}
 </style>
 </head>
 <body>
