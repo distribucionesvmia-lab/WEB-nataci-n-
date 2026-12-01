@@ -1060,6 +1060,21 @@ tr.especie td:last-child{font-weight:600;font-size:.8rem;color:var(--suave);whit
 .lane.doble .lane-eq .eq-item+.eq-item{border-top:2px solid #fff}
 .lane.doble .lane-eq b{font-size:.58rem;-webkit-line-clamp:3}
 .lane.doble .lane-eq small{font-size:.54rem}
+
+/* Tarjeta "Buscan equipo" en blanco */
+#inscripcion .buscan-card{background:#fff!important;border:1px solid #dbe3ec!important;box-shadow:0 1px 2px rgba(12,53,99,.05),0 6px 18px rgba(12,53,99,.06)!important}
+#inscripcion .buscan-card .tabla-wrap{border-color:#dbe3ec}
+#inscripcion .buscan-card .tabla-busca thead th{background:#f1f5f9;color:#5b6b7f;border-bottom-color:#dbe3ec}
+#inscripcion .buscan-card .tabla-busca tbody tr:nth-child(even){background:#f8fafc}
+@media (hover:hover){#inscripcion .buscan-card .tabla-busca tbody tr:hover{background:#eef4fb}}
+#inscripcion .buscan-card .tag{background:#eef2f7;color:#5b6b7f}
+.buscan-card .bc-nota{text-align:left}
+
+/* "Buscan equipo" sin color: todo en neutros (blanco, grises y azul marino) */
+#inscripcion .buscan-card .bc-tit small{color:#5b6b7f}
+#inscripcion .buscan-card .bc-n{background:#0c3563;box-shadow:none}
+#inscripcion .buscan-card .btn.soy{background:#0c3563;box-shadow:none!important}
+@media (hover:hover){#inscripcion .buscan-card .btn.soy:hover{background:#1a4f8a}}
 </style>
 </head>
 <body>
@@ -1553,7 +1568,7 @@ function pintar(){
   const solos = inscritos.filter(p=>!p.equipo);
   if(solos.length){
     const c = el("section","buscan-card"), h = el("header");
-    const t = el("div","bc-tit"); t.append(el("h3",null,"Buscan equipo"), el("small",null,"Aún sin equipo"));
+    const t = el("div","bc-tit"); t.append(el("h3",null,"Buscan equipo"), el("small",null,"Sin adjudicar todavía"));
     h.append(t, el("span","bc-n",String(solos.length)));
     const wrap = el("div","tabla-wrap"), tb = el("table","tabla-busca");
     const cap = el("caption","sr-only","Personas que buscan equipo"); tb.appendChild(cap);
@@ -1565,7 +1580,7 @@ function pintar(){
       const n = visible(p), tr = el("tr");
       const td0 = el("td","num",String(i+1)), td1 = el("td","nom"), in1 = el("div","nom-in");
       in1.append(el("span","pn",n)); td1.appendChild(in1);
-      const td2 = el("td","est"); td2.appendChild(el("span","tag","Sin equipo"));
+      const td2 = el("td","est"); td2.appendChild(el("span","tag","Sin adjudicar"));
       const td3 = el("td","acc"), b = el("button","btn soy","Soy yo"); b.type = "button";
       b.setAttribute("aria-label","Soy "+n+": unirme a un equipo"); b.title = "Soy "+n+": elegir un equipo o crear el mío";
       b.addEventListener("click",()=>abrirCambio(solos,null,i));
@@ -1573,7 +1588,7 @@ function pintar(){
       tr.append(td0,td1,td2,td3); body.appendChild(tr);
     });
     tb.appendChild(body); wrap.appendChild(tb);
-    c.append(h,wrap,el("p","bc-nota","Pulsa «Soy yo» en tu fila para unirte a un equipo o crear el tuyo. Si no eliges, os asignamos uno antes de la jornada."));
+    c.append(h,wrap,el("p","bc-nota","Estas personas aún no están adjudicadas a ningún equipo, pero lo estarán antes de la jornada. Si ya sabes cuál quieres, pulsa «Soy yo» en tu fila para unirte a uno o crear el tuyo."));
     lista.appendChild(c);
   }
   if(espera.length){
