@@ -1022,6 +1022,11 @@ tr.especie td:last-child{font-weight:600;font-size:.8rem;color:var(--suave);whit
 @media (max-width:600px){.lane-eq .largo{display:none}.lane-eq .corto{display:inline}}
 @media (max-width:420px){.pool{--H:420px;--blk:96px}.lane-eq{padding:6px 1px}.lane-eq b{font-size:.7rem;letter-spacing:0;word-break:normal;overflow-wrap:normal;-webkit-line-clamp:5}.lane-eq small{font-size:.6rem}.sw{left:calc(50% - 7px + var(--x) * .8)}}
 @media (prefers-reduced-motion:reduce){.sw{animation:none}}
+
+/* Grupo todavía sin integrantes */
+.equipo.sin-gente{opacity:.92;background:linear-gradient(135deg,color-mix(in srgb,var(--tc) 12%,#fff),color-mix(in srgb,var(--tc) 4%,#fff));border-style:dashed;border-left-style:solid}
+.equipo.sin-gente .nota{margin:2px 0 0}
+.equipo.sin-gente ul:empty{display:none}
 </style>
 </head>
 <body>
@@ -1418,6 +1423,7 @@ function el(tag,cls,txt){ const e=document.createElement(tag); if(cls) e.classNa
 const esClaro = hex => { const n=parseInt(hex.slice(1),16), lin=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)}; return .2126*lin(n>>16&255)+.7152*lin(n>>8&255)+.0722*lin(n&255) > .38; };
 
 /* Colores fijos de cada equipo, según su nombre (la organización los ha elegido) */
+const NOMBRES_FIJOS = {1:"Bob Esponja y compañía",2:"Las Orcas",3:"Los peces en el río",4:"Atómico",5:"Clarios Memesa",6:"La Rebe Tú y Yo"};
 const COLORES_FIJOS = [ // [nombre, color, calle de la piscina, nombre corto (móvil)]
   [/esponja/,            "#fdf403", 1, "Bob Esponja..."],     // Bob Esponja y compañía · amarillo
   [/\borcas?\b/,         "#0315fe", 2, "Las Orcas"],       // Las Orcas · azul
@@ -1438,28 +1444,47 @@ const colorEquipo = id => COLORES[((Number(id)||1)-1) % COLORES.length];
 
 function pintar(){
   const eq = equipos(), total = inscritos.length;
+  const grupos = eq.slice();
+  Object.entries(NOMBRES_FIJOS).forEach(([calle,nombre])=>{
+    if(!eq.some(e=>calleDe(e.nombre)===Number(calle))) grupos.push({id:null,nombre,miembros:[],vacio:true});
+  });
+  grupos.sort((a,b)=>{ const o = e => calleDe(e.nombre) || 100+(e.id||0); return o(a)-o(b); });
   $("total").textContent = total;
   $("barra").style.width = Math.min(100,total/CONFIG.PLAZAS*100)+"%";
 
   const lista = $("lista"); lista.textContent = "";
   if(!total) lista.appendChild(el("p","vacio","Aún no hay nadie. ¡Sé la primera persona en apuntarte!"));
-  eq.forEach(e=>{
+  grupos.forEach(e=>{
     const n = e.miembros.length, c = el("div","equipo"), h = el("header");
     const color = colorFijo(e.nombre) || colorEquipo(e.id);
     c.style.setProperty("--tc", color);
     if(esClaro(color)) c.classList.add("claro");
     const t = el("h3",null,"Equipo "+(e.nombre||e.id));
+    if(e.vacio) c.classList.add("sin-gente");
     let st;
     if(n>=CONFIG.MAX_EQUIPO) st = el("span","estado lleno","Completo");
     else if(n>=CONFIG.MIN_EQUIPO) st = el("span","estado listo",n+"/"+CONFIG.MAX_EQUIPO);
+    else if(e.vacio) st = el("span","estado falta","0/"+CONFIG.MAX_EQUIPO+" · libre");
     else st = el("span","estado falta",n+"/"+CONFIG.MAX_EQUIPO+" · faltan "+(CONFIG.MIN_EQUIPO-n));
     const calle = calleDe(e.nombre);
     if(calle){ const w = el("div","tit-eq"); w.append(el("span","calle-tag","Calle "+calle), t); h.append(w,st); }
     else h.append(t,st);
     const ul = el("ul"); e.miembros.forEach(x=>ul.appendChild(el("li",null,x)));
     c.append(h,ul);
+    if(e.vacio) c.appendChild(el("p","nota","Todavía sin integrantes. Crea este equipo y deja tu teléfono de contacto."));
     const pie = el("div","eq-pie");
-    if(n<CONFIG.MAX_EQUIPO && !cerrado()){
+    if(e.vacio){
+      if(!cerrado()){
+        const u = el("button","unir","Crear este equipo"); u.type = "button";
+        u.addEventListener("click",()=>{
+          document.querySelector('input[name=modo][value=nuevo]').checked = true; cambio();
+          $("equipoNombre").value = e.nombre;
+          $("inscripcion").scrollIntoView({behavior:"smooth"}); setTimeout(()=>$("nombre").focus({preventScroll:true}),600);
+        });
+        pie.appendChild(u);
+      }
+    }
+    else if(n<CONFIG.MAX_EQUIPO && !cerrado()){
       const u = el("button","unir","Unirme"); u.type = "button"; u.title = "Entrar en el equipo "+(e.nombre||e.id)+" ("+(CONFIG.MAX_EQUIPO-n)+" plazas libres)";
       u.addEventListener("click",()=>{
         const solos = inscritos.filter(p=>!p.equipo);
