@@ -1129,6 +1129,18 @@ tr.especie td:last-child{font-weight:600;font-size:.8rem;color:var(--suave);whit
 /* foto real de la piscina ocupando todo el ancho */
 .fotos .f3{grid-column:1/-1;aspect-ratio:16/8}
 @media (max-width:560px){.fotos .f3{aspect-ratio:16/10}}
+
+/* Banderines: banderas enteras (nunca cortadas) y siempre dentro de la piscina, de pared a pared */
+.ban{left:0!important;right:0!important;width:auto;overflow:hidden;filter:none!important;
+  background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2218%22%20height%3D%2218%22%3E%3Cpolygon%20points%3D%222%2C2%2016%2C2%209%2C16%22%20fill%3D%22%23d3262f%22/%3E%3C/svg%3E") space repeat-x 0 2px/18px 16px!important;height:18px!important}
+.ban::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:#33475b;opacity:.85}
+.ban{box-shadow:none}
+
+/* Los banderines cuelgan a cierta altura del suelo, de pared a pared: cruzan también la orilla, fuera del agua */
+.ban{left:-22px!important;right:-22px!important}
+.ban::after{content:"";position:absolute;left:0;right:0;top:-3px;height:8px;pointer-events:none;
+  background:radial-gradient(circle,#33475b 3px,transparent 3.6px) left center/8px 8px no-repeat,radial-gradient(circle,#33475b 3px,transparent 3.6px) right center/8px 8px no-repeat}
+@media (max-width:420px){.ban{left:-16px!important;right:-16px!important}}
 </style>
 </head>
 <body>
