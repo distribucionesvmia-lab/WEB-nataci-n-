@@ -1219,6 +1219,18 @@ tr.especie td:last-child{font-weight:600;font-size:.8rem;color:var(--suave);whit
 .esc.izq{left:1px!important}.esc.der{right:1px!important}
 .esc.e1,.esc.e3{top:120px!important}.esc.e2,.esc.e4{top:calc(100% - 190px)!important}
 @media (max-width:420px){.ban{left:-22px!important;right:-22px!important}.esc.izq{left:1px!important}.esc.der{right:1px!important}}
+
+/* Corcheras rojas y azules, con un trozo blanco en cada extremo (como las de la piscina real) */
+.lane+.lane::before{
+  background:
+    linear-gradient(#fff,#fff) top/100% 16px no-repeat,
+    linear-gradient(#fff,#fff) bottom/100% 16px no-repeat,
+    repeating-linear-gradient(180deg,#d3262f 0 9px,#fff 9px 10px,#1a6fc0 10px 19px,#fff 19px 20px)!important;
+  box-shadow:0 0 0 .5px rgba(12,53,99,.35)}
+
+/* Los banderines sobresalen algo más por los laterales */
+.ban{left:-46px!important;right:-46px!important}
+@media (max-width:420px){.ban{left:-32px!important;right:-32px!important}}
 </style>
 </head>
 <body>
