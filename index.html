@@ -1299,6 +1299,16 @@ tr.especie td:last-child{font-weight:600;font-size:.8rem;color:var(--suave);whit
 .pool-lanes .lane:first-child{border-top-left-radius:7px}
 .pool-lanes .lane:last-child{border-top-right-radius:7px}
 .lane-eq{border-top-left-radius:inherit;border-top-right-radius:inherit}
+
+/* Trampolín visto desde arriba: base en el borde y tabla que avanza hacia el agua */
+.tramp,.lane .tramp,.lane.doble .tramp{top:-13px!important}
+@media (max-width:420px){.tramp svg{width:15px;height:30px}}
+/* El banderín de abajo está a la misma distancia de su borde que el de arriba del suyo */
+.pool{--H:800px}
+@media (min-width:760px){.pool{--H:860px}}
+@media (max-width:420px){.pool{--H:790px}}
+.ban.b2{bottom:calc(34px + var(--y0) + var(--d3))!important}
+@media (min-width:760px){.ban.b2{bottom:calc(34px + var(--y0) + var(--d3))!important}}
 </style>
 </head>
 <body>
@@ -2039,7 +2049,7 @@ function pintarPiscina(eq){
   const colDe = colorDeEq;
   for(let c=NUM_CALLES;c>=1;c--){
     const otra = compañeraDe(c);                                   // equipo 7-10 que comparte esta calle
-    const trampolin = () => { const tr = el("div","tramp"); tr.innerHTML = '<svg viewBox="0 0 32 28" width="30" height="26" aria-hidden="true"><rect x="3" y="2" width="26" height="22" rx="3.5" fill="#e6edf4" stroke="#7f91a6" stroke-width="1.6"/><path d="M7 8h18M7 13h18M7 18h18" stroke="#b9c7d6" stroke-width="1.4" stroke-linecap="round"/><rect x="3" y="20" width="26" height="4" rx="1.5" fill="#6c7f95"/></svg>'; tr.title = "Trampolín de la calle "+c; return tr; };
+    const trampolin = () => { const tr = el("div","tramp"); tr.innerHTML = '<svg viewBox="0 0 20 40" width="18" height="36" aria-hidden="true"><rect x="2" y="1" width="16" height="9" rx="2" fill="#6c7f95" stroke="#4b5d72" stroke-width="1"/><rect x="4.5" y="8" width="11" height="30" rx="4.5" fill="#eef3f8" stroke="#7f91a6" stroke-width="1.3"/><path d="M7 14h6M7 19h6M7 24h6M7 29h6" stroke="#b9c7d6" stroke-width="1.3" stroke-linecap="round"/></svg>'; tr.title = "Trampolín de la calle "+c; return tr; };
     const caja = x => {
       const b = el("div","lane-eq");
       if(x){ const nb = el("b"); nb.append(el("span","largo",x.nombre||("Equipo "+x.id)), el("span","corto",cortoDe(x.nombre)||("Equipo "+x.id))); b.append(nb, el("small",null,x.miembros.length+"/"+CONFIG.MAX_EQUIPO)); nadando += x.miembros.length; }
