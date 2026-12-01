@@ -1197,6 +1197,11 @@ tr.especie td:last-child{font-weight:600;font-size:.8rem;color:var(--suave);whit
 .pool-fin::before{background:linear-gradient(180deg,#2fa9c6,#2498b5)}
 /* la placa del rótulo tapa la raya, que se ve solo por encima y por debajo */
 .lane-txt{background:rgba(255,255,255,.93)}
+
+/* Las subcalles (tiras de las calles compartidas) no llevan raya negra */
+.lane.doble .seg::after{display:none!important}
+/* En las calles compartidas, la raya va una sola vez, en el medio de la calle principal (entre las dos subcalles) */
+.lane.doble::after{display:block!important;z-index:3}
 </style>
 </head>
 <body>
