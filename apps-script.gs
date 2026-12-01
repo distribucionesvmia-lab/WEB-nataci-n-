@@ -61,7 +61,7 @@ function cambiarEquipo_(d) {
   const email = String(d.email || '').trim().toLowerCase();
   const equipo = Number(d.equipo) || 0;
   const equipoNombre = String(d.equipoNombre || '').trim().slice(0, 30);
-  const telefono = String(d.telefono || '').replace(/[\s.\-()]/g, '').slice(0, 16);
+  let telefono = String(d.telefono || '').replace(/[\s.\-()]/g, '').slice(0, 16);
   if (!email || !equipo) return { ok: false, error: 'Faltan datos.' };
 
   const hoja = hoja_();
@@ -71,13 +71,13 @@ function cambiarEquipo_(d) {
   if (esEspera_(datos[i])) return { ok: false, error: 'Estás en la lista de espera: cuando tengas plaza podrás unirte a un equipo.' };
   if (datos[i][5]) return { ok: false, error: 'Ya estás en un equipo.' };
 
+  if (!telefono) telefono = String(datos[i][8] || '').replace(/\D/g, '');   // usa el teléfono de su inscripción
   const otras = datos.slice(1).filter((f, n) => f[1] && n + 1 !== i);
   const error = validarEquipo_(otras, equipo, equipoNombre, telefono);
   if (error) return { ok: false, error: error };
 
   const nuevo = !otras.some(f => Number(f[5]) === equipo);
   hoja.getRange(i + 1, 6, 1, 2).setValues([[equipo, nuevo ? equipoNombre : '']]);
-  if (nuevo) hoja.getRange(i + 1, 9).setValue("'" + telefono);
   return { ok: true, nombre: String(datos[i][1]).split(' ')[0] };
 }
 
@@ -101,7 +101,6 @@ function liberarEquipo_(hoja, datos, i) {
   const heredero = datos.findIndex((f, n) => n > 0 && n !== i && Number(f[5]) === equipo);
   if (heredero > 0) {
     hoja.getRange(heredero + 1, 7).setValue(nombre);
-    if (datos[i][8]) hoja.getRange(heredero + 1, 9).setValue("'" + String(datos[i][8]));
   }
 }
 
@@ -112,7 +111,6 @@ function salirEquipo_(d) {
   if (!r.datos[r.i][5]) return { ok: false, error: 'No estás en ningún equipo.' };
   liberarEquipo_(r.hoja, r.datos, r.i);
   r.hoja.getRange(r.i + 1, 6, 1, 2).setValues([['', '']]);
-  r.hoja.getRange(r.i + 1, 9).setValue('');
   return { ok: true, nombre: String(r.datos[r.i][1]).split(' ')[0] };
 }
 
@@ -162,6 +160,10 @@ function doPost(e) {
       return json_({ ok: false, error: 'Ya existe una inscripción con ese email.' });
     }
     const imagen = d.imagen === 'Sí' ? 'Sí' : 'No';
+    const telefono = String(d.telefono || '').replace(/[\s.\-()]/g, '').slice(0, 16);
+    if (!/^\+?\d{9,15}$/.test(telefono)) {
+      return json_({ ok: false, error: 'Escribe un teléfono válido (9 cifras).' });
+    }
 
     // Plazas cubiertas: se apunta a la lista de espera, sin equipo.
     const conPlaza = filas.filter(f => !esEspera_(f)).length;
@@ -169,7 +171,7 @@ function doPost(e) {
       hoja.appendRow([
         new Date(), nombre, apellidos, email,
         String(d.club || '').slice(0, 80),
-        '', '', ESPERA, '', imagen
+        '', '', ESPERA, "'" + telefono, imagen
       ]);
       const puesto = filas.filter(f => esEspera_(f)).length + 1;
       return json_({ ok: true, espera: true, puesto: puesto });
@@ -177,7 +179,6 @@ function doPost(e) {
 
     const equipo = d.equipo ? Number(d.equipo) : '';
     const equipoNombre = String(d.equipoNombre || '').trim().slice(0, 30);
-    const telefono = String(d.telefono || '').replace(/[\s.\-()]/g, '').slice(0, 16);
     if (equipo) {
       const error = validarEquipo_(filas, equipo, equipoNombre, telefono);
       if (error) return json_({ ok: false, error: error });
@@ -189,7 +190,7 @@ function doPost(e) {
       equipo,
       equipoNombre,
       'Pendiente de pago',
-      telefono ? "'" + telefono : '',
+      "'" + telefono,
       imagen
     ]);
     return json_({ ok: true });
