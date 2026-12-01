@@ -1386,7 +1386,9 @@ function equipos(){
     if(!e.nombre && p.equipoNombre) e.nombre = p.equipoNombre;
     e.miembros.push(visible(p));
   });
-  return [...m.values()].sort((a,b)=>a.id-b.id);
+  /* Los equipos con calle asignada van primero, por orden de calle (1 a 6); el resto, después, por número */
+  const orden = e => { const c = calleDe(e.nombre); return c ? c : 100+e.id; };
+  return [...m.values()].sort((a,b)=>orden(a)-orden(b));
 }
 
 /* Cómo se ve a una persona en la web: nombre de pila + inicial del primer apellido (p. ej. "Ana G.") */
