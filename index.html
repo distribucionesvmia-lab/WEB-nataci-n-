@@ -1202,6 +1202,11 @@ tr.especie td:last-child{font-weight:600;font-size:.8rem;color:var(--suave);whit
 .lane.doble .seg::after{display:none!important}
 /* En las calles compartidas, la raya va una sola vez, en el medio de la calle principal (entre las dos subcalles) */
 .lane.doble::after{display:block!important;z-index:3}
+
+/* Escaleras pegadas al borde exterior de la piscina */
+.esc.izq{left:-21px!important}.esc.der{right:-21px!important}
+.esc svg{transform:scale(.9)}
+@media (max-width:420px){.esc.izq{left:-15px!important}.esc.der{right:-15px!important}}
 </style>
 </head>
 <body>
@@ -1661,7 +1666,7 @@ function pintar(){
     else if(e.vacio) st = el("span","estado falta","0/"+CONFIG.MAX_EQUIPO+" · libre");
     else st = el("span","estado falta",n+"/"+CONFIG.MAX_EQUIPO+" · faltan "+(CONFIG.MIN_EQUIPO-n));
     const calle = calleDeEq(e);
-    if(calle){ const w = el("div","tit-eq"); const comp = calle>NUM_CALLES ? " · con la "+calleFisica(calle) : (compañeraDe(calle)?" · con la "+compañeraDe(calle):""); w.append(el("span","calle-tag","Calle "+calle+comp), t); h.append(w,st); }
+    if(calle){ const w = el("div","tit-eq"); const etq = calle>NUM_CALLES ? "Subcalle "+calle+" · de la calle "+calleFisica(calle) : "Calle "+calle+(compañeraDe(calle)?" · con la subcalle "+compañeraDe(calle):""); w.append(el("span","calle-tag",etq), t); h.append(w,st); }
     else h.append(t,st);
     const ul = el("ul"); e.miembros.forEach(x=>ul.appendChild(el("li",null,x)));
     c.append(h,ul);
@@ -1949,7 +1954,7 @@ function pintarPiscina(eq){
       else b.append(el("b",null,"Libre"));
       return b;
     };
-    const rotulo = n => { const tx = el("div","lane-txt"); tx.append(el("span","cal","CALLE"), el("span","num"+(n<=NUM_CALLES?" gr":""),String(n))); return tx; };
+    const rotulo = n => { const tx = el("div","lane-txt"); tx.append(el("span","cal",n<=NUM_CALLES?"CALLE":"SUB"), el("span","num"+(n<=NUM_CALLES?" gr":""),String(n))); return tx; };
     let lane;
     if(otra){
       // calle compartida: dos tramos uno detrás de otro en vertical (calle 1 → equipo 1, y más abajo el equipo 7)
@@ -1975,7 +1980,7 @@ function pintarPiscina(eq){
   const fin = el("div","pool-fin"); fin.setAttribute("aria-hidden","true"); pool.appendChild(fin);
 
   const nota = $("pi-nota");
-  nota.textContent = nadando+" persona"+(nadando===1?"":"s")+" con equipo en calle"+(sinCalle.length?" · Equipos sin calle asignada todavía: "+sinCalle.map(e=>(e.nombre||("Equipo "+e.id))+" ("+e.miembros.length+")").join(", "):"")+".";
+  nota.textContent = nadando+" persona"+(nadando===1?"":"s")+" con equipo en calle"+(sinCalle.length?" · Equipos sin calle ni subcalle todavía: "+sinCalle.map(e=>(e.nombre||("Equipo "+e.id))+" ("+e.miembros.length+")").join(", "):"")+".";
 }
 
 function mostrar(t,tipo){ const m=$("msg"); m.textContent=t; m.className="msg "+tipo; m.hidden=false; }
