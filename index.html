@@ -1231,6 +1231,14 @@ tr.especie td:last-child{font-weight:600;font-size:.8rem;color:var(--suave);whit
 /* Los banderines sobresalen algo más por los laterales */
 .ban{left:-46px!important;right:-46px!important}
 @media (max-width:420px){.ban{left:-32px!important;right:-32px!important}}
+
+/* Escaleras totalmente pegadas al borde de la piscina */
+.esc.izq{left:-6px!important}.esc.der{right:-6px!important}
+@media (max-width:420px){.esc.izq{left:-5px!important}.esc.der{right:-5px!important}}
+
+/* Escaleras en los dos bordes de la piscina: dos junto al borde del trampolín y dos junto al borde del otro extremo */
+.esc.e1,.esc.e3{top:8px!important;bottom:auto!important}
+.esc.e2,.esc.e4{top:auto!important;bottom:46px!important}
 </style>
 </head>
 <body>
