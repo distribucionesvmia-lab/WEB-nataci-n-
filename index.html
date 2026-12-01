@@ -1044,6 +1044,22 @@ tr.especie td:last-child{font-weight:600;font-size:.8rem;color:var(--suave);whit
     linear-gradient(180deg,#dfe9f2,#cfdde9)}
 .pool-fin::before{content:"";position:absolute;left:0;right:0;top:0;height:9px;background:linear-gradient(180deg,#9fd3f0,#7fc2e8);box-shadow:0 1px 0 rgba(255,255,255,.7) inset}
 .pool-fin::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(12,53,99,.22)}
+
+/* 10 calles: la piscina se desplaza en horizontal en pantallas estrechas */
+.pool{max-width:980px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
+.pool-lanes{grid-template-columns:repeat(10,minmax(64px,1fr))!important;min-width:660px}
+.pool-fin{min-width:660px}
+@media (min-width:1000px){.pool-lanes,.pool-fin{min-width:0}}
+.pool-despl{display:none;margin:8px 0 0;font-size:.78rem;color:var(--suave);text-align:center}
+@media (max-width:700px){.pool-despl{display:block}}
+
+/* Calle con dos equipos: las dos cajas de nombre se reparten la altura */
+.lane-eq .eq-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%}
+.lane.doble .lane-eq{padding:0;gap:0;justify-content:stretch}
+.lane.doble .lane-eq .eq-item{flex:1;padding:3px 2px}
+.lane.doble .lane-eq .eq-item+.eq-item{border-top:2px solid #fff}
+.lane.doble .lane-eq b{font-size:.58rem;-webkit-line-clamp:3}
+.lane.doble .lane-eq small{font-size:.54rem}
 </style>
 </head>
 <body>
@@ -1240,6 +1256,7 @@ tr.especie td:last-child{font-weight:600;font-size:.8rem;color:var(--suave);whit
       <h2 class="titulo deporte" id="pi">La piscina</h2>
       <p class="pi-sub">Cada equipo nada en su calle.</p>
       <div class="pool" id="pool" role="img" aria-label="Piscina vista desde arriba con la calle y los nadadores de cada equipo"></div>
+      <p class="pool-despl">Desliza hacia los lados para ver las 10 calles →</p>
       <p class="pi-nota" id="pi-nota"></p>
     </section>
 
@@ -1409,7 +1426,7 @@ function equipos(){
     e.miembros.push(visible(p));
   });
   /* Los equipos con calle asignada van primero, por orden de calle (1 a 6); el resto, después, por número */
-  const orden = e => { const c = calleDe(e.nombre); return c ? c : 100+e.id; };
+  const orden = e => { const c = calleDe(e.nombre); return c ? c : 100+e.id; };   // los extra van después, por número
   return [...m.values()].sort((a,b)=>orden(a)-orden(b));
 }
 
@@ -1467,13 +1484,25 @@ const cortoDe = nombre => { const f = equipoFijo(nombre); return f ? f[3] : Stri
 const COLORES = ["#d6336c","#0c8599","#364fc7","#66a80f","#ae3ec9","#1098ad","#9c6644","#087f5b","#a61e4d","#495057","#5c940d","#e8590c","#862e9c","#2b8a3e"];
 const colorEquipo = id => COLORES[((Number(id)||1)-1) % COLORES.length];
 
+let CALLES_EXTRA = new Map();   // id de equipo -> calle (7 a 10) para los que no tienen una fija
+const calleDeEq = e => calleDe(e.nombre) || CALLES_EXTRA.get(e.id) || null;
+function repartirCalles(eq){
+  CALLES_EXTRA = new Map(); let sig = 7;
+  let comp = 1;   // calle que comparte el siguiente equipo cuando ya están ocupadas las 10
+  eq.filter(e=>!calleDe(e.nombre)).sort((a,b)=>a.id-b.id).forEach(e=>{
+    if(sig<=NUM_CALLES) CALLES_EXTRA.set(e.id,sig++);
+    else if(comp<=NUM_CALLES) CALLES_EXTRA.set(e.id,comp++);   // 2 equipos por calle
+  });
+}
+
 function pintar(){
   const eq = equipos(), total = inscritos.length;
+  repartirCalles(eq);
   const grupos = eq.slice();
   Object.entries(NOMBRES_FIJOS).forEach(([calle,nombre])=>{
     if(!eq.some(e=>calleDe(e.nombre)===Number(calle))) grupos.push({id:null,nombre,miembros:[],vacio:true});
   });
-  grupos.sort((a,b)=>{ const o = e => calleDe(e.nombre) || 100+(e.id||0); return o(a)-o(b); });
+  grupos.sort((a,b)=>{ const o = e => calleDeEq(e) || 100+(e.id||0); return o(a)-o(b); });
   $("total").textContent = total;
   $("barra").style.width = Math.min(100,total/CONFIG.PLAZAS*100)+"%";
 
@@ -1491,7 +1520,7 @@ function pintar(){
     else if(n>=CONFIG.MIN_EQUIPO) st = el("span","estado listo",n+"/"+CONFIG.MAX_EQUIPO);
     else if(e.vacio) st = el("span","estado falta","0/"+CONFIG.MAX_EQUIPO+" · libre");
     else st = el("span","estado falta",n+"/"+CONFIG.MAX_EQUIPO+" · faltan "+(CONFIG.MIN_EQUIPO-n));
-    const calle = calleDe(e.nombre);
+    const calle = calleDeEq(e);
     if(calle){ const w = el("div","tit-eq"); w.append(el("span","calle-tag","Calle "+calle), t); h.append(w,st); }
     else h.append(t,st);
     const ul = el("ul"); e.miembros.forEach(x=>ul.appendChild(el("li",null,x)));
@@ -1757,29 +1786,36 @@ function aplicarCierre(){
 }
 
 /* ===== Piscina simulada: calles en vertical (6 · 5 · 4 · 3 · 2 · 1), una por equipo ===== */
-const NUM_CALLES = 6;
+const NUM_CALLES = 10;   // hasta 10 equipos
 const NADADORES_MOVILES = false;   // pon true para que los nadadores recorran cada calle (de momento desactivado)
 function pintarPiscina(eq){
   const pool = $("pool"); if(!pool) return;
   pool.textContent = "";
   const porCalle = new Map(), sinCalle = [];
-  eq.forEach(e=>{ const c = calleDe(e.nombre); if(c) porCalle.set(c,e); else sinCalle.push(e); });
+  eq.forEach(e=>{ const c = calleDeEq(e); if(c){ if(!porCalle.has(c)) porCalle.set(c,[]); porCalle.get(c).push(e); } else sinCalle.push(e); });
 
 
   const lanes = el("div","pool-lanes"); let nadando = 0;
   for(let c=NUM_CALLES;c>=1;c--){
-    const e = porCalle.get(c), lane = el("div","lane"+(e?"":" libre"));
-    const col = e ? (colorFijo(e.nombre) || colorEquipo(e.id)) : null;
-    if(col){ lane.style.setProperty("--tc",col); if(esClaro(col)) lane.classList.add("claro"); }
+    const eqs = porCalle.get(c) || [], e = eqs[0], lane = el("div","lane"+(e?"":" libre")+(eqs.length>1?" doble":""));
+    const colDe = x => colorFijo(x.nombre) || colorEquipo(x.id);
+    if(e){ const col = colDe(e); lane.style.setProperty("--tc",col); if(esClaro(col)) lane.classList.add("claro"); }
     const b = el("div","lane-eq");
-    if(e){ const nb = el("b"); nb.append(el("span","largo",e.nombre||("Equipo "+e.id)), el("span","corto",cortoDe(e.nombre)||("Equipo "+e.id))); b.append(nb, el("small",null,e.miembros.length+"/"+CONFIG.MAX_EQUIPO)); }
+    if(e){
+      eqs.forEach(x=>{
+        const it = el("div","eq-item"), cx = colDe(x);
+        if(eqs.length>1){ it.style.background = cx; it.style.color = esClaro(cx) ? "#1c1500" : "#fff"; }
+        const nb = el("b"); nb.append(el("span","largo",x.nombre||("Equipo "+x.id)), el("span","corto",cortoDe(x.nombre)||("Equipo "+x.id)));
+        it.append(nb, el("small",null,x.miembros.length+"/"+CONFIG.MAX_EQUIPO)); b.appendChild(it);
+      });
+    }
     else b.append(el("b",null,"Libre"));
     lane.appendChild(b);
     const tr = el("div","tramp"); tr.innerHTML = '<svg viewBox="0 0 60 26" width="44" height="19" aria-hidden="true"><rect x="2" y="16" width="16" height="8" rx="1.5" fill="currentColor" opacity=".55"/><path d="M6 16h40l12-6v6l-12 4H6z" fill="currentColor"/></svg>'; tr.title = "Trampolín de la calle "+c;
     lane.appendChild(tr);
     const tx = el("div","lane-txt"); tx.append(el("span","cal","CALLE"), el("span","num",String(c)));
     lane.appendChild(tx);
-    if(e) nadando += e.miembros.length;
+    eqs.forEach(x=>{ nadando += x.miembros.length; });
     if(e && NADADORES_MOVILES) e.miembros.forEach((m,i)=>{
       const sw = el("span","sw"); sw.title = m; sw.tabIndex = 0;
       const dur = 13 + ((i*7+c*3)%9)*1.5;                          // velocidad distinta por nadador
