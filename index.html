@@ -991,7 +991,7 @@ tr.especie td:last-child{font-weight:600;font-size:.8rem;color:var(--suave);whit
 .pool-lanes{display:grid;grid-template-columns:repeat(6,1fr)}
 .lane{--tc:#9fb3c8;position:relative;height:var(--H);overflow:hidden;
   background:linear-gradient(180deg,color-mix(in srgb,var(--tc) 88%,#fff) 0%,color-mix(in srgb,var(--tc) 52%,#fff) 38%,color-mix(in srgb,var(--tc) 18%,#fff) 74%,#f6fbff 100%)}
-.lane+.lane::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;z-index:4;background:repeating-linear-gradient(180deg,var(--llama) 0 8px,#fff 8px 10px,var(--azul) 10px 18px,#fff 18px 20px);box-shadow:0 0 2px rgba(0,0,0,.25)}
+.lane+.lane::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;z-index:4;background:repeating-linear-gradient(180deg,#1a6fc0 0 9px,#fff 9px 11px,#1a6fc0 11px 20px,#e8f1fa 20px 22px);box-shadow:0 0 2px rgba(0,0,0,.25)}
 .lane.libre{background:linear-gradient(180deg,#d5dfe9 0%,#e9f0f6 60%,#f6fbff 100%)}
 .lane+.lane .lane-eq,.lane+.lane .lane-txt{left:3px}
 .lane-eq{position:absolute;left:0;right:0;top:0;height:var(--blk);z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px 3px;text-align:center;background:var(--tc);color:#fff;box-shadow:0 3px 8px rgba(12,53,99,.25)}
@@ -1110,7 +1110,7 @@ tr.especie td:last-child{font-weight:600;font-size:.8rem;color:var(--suave);whit
 
 /* Banderines (cuerdas con banderas) cruzando todas las calles, a cada extremo */
 .pool-lanes{position:relative}
-.ban{position:absolute;left:0;right:0;height:18px;z-index:6;pointer-events:none;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2272%22%20height%3D%2218%22%3E%3Cline%20x1%3D%220%22%20y1%3D%221.5%22%20x2%3D%2272%22%20y2%3D%221.5%22%20stroke%3D%22%2333475b%22%20stroke-width%3D%221.6%22/%3E%3Cpolygon%20points%3D%223%2C2%2021%2C2%2012%2C16%22%20fill%3D%22%23e23b2e%22/%3E%3Cpolygon%20points%3D%2227%2C2%2045%2C2%2036%2C16%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%238fa6bd%22%20stroke-width%3D%221%22/%3E%3Cpolygon%20points%3D%2251%2C2%2069%2C2%2060%2C16%22%20fill%3D%22%231a6fc0%22/%3E%3C/svg%3E") repeat-x 0 0/72px 18px;filter:drop-shadow(0 1px 1px rgba(12,53,99,.35))}
+.ban{position:absolute;left:0;right:0;height:18px;z-index:6;pointer-events:none;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2272%22%20height%3D%2218%22%3E%3Cline%20x1%3D%220%22%20y1%3D%221.5%22%20x2%3D%2272%22%20y2%3D%221.5%22%20stroke%3D%22%2333475b%22%20stroke-width%3D%221.6%22/%3E%3Cpolygon%20points%3D%223%2C2%2021%2C2%2012%2C16%22%20fill%3D%22%23d3262f%22/%3E%3Cpolygon%20points%3D%2227%2C2%2045%2C2%2036%2C16%22%20fill%3D%22%23d3262f%22/%3E%3Cpolygon%20points%3D%2251%2C2%2069%2C2%2060%2C16%22%20fill%3D%22%23d3262f%22/%3E%3C/svg%3E") repeat-x 0 0/72px 18px;filter:drop-shadow(0 1px 1px rgba(12,53,99,.35))}
 .ban.b1{top:150px}
 .ban.b2{bottom:5.5%}
 .ban{background-size:54px 13.5px!important;height:14px}
@@ -1118,6 +1118,17 @@ tr.especie td:last-child{font-weight:600;font-size:.8rem;color:var(--suave);whit
 .lane-txt,.lane.doble .seg .lane-txt{top:172px!important}
 .lane.doble .seg .lane-txt{top:172px!important}
 @media (min-width:760px){.ban.b1{top:158px}.lane-txt,.lane.doble .seg .lane-txt{top:182px!important}}
+
+/* Orilla de la piscina con las 4 escaleras (dos a cada lado) */
+.pool{padding-inline:22px;background:linear-gradient(90deg,#dfe9f2 0 22px,transparent 22px calc(100% - 22px),#dfe9f2 calc(100% - 22px))}
+.pool-top,.pool-fin{margin-inline:-22px}
+.esc{position:absolute;width:22px;height:46px;z-index:7;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.esc.izq{left:-22px}.esc.der{right:-22px}
+.esc.e1,.esc.e3{top:22%}.esc.e2,.esc.e4{top:68%}
+@media (max-width:420px){.pool{padding-inline:16px;background:linear-gradient(90deg,#dfe9f2 0 16px,transparent 16px calc(100% - 16px),#dfe9f2 calc(100% - 16px))}.pool-fin{margin-inline:-16px}.esc{width:16px}.esc.izq{left:-16px}.esc.der{right:-16px}.esc svg{width:15px}}
+/* foto real de la piscina ocupando todo el ancho */
+.fotos .f3{grid-column:1/-1;aspect-ratio:16/8}
+@media (max-width:560px){.fotos .f3{aspect-ratio:16/10}}
 </style>
 </head>
 <body>
@@ -1219,6 +1230,7 @@ tr.especie td:last-child{font-weight:600;font-size:.8rem;color:var(--suave);whit
       <div class="fotos">
         <figure class="f1"><img src="img/piscina-salida.jpg" alt="Calles de la piscina cubierta de Medina del Campo vistas desde el poyete de salida" loading="lazy"><figcaption>Salida desde el poyete</figcaption></figure>
         <figure class="f2"><img src="img/piscina.jpg" alt="Vista general de la piscina cubierta municipal de Medina del Campo" loading="lazy"><figcaption>Piscina cubierta municipal</figcaption></figure>
+        <figure class="f3"><img src="img/piscina3.jpg" alt="Las calles de la piscina con las corcheras azules y los banderines rojos" loading="lazy" decoding="async"><figcaption>Calles, corcheras y banderines</figcaption></figure>
       </div>
       <div class="mapa">
         <div class="mapa-fondo" aria-hidden="true">
@@ -1883,6 +1895,8 @@ function pintarPiscina(eq){
     }
     lanes.appendChild(lane);
   }
+  const esc = '<svg viewBox="0 0 22 46" width="20" height="42" aria-hidden="true"><path d="M5 3v38M17 3v38" stroke="#7d8d9e" stroke-width="2.4" stroke-linecap="round"/><path d="M5 3q-3 0-3 4M17 3q3 0 3 4" stroke="#7d8d9e" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M5 12h12M5 21h12M5 30h12M5 38h12" stroke="#c4cfda" stroke-width="2.6" stroke-linecap="round"/></svg>';
+  ["esc e1 izq","esc e2 izq","esc e3 der","esc e4 der"].forEach(c=>{ const d = el("div",c); d.setAttribute("aria-hidden","true"); d.innerHTML = esc; d.title = "Escalera"; lanes.appendChild(d); });   // 4 escaleras: 2 a cada lado
   ["ban b1","ban b2"].forEach(c=>{ const d = el("div",c); d.setAttribute("aria-hidden","true"); lanes.appendChild(d); });   // banderines a cada extremo
   pool.appendChild(lanes);
   const fin = el("div","pool-fin"); fin.setAttribute("aria-hidden","true"); pool.appendChild(fin);
