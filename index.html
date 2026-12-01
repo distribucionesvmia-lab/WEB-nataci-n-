@@ -1309,6 +1309,19 @@ tr.especie td:last-child{font-weight:600;font-size:.8rem;color:var(--suave);whit
 @media (max-width:420px){.pool{--H:790px}}
 .ban.b2{bottom:calc(34px + var(--y0) + var(--d3))!important}
 @media (min-width:760px){.ban.b2{bottom:calc(34px + var(--y0) + var(--d3))!important}}
+
+/* Banderines cerca del borde: a un ~12 % del largo de la piscina, justo debajo de las cajas de nombre, arriba y abajo por igual */
+.pool,.lane.doble .seg{--blk:84px}
+@media (min-width:760px){.pool,.lane.doble .seg{--blk:92px}}
+.pool{--y0:var(--blk);--d3:0px;--H:700px}
+@media (min-width:760px){.pool{--H:760px}}
+@media (max-width:420px){.pool{--H:690px}}
+.lane-eq{padding:4px 2px;gap:3px}
+.lane-eq b{font-size:.74rem}
+.lane.doble .seg .lane-eq b{font-size:.58rem!important;max-height:56px!important}
+.lane.doble .seg .lane-eq b .corto{max-height:56px!important}
+.lane.doble .seg .lane-eq small,.lane-eq small{font-size:.54rem}
+@media (min-width:760px){.lane-eq b{font-size:.86rem}.lane.doble .seg .lane-eq b{font-size:.7rem!important;max-height:62px!important}.lane.doble .seg .lane-eq b .corto{max-height:62px!important}}
 </style>
 </head>
 <body>
