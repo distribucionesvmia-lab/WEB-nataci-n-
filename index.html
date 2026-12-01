@@ -979,6 +979,47 @@ tr.especie td:last-child{font-weight:600;font-size:.8rem;color:var(--suave);whit
 .calle-tag::before{content:"";width:14px;height:3px;border-radius:2px;background:rgba(255,255,255,.85)}
 .equipo.claro .calle-tag{color:#1c1500}
 .equipo.claro .calle-tag::before{background:rgba(28,21,0,.7)}
+
+/* ===== Piscina simulada (calles en vertical) ===== */
+.pi-sub{color:var(--suave);font-size:.92rem;margin:-6px 0 16px;max-width:62ch}
+.pi-nota{margin-top:12px;font-size:.84rem;color:var(--suave)}
+.pool{--H:430px;--blk:104px;position:relative;border-radius:14px;overflow:hidden;border:7px solid #d9e6f1;box-shadow:inset 0 0 0 2px #fff,0 10px 28px rgba(12,53,99,.14);background:#fff;max-width:760px;margin-inline:auto}
+.pool-borde{display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(180deg,#e7eff7,#d3e1ee);color:var(--marino);font:700 .72rem var(--body);letter-spacing:.2em;text-transform:uppercase}
+.pool-top{height:30px;border-bottom:3px solid rgba(12,53,99,.18)}
+.pool-fin{height:22px;border-top:3px solid rgba(12,53,99,.18);font-size:.62rem;color:var(--suave)}
+.pool-lanes{display:grid;grid-template-columns:repeat(6,1fr)}
+.lane{--tc:#9fb3c8;position:relative;height:var(--H);overflow:hidden;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--tc) 88%,#fff) 0%,color-mix(in srgb,var(--tc) 52%,#fff) 38%,color-mix(in srgb,var(--tc) 18%,#fff) 74%,#f6fbff 100%)}
+.lane+.lane{border-left:5px solid transparent;background-clip:padding-box}
+.lane+.lane::before{content:"";position:absolute;left:-5px;top:0;bottom:0;width:5px;z-index:4;background:repeating-linear-gradient(180deg,#e23b2e 0 10px,#fff 10px 15px,#1a6fc0 15px 25px,#fff 25px 30px);box-shadow:0 0 2px rgba(0,0,0,.25)}
+.lane.libre{background:linear-gradient(180deg,#d5dfe9 0%,#e9f0f6 60%,#f6fbff 100%)}
+.lane-eq{position:absolute;left:0;right:0;top:0;height:var(--blk);z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px 3px;text-align:center;background:var(--tc);color:#fff;box-shadow:0 3px 8px rgba(12,53,99,.25)}
+.lane.claro .lane-eq{color:#1c1500}
+.lane.libre .lane-eq{background:#b9c7d6;color:#fff;box-shadow:none}
+.lane-eq b{font:800 .82rem/.95 var(--display);text-transform:uppercase;letter-spacing:.02em;overflow:hidden;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;word-break:break-word}
+.lane-eq small{font:700 .62rem var(--body);letter-spacing:.06em;opacity:.9}
+.lane-txt{position:absolute;left:0;right:0;top:calc(var(--blk) + 34px);z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;color:#0c1b2e;opacity:.82;pointer-events:none}
+.lane-txt .cal{writing-mode:vertical-rl;text-orientation:upright;font:800 1.15rem var(--display);letter-spacing:.06em;line-height:1}
+.lane-txt .num{font:800 2.3rem/1 var(--display)}
+.lane.libre .lane-txt{opacity:.45}
+
+/* Nadador: cabeza abajo, color del equipo. Recorre la calle desde el trampolín hasta el otro extremo */
+.sw{position:absolute;left:calc(50% - 7px + var(--x));top:calc(var(--blk) + 14px);width:14px;height:34px;border-radius:99px;z-index:3;background:var(--tc);outline:2px solid rgba(255,255,255,.85);box-shadow:0 2px 5px rgba(12,53,99,.35);
+  animation:cruza var(--t) linear var(--d) infinite;will-change:transform}
+.sw::before{content:"";position:absolute;left:1px;bottom:-5px;width:12px;height:12px;border-radius:50%;background:#f4c9a6;box-shadow:0 0 0 2px var(--tc)}
+.sw::after{content:"";position:absolute;left:-2px;top:-14px;width:18px;height:18px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.8),transparent)}
+.lane.claro .sw{outline-color:rgba(28,21,0,.55)}
+.sw-n{position:absolute;left:50%;top:-22px;transform:translateX(-50%) rotate(var(--giro,0deg));padding:1px 7px;border-radius:6px;background:var(--marino);color:#fff;font:700 .66rem var(--body);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s;z-index:6}
+.sw:hover .sw-n,.sw:focus .sw-n{opacity:1}
+@keyframes cruza{
+  0%{transform:translateY(0) rotate(0)}
+  49.9%{transform:translateY(calc(var(--H) - var(--blk) - 78px)) rotate(0)}
+  50%{transform:translateY(calc(var(--H) - var(--blk) - 78px)) rotate(180deg)}
+  99.9%{transform:translateY(0) rotate(180deg)}
+  100%{transform:translateY(0) rotate(0)}}
+@media (min-width:760px){.pool{--H:520px;--blk:118px}.lane-eq b{font-size:1.05rem}.lane-txt .cal{font-size:1.5rem}.lane-txt .num{font-size:3rem}.sw{width:16px;height:38px;left:calc(50% - 8px + var(--x) * 1.4)}.sw::before{width:14px;height:14px;left:1px}}
+@media (max-width:420px){.pool{--H:420px;--blk:108px}.lane-eq{padding:6px 1px}.lane-eq b{font-size:.6rem;letter-spacing:0;word-break:normal;overflow-wrap:normal;-webkit-line-clamp:6}.lane-eq small{font-size:.58rem}.sw{left:calc(50% - 7px + var(--x) * .8)}}
+@media (prefers-reduced-motion:reduce){.sw{animation:none}}
 </style>
 </head>
 <body>
@@ -1168,6 +1209,14 @@ tr.especie td:last-child{font-weight:600;font-size:.8rem;color:var(--suave);whit
         <div class="barra" aria-hidden="true"><i id="barra"></i><span class="meta">META</span></div>
         <div class="equipos" id="lista"></div>
       </div>
+    </section>
+
+    <!-- Piscina simulada -->
+    <section class="card piscina-card" aria-labelledby="pi">
+      <h2 class="titulo deporte" id="pi">La piscina</h2>
+      <p class="pi-sub">Cada equipo nada en su calle. El color va desde el trampolín hasta el otro extremo de la piscina.</p>
+      <div class="pool" id="pool" role="img" aria-label="Piscina vista desde arriba con la calle y los nadadores de cada equipo"></div>
+      <p class="pi-nota" id="pi-nota"></p>
     </section>
 
     <!-- Cuentas -->
@@ -1455,6 +1504,7 @@ function pintar(){
   if(cerrado()) lista.appendChild(el("p","gestion","Inscripciones y cambios cerrados desde las 00:00 del día del evento."));
   else lista.appendChild(gestionBtn());
   aplicarCierre();
+  pintarPiscina(eq);
   $("cu-n").textContent = inscritos.length;
   $("cu-imp").textContent = (inscritos.length*10).toLocaleString("es-ES");
   const ne = $("n-espera"); ne.hidden = !espera.length; ne.textContent = "· "+espera.length+" en lista de espera";
@@ -1649,6 +1699,47 @@ function aplicarCierre(){
   const top = $("cta-top"); if(top) top.style.display = c ? "none" : "";
   document.querySelectorAll('.hero2 .h-acciones .btn').forEach(a=>{ a.textContent = c ? "Ver inscritos" : "Inscribirme"; });
   if(c){ ["dlg","dlg2"].forEach(id=>{ const d=$(id); if(d && d.open) d.close(); }); }
+}
+
+/* ===== Piscina simulada: calles en vertical (6 · 5 · 4 · 3 · 2 · 1), una por equipo ===== */
+const NUM_CALLES = 6;
+const NADADORES_MOVILES = false;   // pon true para que los nadadores recorran cada calle (de momento desactivado)
+function pintarPiscina(eq){
+  const pool = $("pool"); if(!pool) return;
+  pool.textContent = "";
+  const porCalle = new Map(), sinCalle = [];
+  eq.forEach(e=>{ const c = calleDe(e.nombre); if(c) porCalle.set(c,e); else sinCalle.push(e); });
+
+  const top = el("div","pool-borde pool-top");
+  top.innerHTML = '<svg viewBox="0 0 64 20" width="46" height="15" aria-hidden="true"><path d="M2 8h38l10-5 12 6-12 3H2z" fill="currentColor"/><rect x="2" y="12" width="14" height="6" rx="1" fill="currentColor" opacity=".55"/></svg><span>Trampolín</span>';
+  pool.appendChild(top);
+
+  const lanes = el("div","pool-lanes"); let nadando = 0;
+  for(let c=NUM_CALLES;c>=1;c--){
+    const e = porCalle.get(c), lane = el("div","lane"+(e?"":" libre"));
+    const col = e ? (colorFijo(e.nombre) || colorEquipo(e.id)) : null;
+    if(col){ lane.style.setProperty("--tc",col); if(esClaro(col)) lane.classList.add("claro"); }
+    const b = el("div","lane-eq");
+    if(e){ b.append(el("b",null,e.nombre||("Equipo "+e.id)), el("small",null,e.miembros.length+"/"+CONFIG.MAX_EQUIPO)); }
+    else b.append(el("b",null,"Libre"));
+    lane.appendChild(b);
+    const tx = el("div","lane-txt"); tx.append(el("span","cal","CALLE"), el("span","num",String(c)));
+    lane.appendChild(tx);
+    if(e) nadando += e.miembros.length;
+    if(e && NADADORES_MOVILES) e.miembros.forEach((m,i)=>{
+      const sw = el("span","sw"); sw.title = m; sw.tabIndex = 0;
+      const dur = 13 + ((i*7+c*3)%9)*1.5;                          // velocidad distinta por nadador
+      sw.style.cssText = "--t:"+dur.toFixed(1)+"s;--d:-"+((i*5.3+c*2.1)%dur).toFixed(1)+"s;--x:"+([-14,0,14][i%3])+"px";
+      sw.appendChild(el("span","sw-n",m));
+      lane.appendChild(sw);
+    });
+    lanes.appendChild(lane);
+  }
+  pool.appendChild(lanes);
+  const fin = el("div","pool-borde pool-fin"); fin.textContent = "Otro extremo"; pool.appendChild(fin);
+
+  const nota = $("pi-nota");
+  nota.textContent = nadando+" persona"+(nadando===1?"":"s")+" con equipo en calle"+(sinCalle.length?" · Equipos sin calle asignada todavía: "+sinCalle.map(e=>(e.nombre||("Equipo "+e.id))+" ("+e.miembros.length+")").join(", "):"")+".";
 }
 
 function mostrar(t,tipo){ const m=$("msg"); m.textContent=t; m.className="msg "+tipo; m.hidden=false; }
