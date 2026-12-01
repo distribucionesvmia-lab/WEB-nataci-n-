@@ -1322,6 +1322,12 @@ tr.especie td:last-child{font-weight:600;font-size:.8rem;color:var(--suave);whit
 .lane.doble .seg .lane-eq b .corto{max-height:56px!important}
 .lane.doble .seg .lane-eq small,.lane-eq small{font-size:.54rem}
 @media (min-width:760px){.lane-eq b{font-size:.86rem}.lane.doble .seg .lane-eq b{font-size:.7rem!important;max-height:62px!important}.lane.doble .seg .lane-eq b .corto{max-height:62px!important}}
+
+/* Los nombres de los equipos van entre los dos banderines (no por detrás del de arriba), y debajo el rótulo de la calle */
+.lane-eq,.lane.doble .seg .lane-eq{top:calc(var(--blk) + 30px)!important}
+.lane-txt,.lane.doble .seg .lane-txt{top:calc(var(--blk) * 2 + 42px)!important}
+.lane::after{top:calc(var(--blk) * 2 + 42px)!important}
+@media (min-width:760px){.lane-eq,.lane.doble .seg .lane-eq{top:calc(var(--blk) + 32px)!important}.lane-txt,.lane.doble .seg .lane-txt{top:calc(var(--blk) * 2 + 46px)!important}.lane::after{top:calc(var(--blk) * 2 + 46px)!important}}
 </style>
 </head>
 <body>
