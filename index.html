@@ -972,6 +972,13 @@ tr.especie td:last-child{font-weight:600;font-size:.8rem;color:var(--suave);whit
 .equipo.claro h3{color:color-mix(in srgb,var(--tc) 36%,#150f00)}
 .equipo.claro .unir:not(.soy){color:#1c1500}
 .equipo.claro .estado{color:#4a3d00}
+
+/* Calle de la piscina asignada al equipo */
+.tit-eq{min-width:0}
+.calle-tag{display:inline-flex;align-items:center;gap:6px;margin-bottom:3px;padding:2px 9px;border-radius:99px;background:var(--tc);color:#fff;font:700 .66rem var(--body);letter-spacing:.14em;text-transform:uppercase}
+.calle-tag::before{content:"";width:14px;height:3px;border-radius:2px;background:rgba(255,255,255,.85)}
+.equipo.claro .calle-tag{color:#1c1500}
+.equipo.claro .calle-tag::before{background:rgba(28,21,0,.7)}
 </style>
 </head>
 <body>
@@ -1354,13 +1361,25 @@ function nombreConInicial(nombre, apellidos){
 
 function el(tag,cls,txt){ const e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
 
-/* Cada equipo tiene su color, fijo según su número: se ve igual para todo el mundo */
-/* azul 0315fe · rosa · verde 54fc02 · morado ca03fc · turquesa · rojo d03038 · naranja fcb305 … */
-const COLORES = ["#0315fe","#d6336c","#54fc02","#ca03fc","#0c8599","#d03038","#fcb305","#364fc7","#66a80f","#ae3ec9","#1098ad","#9c6644","#087f5b","#a61e4d","#495057","#5c940d"];
-/* Equipos con color fijo elegido por la organización: "Voz Esponja" va en amarillo */
 /* Colores muy claros (amarillo, verde lima, naranja dorado): el texto va en tono oscuro para que se lea */
 const esClaro = hex => { const n=parseInt(hex.slice(1),16), lin=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)}; return .2126*lin(n>>16&255)+.7152*lin(n>>8&255)+.0722*lin(n&255) > .38; };
-const esAmarillo = nombre => /esponja/.test(String(nombre||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase());
+
+/* Colores fijos de cada equipo, según su nombre (la organización los ha elegido) */
+const COLORES_FIJOS = [ // [nombre, color, calle de la piscina]
+  [/esponja/,            "#fdf403", 1], // Bob Esponja y compañía · amarillo
+  [/\borcas?\b/,         "#0315fe", 2], // Las Orcas · azul
+  [/peces en el rio/,    "#54fc02", 3], // Los peces en el río · verde
+  [/atomico/,            "#ca03fc", 4], // Atómico · morado
+  [/clarios|memesa/,     "#fcb305", 5], // Clarios Memesa · naranja claro
+  [/\brebe\b/,           "#d03038", 6], // La Rebe Tú y Yo · rojo
+];
+const sinTildes = t => String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const equipoFijo = nombre => { const n = sinTildes(nombre); return COLORES_FIJOS.find(([re])=>re.test(n)) || null; };
+const colorFijo = nombre => { const f = equipoFijo(nombre); return f ? f[1] : null; };
+const calleDe = nombre => { const f = equipoFijo(nombre); return f ? f[2] : null; };
+
+/* Colores automáticos para los demás equipos (sin repetir los fijos de arriba) */
+const COLORES = ["#d6336c","#0c8599","#364fc7","#66a80f","#ae3ec9","#1098ad","#9c6644","#087f5b","#a61e4d","#495057","#5c940d","#e8590c","#862e9c","#2b8a3e"];
 const colorEquipo = id => COLORES[((Number(id)||1)-1) % COLORES.length];
 
 function pintar(){
@@ -1372,7 +1391,7 @@ function pintar(){
   if(!total) lista.appendChild(el("p","vacio","Aún no hay nadie. ¡Sé la primera persona en apuntarte!"));
   eq.forEach(e=>{
     const n = e.miembros.length, c = el("div","equipo"), h = el("header");
-    const color = esAmarillo(e.nombre) ? "#fdf403" : colorEquipo(e.id);
+    const color = colorFijo(e.nombre) || colorEquipo(e.id);
     c.style.setProperty("--tc", color);
     if(esClaro(color)) c.classList.add("claro");
     const t = el("h3",null,"Equipo "+(e.nombre||e.id));
@@ -1380,7 +1399,9 @@ function pintar(){
     if(n>=CONFIG.MAX_EQUIPO) st = el("span","estado lleno","Completo");
     else if(n>=CONFIG.MIN_EQUIPO) st = el("span","estado listo",n+"/"+CONFIG.MAX_EQUIPO);
     else st = el("span","estado falta",n+"/"+CONFIG.MAX_EQUIPO+" · faltan "+(CONFIG.MIN_EQUIPO-n));
-    h.append(t,st);
+    const calle = calleDe(e.nombre);
+    if(calle){ const w = el("div","tit-eq"); w.append(el("span","calle-tag","Calle "+calle), t); h.append(w,st); }
+    else h.append(t,st);
     const ul = el("ul"); e.miembros.forEach(x=>ul.appendChild(el("li",null,x)));
     c.append(h,ul);
     const pie = el("div","eq-pie");
