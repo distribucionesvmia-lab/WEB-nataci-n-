@@ -1152,6 +1152,51 @@ tr.especie td:last-child{font-weight:600;font-size:.8rem;color:var(--suave);whit
 .pool{--H:500px}
 @media (min-width:760px){.pool{--H:590px}}
 @media (max-width:420px){.pool{--H:490px}}
+
+/* Fondo de la piscina como en la foto: agua azul con baldosas, que se ve cada vez más hacia el final de la calle */
+.lane,.lane.doble .seg{
+  background:
+    linear-gradient(rgba(255,255,255,.26) 1px,transparent 1px) 0 0/100% 26px,
+    linear-gradient(90deg,rgba(255,255,255,.26) 1px,transparent 1px) 0 0/26px 100%,
+    linear-gradient(180deg,color-mix(in srgb,var(--tc) 88%,#fff) 0%,color-mix(in srgb,var(--tc) 52%,#fff) 36%,color-mix(in srgb,var(--tc) 22%,#8bd2f2) 68%,#52b9e8 100%)}
+.lane.libre,.lane.doble .seg.libre{
+  background:
+    linear-gradient(rgba(255,255,255,.26) 1px,transparent 1px) 0 0/100% 26px,
+    linear-gradient(90deg,rgba(255,255,255,.26) 1px,transparent 1px) 0 0/26px 100%,
+    linear-gradient(180deg,#b9c7d6 0%,#c9dbe8 34%,#84c9ec 70%,#52b9e8 100%)}
+.lane.doble{background:none}
+.lane::after,.lane.doble .seg::after{background:linear-gradient(#0a2347,#0a2347) center top/4px 100% no-repeat,linear-gradient(#0a2347,#0a2347) center bottom/22px 6px no-repeat;opacity:.9}
+.lane.doble .seg::after{background:linear-gradient(#0a2347,#0a2347) center top/3px 100% no-repeat,linear-gradient(#0a2347,#0a2347) center bottom/16px 5px no-repeat}
+.lane.libre::after,.lane.doble .seg.libre::after{opacity:.5}
+.pool-fin::before{background:linear-gradient(180deg,#52b9e8,#3aa6dc)}
+
+/* Las rayas negras del fondo recorren toda la calle y terminan en T (la raya pasa por detrás del rótulo) */
+.lane::after,.lane.doble .seg::after{top:176px;height:auto;bottom:66px}
+@media (min-width:760px){.lane::after,.lane.doble .seg::after{top:186px}}
+.lane-txt span{text-shadow:0 0 5px rgba(255,255,255,.95),0 0 2px rgba(255,255,255,.9)}
+.lane-txt{z-index:2}
+
+/* El rótulo de cada calle va sobre una placa clara para leerse bien; la raya del fondo pasa por detrás, vista desde arriba */
+.lane-txt span{text-shadow:none}
+.lane-txt{left:5px!important;right:5px!important;padding:8px 0 6px;border-radius:9px;background:rgba(255,255,255,.66);box-shadow:0 1px 4px rgba(12,53,99,.18)}
+.lane.doble .seg .lane-txt{left:2px!important;right:2px!important;padding:6px 0 4px;border-radius:7px}
+.lane+.lane .lane-txt{left:8px!important}
+.lane.libre .lane-txt,.lane.doble .seg.libre .lane-txt{opacity:.75}
+
+/* Según la nueva foto: agua azul turquesa con baldosas y rayas negras más gruesas, con la T de baldosas negras */
+.lane,.lane.doble .seg{background:
+    linear-gradient(rgba(255,255,255,.22) 1px,transparent 1px) 0 0/100% 26px,
+    linear-gradient(90deg,rgba(255,255,255,.22) 1px,transparent 1px) 0 0/26px 100%,
+    linear-gradient(180deg,color-mix(in srgb,var(--tc) 88%,#fff) 0%,color-mix(in srgb,var(--tc) 52%,#fff) 36%,color-mix(in srgb,var(--tc) 22%,#47b9cf) 68%,#2fa9c6 100%)}
+.lane.libre,.lane.doble .seg.libre{background:
+    linear-gradient(rgba(255,255,255,.22) 1px,transparent 1px) 0 0/100% 26px,
+    linear-gradient(90deg,rgba(255,255,255,.22) 1px,transparent 1px) 0 0/26px 100%,
+    linear-gradient(180deg,#b9c7d6 0%,#bfd9e2 34%,#5fbfd4 70%,#2fa9c6 100%)}
+.lane::after{background:linear-gradient(#0a1a33,#0a1a33) center top/7px 100% no-repeat,linear-gradient(#0a1a33,#0a1a33) center bottom/30px 10px no-repeat;width:30px;margin-left:-15px}
+.lane.doble .seg::after{background:linear-gradient(#0a1a33,#0a1a33) center top/4px 100% no-repeat,linear-gradient(#0a1a33,#0a1a33) center bottom/18px 7px no-repeat;width:18px;margin-left:-9px}
+.pool-fin::before{background:linear-gradient(180deg,#2fa9c6,#2498b5)}
+/* la placa del rótulo tapa la raya, que se ve solo por encima y por debajo */
+.lane-txt{background:rgba(255,255,255,.93)}
 </style>
 </head>
 <body>
