@@ -1207,6 +1207,18 @@ tr.especie td:last-child{font-weight:600;font-size:.8rem;color:var(--suave);whit
 .esc.izq{left:-21px!important}.esc.der{right:-21px!important}
 .esc svg{transform:scale(.9)}
 @media (max-width:420px){.esc.izq{left:-15px!important}.esc.der{right:-15px!important}}
+
+/* Los banderines cruzan la piscina y salen POR FUERA de los laterales, atados a las paredes */
+.pool{overflow:visible!important}
+.pool-lanes{overflow:hidden;border-radius:7px 7px 0 0}
+.pool-fin{overflow:hidden;border-radius:0 0 7px 7px}
+.ban{left:-30px!important;right:-30px!important}
+.ban.b1{top:150px}
+.ban.b2{bottom:calc(34px + 27px)!important}
+@media (min-width:760px){.ban.b1{top:158px}}
+.esc.izq{left:1px!important}.esc.der{right:1px!important}
+.esc.e1,.esc.e3{top:120px!important}.esc.e2,.esc.e4{top:calc(100% - 190px)!important}
+@media (max-width:420px){.ban{left:-22px!important;right:-22px!important}.esc.izq{left:1px!important}.esc.der{right:1px!important}}
 </style>
 </head>
 <body>
@@ -1974,8 +1986,8 @@ function pintarPiscina(eq){
     lanes.appendChild(lane);
   }
   const esc = '<svg viewBox="0 0 22 46" width="20" height="42" aria-hidden="true"><path d="M5 3v38M17 3v38" stroke="#7d8d9e" stroke-width="2.4" stroke-linecap="round"/><path d="M5 3q-3 0-3 4M17 3q3 0 3 4" stroke="#7d8d9e" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M5 12h12M5 21h12M5 30h12M5 38h12" stroke="#c4cfda" stroke-width="2.6" stroke-linecap="round"/></svg>';
-  ["esc e1 izq","esc e2 izq","esc e3 der","esc e4 der"].forEach(c=>{ const d = el("div",c); d.setAttribute("aria-hidden","true"); d.innerHTML = esc; d.title = "Escalera"; lanes.appendChild(d); });   // 4 escaleras: 2 a cada lado
-  ["ban b1","ban b2"].forEach(c=>{ const d = el("div",c); d.setAttribute("aria-hidden","true"); lanes.appendChild(d); });   // banderines a cada extremo
+  ["esc e1 izq","esc e2 izq","esc e3 der","esc e4 der"].forEach(c=>{ const d = el("div",c); d.setAttribute("aria-hidden","true"); d.innerHTML = esc; d.title = "Escalera"; pool.appendChild(d); });   // 4 escaleras: 2 a cada lado
+  ["ban b1","ban b2"].forEach(c=>{ const d = el("div",c); d.setAttribute("aria-hidden","true"); pool.appendChild(d); });   // banderines a cada extremo
   pool.appendChild(lanes);
   const fin = el("div","pool-fin"); fin.setAttribute("aria-hidden","true"); pool.appendChild(fin);
 
