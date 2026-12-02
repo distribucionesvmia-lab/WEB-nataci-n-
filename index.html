@@ -1507,6 +1507,17 @@ tr td small{display:block;font-weight:400;font-size:.74rem;color:var(--suave);ma
   .entorno.parque{left:-58px!important;width:23px}
   .entorno.pasillo{left:-19px;width:12px}
 }
+
+/* Lado derecho: pasillo entre el lateral de la piscina y el banco / la salida de vestuarios (el banco y la puerta se apartan a la derecha) */
+.entorno.pas-d{left:auto!important;right:-23px;width:16px;box-shadow:inset -1px 0 0 rgba(12,53,99,.12)}
+.entorno.banco{right:-40px!important;width:17px!important}
+.entorno.puerta{right:-70px!important}
+@media (max-width:420px){
+  .pool{margin-right:22px}
+  .entorno.pas-d{right:-19px;width:12px}
+  .entorno.banco{right:-33px!important;width:14px!important}
+  .entorno.puerta{right:-57px!important;width:24px;height:50px}
+}
 </style>
 </head>
 <body>
@@ -2281,7 +2292,8 @@ function pintarPiscina(eq){
   const ventanal = el("div","entorno ventanal"); ventanal.setAttribute("aria-hidden","true");
   const parque = el("div","entorno parque"); parque.setAttribute("aria-hidden","true");
   const pasillo = el("div","entorno pasillo"); pasillo.setAttribute("aria-hidden","true");
-  pool.append(parque, pasillo, banco, puerta, ventanal);
+  const pasilloD = el("div","entorno pasillo pas-d"); pasilloD.setAttribute("aria-hidden","true");
+  pool.append(parque, pasillo, pasilloD, banco, puerta, ventanal);
   pool.appendChild(lanes);
   const fin = el("div","pool-fin"); fin.setAttribute("aria-hidden","true"); pool.appendChild(fin);
 
