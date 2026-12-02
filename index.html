@@ -1465,12 +1465,6 @@ tr td small{display:block;font-weight:400;font-size:.74rem;color:var(--suave);ma
 .entorno.ventanal{left:-17px;width:15px;top:calc(var(--H) * .07);height:calc(var(--H) * .7);border-radius:3px;border:2px solid #6c8499;
   background:repeating-linear-gradient(180deg,#bfe5f8 0 52px,#6c8499 52px 55px),linear-gradient(90deg,#d8f0fc,#9fd3ee);box-shadow:0 1px 4px rgba(12,53,99,.3)}
 .entorno.ventanal::after{content:"";position:absolute;inset:0;border-radius:2px;background:linear-gradient(115deg,rgba(255,255,255,.55) 0 18%,transparent 18% 45%,rgba(255,255,255,.3) 45% 52%,transparent 52%)}
-.pi-elem{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;margin:10px 0 0;font-size:.74rem;color:var(--suave)}
-.pi-elem span{display:inline-flex;align-items:center;gap:6px}
-.pi-elem i{display:inline-block;width:12px;height:16px;border-radius:2px;flex:none}
-.pi-elem .e-banco{background:linear-gradient(90deg,#8c9aaa 0 38%,#cdd7e1 38%)}
-.pi-elem .e-puerta{background:#8796a8;border-right:4px solid #e8eef4;box-shadow:inset -3px 0 0 #1d7a45}
-.pi-elem .e-vent{background:repeating-linear-gradient(180deg,#bfe5f8 0 5px,#6c8499 5px 6.5px);border:1px solid #6c8499}
 @media (max-width:420px){.entorno.banco{width:13px;right:3px}.entorno.puerta{right:-17px;transform:scale(.85);transform-origin:left center}.entorno.ventanal{left:-14px;width:13px}}
 
 /* Elementos del entorno más visibles; la puerta entre el final del banco y el banderín de abajo */
@@ -1682,7 +1676,6 @@ tr td small{display:block;font-weight:400;font-size:.74rem;color:var(--suave);ma
       <p class="pi-sub">Cada equipo nada en su calle.</p>
       <div class="pi-leyenda" id="pi-leyenda"></div>
       <div class="pool" id="pool" role="img" aria-label="Piscina vista desde arriba con la calle y los nadadores de cada equipo"></div>
-      <p class="pi-elem" aria-label="Elementos del entorno de la piscina"><span><i class="e-banco"></i>Banco (grada de un peldaño)</span><span><i class="e-puerta"></i>Salida a vestuarios</span><span><i class="e-vent"></i>Ventanal</span></p>
       <p class="pi-nota" id="pi-nota"></p>
     </section>
 
@@ -2248,10 +2241,10 @@ function pintarPiscina(eq){
   const esc = '<svg viewBox="0 0 36 20" width="30" height="17" aria-hidden="true"><path d="M33 5H12Q3 5 3 10Q3 15 12 15H33" fill="none" stroke="#8796a8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 6.2V13.8M25 6.2V13.8M30 6.2V13.8" stroke="#dbe5ee" stroke-width="2.2" stroke-linecap="round" opacity=".95"/></svg>';
   ["esc e1 izq","esc e2 izq","esc e3 der","esc e4 der"].forEach(c=>{ const d = el("div",c); d.setAttribute("aria-hidden","true"); d.innerHTML = esc; pool.appendChild(d); });
   // Entorno de la piscina (vista desde arriba): a la derecha un banco con peldaño y la salida a vestuarios; a la izquierda el ventanal
-  const banco = el("div","entorno banco"); banco.setAttribute("aria-hidden","true"); banco.title = "Banco / grada de un peldaño";
-  const puerta = el("div","entorno puerta"); puerta.setAttribute("aria-hidden","true"); puerta.title = "Salida a vestuarios";
+  const banco = el("div","entorno banco"); banco.setAttribute("aria-hidden","true");
+  const puerta = el("div","entorno puerta"); puerta.setAttribute("aria-hidden","true");
   puerta.innerHTML = '<svg viewBox="0 0 26 54" width="22" height="46"><rect x="0" y="0" width="9" height="54" rx="2" fill="#8796a8"/><rect x="9" y="8" width="3" height="38" fill="#e8eef4"/><path d="M12 8Q26 8 26 27Q26 46 12 46" fill="none" stroke="#6c7f95" stroke-width="1.6" stroke-dasharray="3 2.5"/><path d="M12 27H22M18 22l5 5-5 5" fill="none" stroke="#1d7a45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  const ventanal = el("div","entorno ventanal"); ventanal.setAttribute("aria-hidden","true"); ventanal.title = "Ventanal";
+  const ventanal = el("div","entorno ventanal"); ventanal.setAttribute("aria-hidden","true");
   pool.append(banco, puerta, ventanal);
   pool.appendChild(lanes);
   const fin = el("div","pool-fin"); fin.setAttribute("aria-hidden","true"); pool.appendChild(fin);
