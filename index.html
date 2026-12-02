@@ -1473,6 +1473,19 @@ tr td small{display:block;font-weight:400;font-size:.74rem;color:var(--suave);ma
 .entorno.puerta svg{width:30px;height:62px}
 .entorno.ventanal{left:-24px;width:21px;top:calc(var(--H) * .06);height:calc(var(--H) * .72)}
 @media (max-width:420px){.entorno.banco{width:14px}.entorno.puerta{right:-22px;width:24px;height:50px;transform:none}.entorno.puerta svg{width:24px;height:50px}.entorno.ventanal{left:-18px;width:17px}}
+
+/* Parque (zona verde) fuera de la piscina, a la izquierda del ventanal */
+.entorno.parque{pointer-events:none;z-index:7;left:-70px;width:46px;top:calc(var(--H) * .02);height:calc(var(--H) * .9);border-radius:12px 4px 4px 12px;
+  background:
+    radial-gradient(circle at 34% 9%,#2f7d34 0 7px,transparent 8px),
+    radial-gradient(circle at 66% 21%,#2f7d34 0 6px,transparent 7px),
+    radial-gradient(circle at 38% 34%,#2f7d34 0 7px,transparent 8px),
+    radial-gradient(circle at 64% 47%,#2f7d34 0 6px,transparent 7px),
+    radial-gradient(circle at 36% 60%,#2f7d34 0 7px,transparent 8px),
+    radial-gradient(circle at 66% 73%,#2f7d34 0 6px,transparent 7px),
+    radial-gradient(circle at 38% 86%,#2f7d34 0 7px,transparent 8px),
+    linear-gradient(90deg,#86c673,#a5d88f)}
+@media (max-width:420px){.pool{margin-left:14px}.entorno.parque{left:-40px;width:22px;border-radius:9px 3px 3px 9px;background-size:100% 100%}}
 </style>
 </head>
 <body>
@@ -2245,7 +2258,8 @@ function pintarPiscina(eq){
   const puerta = el("div","entorno puerta"); puerta.setAttribute("aria-hidden","true");
   puerta.innerHTML = '<svg viewBox="0 0 26 54" width="22" height="46"><rect x="0" y="0" width="9" height="54" rx="2" fill="#8796a8"/><rect x="9" y="8" width="3" height="38" fill="#e8eef4"/><path d="M12 8Q26 8 26 27Q26 46 12 46" fill="none" stroke="#6c7f95" stroke-width="1.6" stroke-dasharray="3 2.5"/><path d="M12 27H22M18 22l5 5-5 5" fill="none" stroke="#1d7a45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const ventanal = el("div","entorno ventanal"); ventanal.setAttribute("aria-hidden","true");
-  pool.append(banco, puerta, ventanal);
+  const parque = el("div","entorno parque"); parque.setAttribute("aria-hidden","true");
+  pool.append(parque, banco, puerta, ventanal);
   pool.appendChild(lanes);
   const fin = el("div","pool-fin"); fin.setAttribute("aria-hidden","true"); pool.appendChild(fin);
 
