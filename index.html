@@ -1495,6 +1495,18 @@ tr td small{display:block;font-weight:400;font-size:.74rem;color:var(--suave);ma
 .entorno.puerta{top:calc(var(--H) * .015)!important}
 .entorno.banco{top:calc(var(--H) * .15)!important;height:calc(var(--H) * .64)!important}
 @media (max-width:420px){.entorno.puerta{top:calc(var(--H) * .012)!important}}
+
+/* Pasillo entre el ventanal y el lateral de la piscina: el ventanal y el césped se apartan hacia la izquierda */
+.entorno.ventanal{left:-44px!important}
+.entorno.parque{left:-90px!important}
+.entorno.pasillo{pointer-events:none;z-index:6;left:-23px;width:16px;top:-7px;bottom:-7px;
+  background:linear-gradient(rgba(255,255,255,.7) 1px,transparent 1px) 0 0/100% 22px,#e4eaf0;box-shadow:inset 1px 0 0 rgba(12,53,99,.12)}
+@media (max-width:420px){
+  .pool{margin-left:26px}
+  .entorno.ventanal{left:-35px!important;width:17px}
+  .entorno.parque{left:-58px!important;width:23px}
+  .entorno.pasillo{left:-19px;width:12px}
+}
 </style>
 </head>
 <body>
@@ -2268,7 +2280,8 @@ function pintarPiscina(eq){
   puerta.innerHTML = '<svg viewBox="0 0 26 54" width="22" height="46"><rect x="0" y="0" width="9" height="54" rx="2" fill="#8796a8"/><rect x="9" y="8" width="3" height="38" fill="#e8eef4"/><path d="M12 8Q26 8 26 27Q26 46 12 46" fill="none" stroke="#6c7f95" stroke-width="1.6" stroke-dasharray="3 2.5"/><path d="M12 27H22M18 22l5 5-5 5" fill="none" stroke="#1d7a45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const ventanal = el("div","entorno ventanal"); ventanal.setAttribute("aria-hidden","true");
   const parque = el("div","entorno parque"); parque.setAttribute("aria-hidden","true");
-  pool.append(parque, banco, puerta, ventanal);
+  const pasillo = el("div","entorno pasillo"); pasillo.setAttribute("aria-hidden","true");
+  pool.append(parque, pasillo, banco, puerta, ventanal);
   pool.appendChild(lanes);
   const fin = el("div","pool-fin"); fin.setAttribute("aria-hidden","true"); pool.appendChild(fin);
 
