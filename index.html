@@ -1343,6 +1343,13 @@ tr.especie td:last-child{font-weight:600;font-size:.8rem;color:var(--suave);whit
   opacity:.3;filter:blur(.5px)}
 @media (min-width:760px){.raya-alta{height:calc(var(--blk) * 2 + 46px - var(--d2))}}
 .lane.libre .raya-alta{opacity:.2}
+
+/* Patrocinadores (Redexis y Clarios): primera fila, tarjetas y logos mucho más grandes */
+.logos .logo.patro{flex:0 0 calc((100% - 12px)/2)!important;padding:18px 14px 14px}
+.logo.patro img{height:104px!important}
+.logo.patro span{font-size:.72rem;letter-spacing:.16em}
+@media (min-width:900px){.logos .logo.patro{flex:0 0 calc((100% - 20px)/2)!important;padding:28px 24px 20px}.logo.patro img{height:170px!important}.logo.patro span{font-size:.8rem}}
+@media (max-width:420px){.logos .logo.patro{flex:0 0 calc((100% - 8px)/2)!important}.logo.patro img{height:88px!important}}
 </style>
 </head>
 <body>
