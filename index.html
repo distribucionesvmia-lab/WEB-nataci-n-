@@ -1527,6 +1527,12 @@ tr.grupo:first-child td{padding-top:6px}
 .logo.patro.inst img{width:100%;max-width:100%;min-width:0;object-fit:contain;height:70px!important}
 .logo.patro.inst span{font-size:.6rem;letter-spacing:.06em;white-space:normal;text-align:center}
 @media (min-width:900px){.logo.patro.inst img{height:120px!important}.logo.patro.inst span{font-size:.72rem;letter-spacing:.1em}}
+
+/* Escaleras y trampolines dibujados más anchos */
+.tramp svg{width:30px!important;height:36px!important}
+.esc{width:40px!important;height:30px!important}
+.esc svg{width:40px!important;height:30px!important}
+@media (max-width:420px){.tramp svg{width:25px!important;height:32px!important}.esc{width:30px!important;height:24px!important}.esc svg{width:30px!important;height:24px!important}}
 </style>
 </head>
 <body>
@@ -2290,7 +2296,7 @@ function pintarPiscina(eq){
   pool.textContent = "";
   const porSlot = new Map(), sinCalle = [];
   eq.forEach(e=>{ const c = calleDeEq(e); if(c) porSlot.set(c,e); else sinCalle.push(e); });
-  const trampolin = n => { const tr = el("div","tramp"); tr.innerHTML = '<svg viewBox="0 0 20 40" width="18" height="36" aria-hidden="true"><rect x="2" y="1" width="16" height="9" rx="2" fill="#6c7f95" stroke="#4b5d72" stroke-width="1"/><rect x="4.5" y="8" width="11" height="30" rx="4.5" fill="#eef3f8" stroke="#7f91a6" stroke-width="1.3"/><path d="M7 14h6M7 19h6M7 24h6M7 29h6" stroke="#b9c7d6" stroke-width="1.3" stroke-linecap="round"/></svg>'; tr.title = "Trampolín de la calle "+n; return tr; };
+  const trampolin = n => { const tr = el("div","tramp"); tr.innerHTML = '<svg viewBox="0 0 20 40" width="18" height="36" preserveAspectRatio="none" aria-hidden="true"><rect x="2" y="1" width="16" height="9" rx="2" fill="#6c7f95" stroke="#4b5d72" stroke-width="1"/><rect x="4.5" y="8" width="11" height="30" rx="4.5" fill="#eef3f8" stroke="#7f91a6" stroke-width="1.3"/><path d="M7 14h6M7 19h6M7 24h6M7 29h6" stroke="#b9c7d6" stroke-width="1.3" stroke-linecap="round"/></svg>'; tr.title = "Trampolín de la calle "+n; return tr; };
   const rotulo = (txt,n,grande) => { const r = el("div","rot"+(grande?" gr":" sm")); r.append(el("span","t",txt), el("span","n",String(n))); return r; };
 
   const lanes = el("div","pool-lanes");
@@ -2307,7 +2313,7 @@ function pintarPiscina(eq){
     lanes.appendChild(cal);
   }
   ["ban b1","ban b2"].forEach(c=>{ const d = el("div",c); d.setAttribute("aria-hidden","true"); pool.appendChild(d); });
-  const esc = '<svg viewBox="0 0 36 20" width="30" height="17" aria-hidden="true"><path d="M33 5H12Q3 5 3 10Q3 15 12 15H33" fill="none" stroke="#8796a8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 6.2V13.8M25 6.2V13.8M30 6.2V13.8" stroke="#dbe5ee" stroke-width="2.2" stroke-linecap="round" opacity=".95"/></svg>';
+  const esc = '<svg viewBox="0 0 36 20" width="30" height="17" preserveAspectRatio="none" aria-hidden="true"><path d="M33 5H12Q3 5 3 10Q3 15 12 15H33" fill="none" stroke="#8796a8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 6.2V13.8M25 6.2V13.8M30 6.2V13.8" stroke="#dbe5ee" stroke-width="2.2" stroke-linecap="round" opacity=".95"/></svg>';
   ["esc e1 izq","esc e2 izq","esc e3 der","esc e4 der"].forEach(c=>{ const d = el("div",c); d.setAttribute("aria-hidden","true"); d.innerHTML = esc; pool.appendChild(d); });
   // Entorno de la piscina (vista desde arriba): a la derecha un banco con peldaño y la salida a vestuarios; a la izquierda el ventanal
   const banco = el("div","entorno banco"); banco.setAttribute("aria-hidden","true");
