@@ -2206,7 +2206,7 @@ function pintarPiscina(eq){
   const ley = $("pi-leyenda"); ley.textContent = "";
   const fila = (chipCol, etq, x) => {
     const f = el("div","ley-f"+(x?"":" vacia")), chip = el("span","ley-chip"); if(chipCol) chip.style.background = chipCol;
-    const t = el("div","ley-t"); t.append(el("small",null,etq), el("b",null,x ? (x.nombre||("Equipo "+x.id)) : "Libre"));
+    const t = el("div","ley-t"); t.append(el("small",null,etq), el("b",null,x ? (x.nombre||("Equipo "+x.id)) : "Sin asignar · aún sin equipo"));
     f.append(chip,t); if(x) f.appendChild(el("span","ley-n",x.miembros.length+"/"+CONFIG.MAX_EQUIPO));
     return f;
   };
