@@ -1376,6 +1376,63 @@ tr.real td small{display:block;font-weight:400;font-size:.74rem;color:var(--suav
 .ver-ppto{color:var(--azul);font-weight:600;white-space:nowrap}
 
 tr td small{display:block;font-weight:400;font-size:.74rem;color:var(--suave);margin-top:2px}
+
+/* ================= PISCINA (rediseño): calle del color del equipo hasta la mitad, subcalle gris desde la mitad ================= */
+.pool{--H:740px;--ban:calc(var(--H) * .12);--tee:calc(var(--H) * .07);max-width:760px}
+@media (min-width:760px){.pool{--H:780px}}
+@media (max-width:420px){.pool{--H:730px}}
+.pool-lanes{display:grid;grid-template-columns:repeat(6,1fr)!important;position:relative;overflow:visible!important;min-width:0}
+.cal{--tc:#cfd9e3;position:relative;height:var(--H)}
+.cal .arr,.cal .aba{position:absolute;left:0;right:0;
+  background-image:linear-gradient(rgba(255,255,255,.2) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.2) 1px,transparent 1px);background-size:100% 26px,26px 100%}
+.cal .arr{top:0;height:50%;background-color:var(--tc);background-image:linear-gradient(rgba(255,255,255,.2) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.2) 1px,transparent 1px),linear-gradient(180deg,var(--tc),color-mix(in srgb,var(--tc) 78%,#fff))}
+.cal .arr{background-size:100% 26px,26px 100%,100% 100%}
+.cal.solo .arr{height:100%;background-image:linear-gradient(rgba(255,255,255,.2) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.2) 1px,transparent 1px),linear-gradient(180deg,var(--tc) 0%,color-mix(in srgb,var(--tc) 70%,#fff) 55%,color-mix(in srgb,var(--tc) 45%,#7fd0ea) 100%)}
+.cal .aba{top:50%;bottom:0;border-top:3px solid #fff;background-color:#bcc8d4;background-image:linear-gradient(rgba(255,255,255,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.22) 1px,transparent 1px),linear-gradient(180deg,#b3c0cd,#cdd8e2)}
+.cal .aba{background-size:100% 26px,26px 100%,100% 100%}
+.cal.libre .arr{background-color:#cfd9e3}
+/* corcheras entre calles: rojas y azules, con un tramo blanco de 48 px en cada extremo */
+.cal+.cal::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;z-index:6;
+  background:linear-gradient(#fff,#fff) top/100% 48px no-repeat,linear-gradient(#fff,#fff) bottom/100% 48px no-repeat,repeating-linear-gradient(180deg,#d3262f 0 9px,#fff 9px 10px,#1a6fc0 10px 19px,#fff 19px 20px);box-shadow:0 0 0 .5px rgba(12,53,99,.35)}
+/* rayas negras del fondo: una por calle, en el medio, con su T en cada extremo (la de arriba, más tenue) */
+.raya{position:absolute;left:50%;margin-left:-3.5px;width:7px;background:#0a1a33;z-index:3;pointer-events:none}
+.raya::after{content:"";position:absolute;left:50%;width:30px;margin-left:-15px;height:10px;background:#0a1a33}
+.raya.ra{top:var(--tee);height:calc(50% - var(--tee));opacity:.3}
+.raya.ra::after{top:0}
+.raya.rb{top:50%;bottom:var(--tee);opacity:.9}
+.raya.rb::after{bottom:0}
+.cal.solo .raya.ra{height:calc(50% - var(--tee))}
+/* rótulos */
+.rot{position:absolute;left:6px;right:6px;z-index:4;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 0 6px;border-radius:9px;background:rgba(255,255,255,.93);box-shadow:0 1px 4px rgba(12,53,99,.2);color:#0c1b2e;pointer-events:none}
+.cal+.cal .rot{left:9px}
+.rot .t{writing-mode:vertical-rl;text-orientation:upright;font:800 1.1rem var(--display);letter-spacing:.06em;line-height:1}
+.rot .n{font:800 3rem/1 var(--display)}
+.arr .rot{top:calc(var(--ban) + 26px)}
+.aba .rot{top:18px}
+.rot.sm{padding:6px 0 5px;gap:4px}
+.rot.sm .t{font-size:.72rem;letter-spacing:.04em}
+.rot.sm .n{font-size:1.5rem}
+.cal.libre .rot{opacity:.8}
+@media (min-width:760px){.rot .t{font-size:1.3rem}.rot .n{font-size:3.5rem}.rot.sm .t{font-size:.85rem}.rot.sm .n{font-size:1.8rem}}
+@media (max-width:420px){.rot{left:3px;right:3px}.cal+.cal .rot{left:6px}.rot .t{font-size:.95rem}.rot .n{font-size:2.4rem}.rot.sm .t{font-size:.6rem;letter-spacing:.02em}.rot.sm .n{font-size:1.3rem}}
+/* trampolines en el borde donde empieza cada calle */
+.cal .tramp{position:absolute;left:0;right:0;top:-13px!important;z-index:8;display:flex;justify-content:center;pointer-events:none;opacity:1!important}
+.cal+.cal .tramp{left:3px}
+/* banderines a un 12 % del largo, iguales arriba y abajo */
+.ban.b1{top:var(--ban)!important}
+.ban.b2{top:auto!important;bottom:calc(34px + var(--ban))!important}
+/* cartel con los nombres, fuera de la piscina */
+.pi-leyenda{max-width:760px;margin:16px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:16px 18px;border:2px solid #0c3563;border-radius:12px;background:#fff;box-shadow:0 6px 18px rgba(12,53,99,.1)}
+.ley-col h3{font:800 1.1rem var(--display);text-transform:uppercase;letter-spacing:.14em;color:#0c3563;margin:0 0 8px;padding-bottom:6px;border-bottom:2px solid #dbe3ec}
+.ley-f{display:flex;align-items:center;gap:10px;padding:5px 0}
+.ley-f+.ley-f{border-top:1px solid #eef2f7}
+.ley-chip{flex:none;width:26px;height:26px;border-radius:6px;border:1px solid rgba(12,53,99,.25);background:#cfd9e3}
+.ley-t{min-width:0;line-height:1.15}
+.ley-t small{display:block;font:700 .62rem var(--body);letter-spacing:.14em;color:var(--suave);text-transform:uppercase}
+.ley-t b{display:block;font:700 .95rem var(--body);color:#0c3563;overflow:hidden;text-overflow:ellipsis}
+.ley-f.vacia .ley-t b{color:#8fa0b3;font-weight:500;font-style:italic}
+.ley-n{margin-left:auto;font:700 .74rem var(--body);color:var(--suave);white-space:nowrap}
+@media (max-width:640px){.pi-leyenda{grid-template-columns:1fr;padding:14px}}
 </style>
 </head>
 <body>
@@ -1578,6 +1635,7 @@ tr td small{display:block;font-weight:400;font-size:.74rem;color:var(--suave);ma
       <h2 class="titulo deporte" id="pi">La piscina</h2>
       <p class="pi-sub">Cada equipo nada en su calle.</p>
       <div class="pool" id="pool" role="img" aria-label="Piscina vista desde arriba con la calle y los nadadores de cada equipo"></div>
+      <div class="pi-leyenda" id="pi-leyenda"></div>
       <p class="pi-nota" id="pi-nota"></p>
     </section>
 
@@ -2122,45 +2180,44 @@ function pintarPiscina(eq){
   pool.textContent = "";
   const porSlot = new Map(), sinCalle = [];
   eq.forEach(e=>{ const c = calleDeEq(e); if(c) porSlot.set(c,e); else sinCalle.push(e); });
+  const trampolin = n => { const tr = el("div","tramp"); tr.innerHTML = '<svg viewBox="0 0 20 40" width="18" height="36" aria-hidden="true"><rect x="2" y="1" width="16" height="9" rx="2" fill="#6c7f95" stroke="#4b5d72" stroke-width="1"/><rect x="4.5" y="8" width="11" height="30" rx="4.5" fill="#eef3f8" stroke="#7f91a6" stroke-width="1.3"/><path d="M7 14h6M7 19h6M7 24h6M7 29h6" stroke="#b9c7d6" stroke-width="1.3" stroke-linecap="round"/></svg>'; tr.title = "Trampolín de la calle "+n; return tr; };
+  const rotulo = (txt,n,grande) => { const r = el("div","rot"+(grande?" gr":" sm")); r.append(el("span","t",txt), el("span","n",String(n))); return r; };
 
-  const lanes = el("div","pool-lanes"); let nadando = 0;
-  const colDe = colorDeEq;
+  const lanes = el("div","pool-lanes");
   for(let c=NUM_CALLES;c>=1;c--){
-    const otra = compañeraDe(c);                                   // equipo 7-10 que comparte esta calle
-    const trampolin = () => { const tr = el("div","tramp"); tr.innerHTML = '<svg viewBox="0 0 20 40" width="18" height="36" aria-hidden="true"><rect x="2" y="1" width="16" height="9" rx="2" fill="#6c7f95" stroke="#4b5d72" stroke-width="1"/><rect x="4.5" y="8" width="11" height="30" rx="4.5" fill="#eef3f8" stroke="#7f91a6" stroke-width="1.3"/><path d="M7 14h6M7 19h6M7 24h6M7 29h6" stroke="#b9c7d6" stroke-width="1.3" stroke-linecap="round"/></svg>'; tr.title = "Trampolín de la calle "+c; return tr; };
-    const caja = x => {
-      const b = el("div","lane-eq");
-      if(x){ const nb = el("b"); nb.append(el("span","largo",x.nombre||("Equipo "+x.id)), el("span","corto",cortoDe(x.nombre)||("Equipo "+x.id))); b.append(nb, el("small",null,x.miembros.length+"/"+CONFIG.MAX_EQUIPO)); nadando += x.miembros.length; }
-      else b.append(el("b",null,"Libre"));
-      return b;
-    };
-    const rotulo = n => { const tx = el("div","lane-txt"); tx.append(el("span","cal",n<=NUM_CALLES?"CALLE":"SUB"), el("span","num"+(n<=NUM_CALLES?" gr":""),String(n))); return tx; };
-    let lane;
-    if(otra){
-      // calle compartida: dos tramos uno detrás de otro en vertical (calle 1 → equipo 1, y más abajo el equipo 7)
-      lane = el("div","lane doble");
-      [c,otra].forEach((n,k)=>{
-        const x = porSlot.get(n), seg = el("div","seg"+(k?"":" s1")+(x?"":" libre"));
-        if(x){ const col = colDe(x); seg.style.setProperty("--tc",col); if(esClaro(col)) seg.classList.add("claro"); }
-        seg.append(caja(x), rotulo(n));
-        lane.appendChild(seg);
-      });
-      lane.appendChild(trampolin());
-      { const ra = el("div","raya-alta"); ra.setAttribute("aria-hidden","true"); lane.appendChild(ra); }
-    }else{
-      const x = porSlot.get(c); lane = el("div","lane"+(x?"":" libre"));
-      if(x){ const col = colDe(x); lane.style.setProperty("--tc",col); if(esClaro(col)) lane.classList.add("claro"); }
-      lane.append(caja(x), trampolin(), rotulo(c));
-    { const ra = el("div","raya-alta"); ra.setAttribute("aria-hidden","true"); lane.appendChild(ra); }   // tramo de la raya que cruza el nombre y el color, como bajo el agua
-    }
-    lanes.appendChild(lane);
+    const x = porSlot.get(c), sub = compañeraDe(c);
+    const cal = el("div","cal"+(sub?"":" solo")+(x?"":" libre"));
+    if(x) cal.style.setProperty("--tc", colorDeEq(x));
+    // mitad de arriba: la calle, del color del equipo, desde el trampolín
+    const arr = el("div","arr"); arr.appendChild(rotulo("CALLE",c,true));
+    cal.append(arr, trampolin(c));
+    // mitad de abajo: la subcalle, en gris
+    if(sub){ const aba = el("div","aba"); aba.appendChild(rotulo("SUBCALLE",sub,false)); cal.appendChild(aba); }
+    cal.append(el("i","raya ra"), el("i","raya rb"));
+    lanes.appendChild(cal);
   }
+  ["ban b1","ban b2"].forEach(c=>{ const d = el("div",c); d.setAttribute("aria-hidden","true"); pool.appendChild(d); });
   const esc = '<svg viewBox="0 0 36 20" width="30" height="17" aria-hidden="true"><path d="M33 5H12Q3 5 3 10Q3 15 12 15H33" fill="none" stroke="#8796a8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 6.2V13.8M25 6.2V13.8M30 6.2V13.8" stroke="#dbe5ee" stroke-width="2.2" stroke-linecap="round" opacity=".95"/></svg>';
-  ["esc e1 izq","esc e2 izq","esc e3 der","esc e4 der"].forEach(c=>{ const d = el("div",c); d.setAttribute("aria-hidden","true"); d.innerHTML = esc; d.title = "Escalera"; pool.appendChild(d); });   // 4 escaleras: 2 a cada lado
-  ["ban b1","ban b2"].forEach(c=>{ const d = el("div",c); d.setAttribute("aria-hidden","true"); pool.appendChild(d); });   // banderines a cada extremo
+  ["esc e1 izq","esc e2 izq","esc e3 der","esc e4 der"].forEach(c=>{ const d = el("div",c); d.setAttribute("aria-hidden","true"); d.innerHTML = esc; pool.appendChild(d); });
   pool.appendChild(lanes);
   const fin = el("div","pool-fin"); fin.setAttribute("aria-hidden","true"); pool.appendChild(fin);
 
+  // Cartel con los nombres, fuera de la piscina
+  const ley = $("pi-leyenda"); ley.textContent = "";
+  const fila = (chipCol, etq, x) => {
+    const f = el("div","ley-f"+(x?"":" vacia")), chip = el("span","ley-chip"); if(chipCol) chip.style.background = chipCol;
+    const t = el("div","ley-t"); t.append(el("small",null,etq), el("b",null,x ? (x.nombre||("Equipo "+x.id)) : "Libre"));
+    f.append(chip,t); if(x) f.appendChild(el("span","ley-n",x.miembros.length+"/"+CONFIG.MAX_EQUIPO));
+    return f;
+  };
+  const c1 = el("div","ley-col"), c2 = el("div","ley-col");
+  c1.appendChild(el("h3",null,"Calles"));
+  for(let c=1;c<=NUM_CALLES;c++){ const x = porSlot.get(c); c1.appendChild(fila(x?colorDeEq(x):"#cfd9e3","CALLE "+c,x)); }
+  c2.appendChild(el("h3",null,"Subcalles"));
+  [7,8,9,10].forEach(n=>c2.appendChild(fila("#b9c7d6","SUBCALLE "+n+" · calle "+calleFisica(n),porSlot.get(n))));
+  ley.append(c1,c2);
+
+  let nadando = 0; eq.forEach(x=>{ if(calleDeEq(x)) nadando += x.miembros.length; });
   const nota = $("pi-nota");
   nota.textContent = nadando+" persona"+(nadando===1?"":"s")+" con equipo en calle"+(sinCalle.length?" · Equipos sin calle ni subcalle todavía: "+sinCalle.map(e=>(e.nombre||("Equipo "+e.id))+" ("+e.miembros.length+")").join(", "):"")+".";
 }
