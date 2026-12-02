@@ -1489,6 +1489,12 @@ tr td small{display:block;font-weight:400;font-size:.74rem;color:var(--suave);ma
 
 /* El césped ocupa todo el largo de la piscina (desde el borde del trampolín hasta el borde del otro extremo) */
 .entorno.parque{top:-7px!important;bottom:-7px;height:auto!important;border-radius:12px 4px 4px 12px}
+
+/* Ventanal igual de largo que el césped; salida de vestuarios junto a los trampolines; el banco, a continuación */
+.entorno.ventanal{top:-7px!important;bottom:-7px;height:auto!important}
+.entorno.puerta{top:calc(var(--H) * .015)!important}
+.entorno.banco{top:calc(var(--H) * .15)!important;height:calc(var(--H) * .64)!important}
+@media (max-width:420px){.entorno.puerta{top:calc(var(--H) * .012)!important}}
 </style>
 </head>
 <body>
