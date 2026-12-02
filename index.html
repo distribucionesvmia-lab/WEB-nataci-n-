@@ -1350,6 +1350,29 @@ tr.especie td:last-child{font-weight:600;font-size:.8rem;color:var(--suave);whit
 .logo.patro span{font-size:.72rem;letter-spacing:.16em}
 @media (min-width:900px){.logos .logo.patro{flex:0 0 calc((100% - 20px)/2)!important;padding:28px 24px 20px}.logo.patro img{height:170px!important}.logo.patro span{font-size:.8rem}}
 @media (max-width:420px){.logos .logo.patro{flex:0 0 calc((100% - 8px)/2)!important}.logo.patro img{height:88px!important}}
+
+/* Tres tamaños: patrocinadores (más grandes), colaboradores que aportan dinero (todos iguales) y colaboradores en especie (más pequeños) */
+.logos{justify-content:center}
+.logos-sep{flex:0 0 100%;height:0}
+.logos .logo.dinero{flex:0 0 calc((100% - 24px)/3)!important}
+.logo.dinero img{height:84px!important}
+.logos .logo.especie{flex:0 0 calc((100% - 30px)/4)!important;padding:10px 6px 8px;gap:4px}
+.logo.especie img{height:48px!important}
+.logo.especie span{font-size:.54rem;letter-spacing:.1em}
+@media (min-width:900px){
+  .logos .logo.dinero{flex:0 0 calc((100% - 100px)/6)!important}
+  .logo.dinero img{height:100px!important}
+  .logos .logo.especie{flex:0 0 calc((100% - 60px)/6)!important;padding:12px 8px 10px}
+  .logo.especie img{height:62px!important}
+  .logo.especie span{font-size:.6rem}
+}
+@media (max-width:420px){.logo.dinero img{height:62px!important}.logo.especie img{height:42px!important}}
+
+/* Colaboradores en especie en móvil: 4 por fila sin desbordar */
+.logos .logo.especie{min-width:0;overflow:hidden;padding:8px 3px 6px}
+.logo.especie img{width:100%;max-width:100%;min-width:0;object-fit:contain}
+.logo.especie span{font-size:.48rem;letter-spacing:.02em;white-space:nowrap}
+@media (min-width:900px){.logo.especie span{font-size:.6rem;letter-spacing:.1em}.logos .logo.especie{padding:12px 8px 10px}}
 </style>
 </head>
 <body>
@@ -1408,16 +1431,18 @@ tr.especie td:last-child{font-weight:600;font-size:.8rem;color:var(--suave);whit
       <div class="logos">
         <div class="logo patro"><img src="img/redexis.jpg" alt="Fundación Redexis" loading="lazy" decoding="async"><span>Patrocinador</span></div>
         <div class="logo patro"><img src="img/clarios.jpg" alt="Clarios" loading="lazy" decoding="async"><span>Patrocinador</span></div>
-        <div class="logo"><img src="img/valentin.jpg" alt="Distribuciones Valentín, Medina del Campo" loading="lazy" decoding="async"><span>Colaborador</span></div>
-        <div class="logo"><img src="img/triatlon.jpg" alt="Club Triatlón Bomberos Valladolid"><span>Organiza</span></div>
-        <div class="logo"><img src="img/garaje-maito.jpg" alt="Garaje Maito, venta y reparación de bicicletas, Medina del Campo" loading="lazy"><span>Colaborador</span></div>
-        <div class="logo"><img src="img/churreria-versalles.jpg" alt="Churrería Los Jardines de Versalles" loading="lazy"><span>Colaborador</span></div>
-        <div class="logo"><img src="img/bar-cazadores.jpg" alt="Cafe-Bar Los Cazadores" loading="lazy"><span>Colaborador</span></div>
-        <div class="logo"><img src="img/verite.jpg" alt="Verite Abogados" loading="lazy"><span>Colaborador</span></div>
-        <div class="logo"><img src="img/estrella-galicia.jpg" alt="Estrella Galicia 0,0 Tostada" loading="lazy"><span>Colaborador</span></div>
-        <div class="logo"><img src="img/body-kan.jpg" alt="Body Kan" loading="lazy"><span>Colaborador</span></div>
-        <div class="logo"><img src="img/frutas-amigo.jpg" alt="Frutas Amigo, Medina del Campo" loading="lazy"><span>Colaborador</span></div>
-        <div class="logo"><img src="img/tattoo-ganso.jpg" alt="Tattoo Ganso, estudio de tatuajes, Medina del Campo" loading="lazy"><span>Colaborador</span></div>
+        <i class="logos-sep" aria-hidden="true"></i>
+        <div class="logo dinero"><img src="img/triatlon.jpg" alt="Club Triatlón Bomberos Valladolid"><span>Organiza</span></div>
+        <div class="logo dinero"><img src="img/churreria-versalles.jpg" alt="Churrería Los Jardines de Versalles" loading="lazy"><span>Colaborador</span></div>
+        <div class="logo dinero"><img src="img/garaje-maito.jpg" alt="Garaje Maito, venta y reparación de bicicletas, Medina del Campo" loading="lazy"><span>Colaborador</span></div>
+        <div class="logo dinero"><img src="img/bar-cazadores.jpg" alt="Cafe-Bar Los Cazadores" loading="lazy"><span>Colaborador</span></div>
+        <div class="logo dinero"><img src="img/verite.jpg" alt="Verite Abogados" loading="lazy"><span>Colaborador</span></div>
+        <div class="logo dinero"><img src="img/body-kan.jpg" alt="Body Kan" loading="lazy"><span>Colaborador</span></div>
+        <i class="logos-sep" aria-hidden="true"></i>
+        <div class="logo especie"><img src="img/valentin.jpg" alt="Distribuciones Valentín, Medina del Campo" loading="lazy" decoding="async"><span>Colaborador</span></div>
+        <div class="logo especie"><img src="img/estrella-galicia.jpg" alt="Estrella Galicia 0,0 Tostada" loading="lazy"><span>Colaborador</span></div>
+        <div class="logo especie"><img src="img/frutas-amigo.jpg" alt="Frutas Amigo, Medina del Campo" loading="lazy"><span>Colaborador</span></div>
+        <div class="logo especie"><img src="img/tattoo-ganso.jpg" alt="Tattoo Ganso, estudio de tatuajes, Medina del Campo" loading="lazy"><span>Colaborador</span></div>
       </div>
       <p class="instituciones">Ayuntamiento de Medina del Campo · Piscina municipal · Asociación de Diabetes Valladolid · Voluntarios y familias</p>
     </section>
