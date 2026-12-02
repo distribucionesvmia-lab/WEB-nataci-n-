@@ -1518,6 +1518,10 @@ tr td small{display:block;font-weight:400;font-size:.74rem;color:var(--suave);ma
   .entorno.banco{right:-33px!important;width:14px!important}
   .entorno.puerta{right:-57px!important;width:24px;height:50px}
 }
+
+/* Cabeceras de grupo dentro de la tabla de ingresos */
+tr.grupo td{padding:12px 8px 4px;border-bottom:2px solid #dbe3ec;font:700 .68rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--suave);text-align:left}
+tr.grupo:first-child td{padding-top:6px}
 </style>
 </head>
 <body>
@@ -1743,19 +1747,23 @@ tr td small{display:block;font-weight:400;font-size:.74rem;color:var(--suave);ma
           <table>
             <thead><tr><th>Ingresos previstos</th><th>€</th></tr></thead>
             <tbody>
-              <tr><td>Inscripciones estimadas (100 × 10 €)</td><td>1.000</td></tr>
-              <tr class="realizadas"><td>↳ Inscripciones realizadas: <span id="cu-n">0</span> personas inscritas × 10 € <small>Personas ya apuntadas. Pendiente de pago: se formaliza y se paga el día del evento.</small></td><td id="cu-imp">0</td></tr>
+              <tr class="grupo"><td colspan="2">Patrocinador</td></tr>
+              <tr class="real"><td>Clarios · gorros <small>Paga directamente los 100 gorros</small></td><td>320,65</td></tr>
+              <tr class="real"><td>Clarios · en efectivo <small>El resto de su aportación (450,65 € en total)</small></td><td>130</td></tr>
+              <tr class="grupo"><td colspan="2">Colaboradores · dinero</td></tr>
+              <tr class="real"><td>Verite Abogados</td><td>100</td></tr>
               <tr class="real"><td>Churrería Los Jardines de Versalles</td><td>50</td></tr>
               <tr class="real"><td>Garaje Maito</td><td>50</td></tr>
-              <tr class="real"><td>Bar Los Cazadores</td><td>30</td></tr>
-              <tr class="real"><td>Verite Abogados</td><td>100</td></tr>
               <tr class="real"><td>Body Kan</td><td>50</td></tr>
-              <tr class="real"><td>Clarios · gorros <small>Patrocinador: paga directamente los 100 gorros</small></td><td>320,65</td></tr>
-              <tr class="real"><td>Clarios · en efectivo <small>Patrocinador: el resto de su aportación (450,65 € en total)</small></td><td>130</td></tr>
+              <tr class="real"><td>Bar Los Cazadores</td><td>30</td></tr>
+              <tr class="grupo"><td colspan="2">Colaboradores · en especie</td></tr>
               <tr class="real especie"><td>Estrella Galicia 0,0 <small>Aporta las bebidas del evento</small></td><td>En especie</td></tr>
               <tr class="real especie"><td>Distribuciones Valentín <small>Aporta alimentos para el pic-nic</small></td><td>En especie</td></tr>
               <tr class="real especie"><td>Frutas Amigo <small>Aporta fruta para el evento</small></td><td>En especie</td></tr>
               <tr class="real especie"><td>Tattoo Ganso <small>Aporta unos morenitos de Nava del Rey</small></td><td>En especie</td></tr>
+              <tr class="grupo"><td colspan="2">Inscripciones y donaciones</td></tr>
+              <tr><td>Inscripciones estimadas (100 × 10 €)</td><td>1.000</td></tr>
+              <tr class="realizadas"><td>↳ Inscripciones realizadas: <span id="cu-n">0</span> personas inscritas × 10 € <small>Personas ya apuntadas. Pendiente de pago: se formaliza y se paga el día del evento.</small></td><td id="cu-imp">0</td></tr>
               <tr><td>Donaciones particulares</td><td>100</td></tr>
               <tr class="total"><td>Total</td><td>1.830,65</td></tr>
             </tbody>
