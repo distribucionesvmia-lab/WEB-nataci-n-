@@ -1554,6 +1554,7 @@ tr.grupo:first-child td{padding-top:6px}
 .ca-nad .sp{position:absolute;inset:0}
 .ca-nad img{position:absolute;inset:0;width:100%;height:100%;display:block}
 .ca-nad .gorro{position:absolute;inset:0;background:var(--tc);mix-blend-mode:multiply;-webkit-mask:url(img/nadador-gorro.png) center/100% 100% no-repeat;mask:url(img/nadador-gorro.png) center/100% 100% no-repeat}
+.ca-nad.vuelta{transform:scaleX(-1)}
 .ca-nad.nada .sp{animation:ca-rema 1s steps(1,end) infinite}
 @keyframes ca-rema{0%{transform:scaleY(1)}50%{transform:scaleY(-1)}}
 .ca-escala{display:flex;justify-content:space-between;margin:4px 4% 0 13%;font:600 .66rem var(--body);color:var(--suave)}
@@ -2553,7 +2554,15 @@ async function leer(){
 
 /* ---- dibujo ---- */
 const Y0 = 46, DY = 49.6, ALTO = 544;          // posición de la primera calle y separación (en píxeles de la imagen)
-const FIN = n => (0+n*880)/10.74;               // % desde la izquierda: la nariz llega a la meta con n = 1
+const LARGO = 25;                                 // metros de cada largo de la piscina
+/* Posición según los metros: el nadador va y vuelve por su calle, un largo cada 25 m.
+   Devuelve el % desde la izquierda del cuerpo del nadador y si va de vuelta. */
+function posLargo(m){
+  if(m>=META) return {x:82, vuelta:false};
+  const k = Math.floor(m/LARGO), f = (m%LARGO)/LARGO, vuelta = k%2===1, p = vuelta ? 1-f : f;
+  return {x:6+p*76, vuelta};
+}
+const FIN = n => posLargo(n*META).x;
 function construir(){
   const pool = $c("ca-pool"); pool.textContent = "";
   const fondo = el("img","ca-fondo"); fondo.src = "img/piscina-carrera.jpg"; fondo.alt = ""; pool.appendChild(fondo);
@@ -2565,7 +2574,7 @@ function construir(){
     sp.append(im, el("span","gorro")); n.appendChild(sp); pool.appendChild(n);
   });
   const nota = $c("ca-nota");
-  nota.textContent = eqs.length>6 ? "Los equipos 7 a 10 comparten calle en la piscina real (con la 1, 2, 5 y 6). Aquí cada equipo tiene su propia calle solo para que se vea mejor." : "";
+  nota.textContent = "Cada nadador va y vuelve por su calle: un largo cada 25 m. "+(eqs.length>6 ? "Los equipos 7 a 10 comparten calle en la piscina real (con la 1, 2, 5 y 6). Aquí cada equipo tiene su propia calle solo para que se vea mejor." : "");
 }
 function ordenar(t){
   return eqs.map(e=>({e,m:metros(e.id,t),l:llegada(e.id)})).sort((a,b)=>b.m-a.m||a.l-b.l);
@@ -2577,7 +2586,7 @@ function render(){
   const t = ahora(), r = ordenar(t), en = S.estado==="en_curso", cerr = S.estado==="cerrada";
   r.forEach(x=>{
     const n = $c("ca-pool").querySelector('.ca-nad[data-id="'+x.e.id+'"]'); if(!n) return;
-    n.style.left = FIN(x.m/META)+"%";
+    const ps = posLargo(x.m); n.style.left = ps.x+"%"; n.classList.toggle("vuelta", ps.vuelta);
     n.classList.toggle("nada", en && x.m<META);
   });
   const rk = $c("ca-rank"); rk.textContent = "";
