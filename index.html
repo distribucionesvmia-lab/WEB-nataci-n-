@@ -2609,7 +2609,7 @@ const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 function msg(t,tipo){ const m=$c("ca-ms"); if(m){ m.textContent=t||""; m.className="ms "+(tipo||""); } }
 function panel(){
   const c = $c("ca-cuerpo"); if(!c) return;
-  const clave = "v3|"+S.estado+"|"+!!codigo+"|"+eqs.map(e=>e.id).join(",");
+  const clave = "v4|"+S.estado+"|"+!!codigo+"|"+eqs.map(e=>e.id).join(",");
   if(c.dataset.k===clave) return;
   const previo = {}; c.querySelectorAll("input[data-id]").forEach(i=>previo[i.dataset.id]=i.value);
   c.dataset.k = clave; c.textContent = "";
@@ -2618,7 +2618,11 @@ function panel(){
     const b = el("button","btn sec","Entrar"); b.type="button";
     const ir = async()=>{ b.disabled=true; msg("Comprobando…"); try{ const j = await pedir({accion:"carreraLogin",codigo:i.value.trim()}); if(!j.ok){ msg(j.error||"No se pudo entrar.","err"); } else { codigo = i.value.trim(); aplicar(j); } }catch(e){ msg("No se pudo conectar. Inténtalo de nuevo.","err"); } b.disabled=false; };
     b.onclick = ir; i.onkeydown = e=>{ if(e.key==="Enter"){ e.preventDefault(); ir(); } };
-    const mm = el("p","ms"); mm.id = "ca-ms"; c.append(i,b,mm); return;
+    const rr = el("button","btn peli","Reiniciar carrera (pide el código del juez)"); rr.type="button";
+    rr.onclick = async()=>{ const cod = (i.value.trim() || prompt("Código del juez para reiniciar:") || "").trim(); if(!cod) return msg("Hace falta el código del juez.","err");
+      if(!confirm("Esto borra la carrera y todos los metros. ¿Seguro?") || !confirm("Última confirmación: ¿reiniciar de verdad?")) return;
+      msg("Enviando…"); try{ const j = await pedir({accion:"carreraReiniciar",codigo:cod,ids:[]}); if(!j.ok) msg(j.error||"No se pudo.","err"); else { aplicar(j); msg("Carrera reiniciada.","ok"); } }catch(e){ msg("No se pudo conectar. Inténtalo de nuevo.","err"); } };
+    const mm = el("p","ms"); mm.id = "ca-ms"; c.append(i,b,rr,mm); return;
   }
   const ids = eqs.map(e=>e.id);
   const llamar = async(accion,extra,ok)=>{ msg("Enviando…"); try{ const j = await pedir(Object.assign({accion,codigo,ids},extra||{})); if(!j.ok){ msg(j.error||"No se pudo.","err"); return; } aplicar(j); msg(ok,"ok"); }catch(e){ msg("No se pudo conectar. Inténtalo de nuevo.","err"); } };
