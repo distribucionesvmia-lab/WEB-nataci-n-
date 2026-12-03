@@ -1564,7 +1564,7 @@ tr.grupo:first-child td{padding-top:6px}
 .ca-nad .fr img{position:absolute;inset:0;width:100%;height:100%;display:block}
 .ca-nad .gorro{position:absolute;inset:0;background:var(--tc);mix-blend-mode:multiply;-webkit-mask:var(--m) center/100% 100% no-repeat;mask:var(--m) center/100% 100% no-repeat}
 .ca-nad .fa{--m:url(img/nadador-a-gorro.png)}.ca-nad .fb{--m:url(img/nadador-b-gorro.png);opacity:0}
-.ca-nad .fs{--m:url(img/nadador-s-gorro.png);inset:auto;left:-17%;top:-17%;height:134%;aspect-ratio:420/1444;opacity:0}
+.ca-nad .fs{--m:url(img/nadador-s-gorro.png);inset:auto;left:var(--sl,-33%);top:-56%;height:190%;aspect-ratio:420/1444;opacity:0}
 .ca-nad .fd{--m:url(img/nadador-d-gorro.png);inset:auto;left:0;top:50%;width:62%;aspect-ratio:520/377;opacity:0;transform:translateY(-50%)}
 .ca-nad .fg{--m:url(img/nadador-g-gorro.png);opacity:0}
 .ca-nad .fr{transition:opacity .18s}
@@ -2597,7 +2597,7 @@ function construir(){
   eqs.forEach((e,i)=>{
     const n = el("div","ca-nad"); n.dataset.id = e.id; n.style.setProperty("--tc",colorDeEq(e));
     n.style.top = ((Y0+i*DY)/ALTO*100)+"%"; n.style.left = FIN(0)+"%";
-    n.title = nombre(e); n.style.setProperty("--ph",((i*0.37)%1.4).toFixed(2));
+    n.title = nombre(e); n.style.setProperty("--sl", i%2 ? "-14%" : "-33%"); n.style.setProperty("--ph",((i*0.37)%1.4).toFixed(2));
     n.innerHTML = nadadorSvg(); pool.appendChild(n);
   });
   const nota = $c("ca-nota");
