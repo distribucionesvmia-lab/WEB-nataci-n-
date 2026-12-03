@@ -1548,7 +1548,7 @@ tr.grupo:first-child td{padding-top:6px}
 .carrera .ca-estado.fin{background:linear-gradient(135deg,#e8f3ff,#cfe6ff);border-color:#8ebdf0}
 .carrera .ca-estado.fin b{font:800 1.5rem/1.1 var(--display);text-transform:uppercase;font-style:italic;color:var(--marino)}
 @keyframes ca-pulso{50%{box-shadow:0 0 0 6px rgba(236,98,25,.18)}}
-.ca-pool{position:relative;border-radius:10px;overflow:hidden;border:1px solid #9cc3e4;background:#e9f3fa;margin-top:4px;aspect-ratio:1074/544}
+.ca-pool{position:relative;border-radius:10px;overflow:visible;border:1px solid #9cc3e4;background:#e9f3fa;margin-top:6%;aspect-ratio:1074/690}
 .ca-pool>.ca-fondo{position:absolute;inset:0;width:100%;height:100%;display:block}
 .ca-nad{position:absolute;width:15%;aspect-ratio:520/158;margin-top:-2.28%;left:.5%;transition:left 1s linear;filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 2px 2px rgba(0,50,90,.35))}
 .ca-nad.vuelta{transform:scaleX(-1)}
@@ -1564,7 +1564,7 @@ tr.grupo:first-child td{padding-top:6px}
 .ca-nad .fr img{position:absolute;inset:0;width:100%;height:100%;display:block}
 .ca-nad .gorro{position:absolute;inset:0;background:var(--tc);mix-blend-mode:multiply;-webkit-mask:var(--m) center/100% 100% no-repeat;mask:var(--m) center/100% 100% no-repeat}
 .ca-nad .fa{--m:url(img/nadador-a-gorro.png)}.ca-nad .fb{--m:url(img/nadador-b-gorro.png);opacity:0}
-.ca-nad .fs{--m:url(img/nadador-s-gorro.png);inset:auto;left:var(--sl,-33%);top:-56%;height:190%;aspect-ratio:420/1444;opacity:0}
+.ca-nad .fs{--m:url(img/nadador-s-gorro.png);inset:auto;left:-20.5%;top:-62%;height:118%;aspect-ratio:420/1444;opacity:0}
 .ca-nad .fd{--m:url(img/nadador-d-gorro.png);inset:auto;left:0;top:50%;width:62%;aspect-ratio:520/377;opacity:0;transform:translateY(-50%)}
 .ca-nad .fg{--m:url(img/nadador-g-gorro.png);opacity:0}
 .ca-nad .fr{transition:opacity .18s}
@@ -2597,7 +2597,7 @@ function construir(){
   eqs.forEach((e,i)=>{
     const n = el("div","ca-nad"); n.dataset.id = e.id; n.style.setProperty("--tc",colorDeEq(e));
     n.style.top = ((Y0+i*DY)/ALTO*100)+"%"; n.style.left = FIN(0)+"%";
-    n.title = nombre(e); n.style.setProperty("--sl", i%2 ? "-14%" : "-33%"); n.style.setProperty("--ph",((i*0.37)%1.4).toFixed(2));
+    n.title = nombre(e); n.style.setProperty("--ph",((i*0.37)%1.4).toFixed(2));
     n.innerHTML = nadadorSvg(); pool.appendChild(n);
   });
   const nota = $c("ca-nota");
