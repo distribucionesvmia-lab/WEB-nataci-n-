@@ -1604,6 +1604,19 @@ tr.grupo:first-child td{padding-top:6px}
 .ca-juez .ms{font-size:.85rem;color:var(--suave)}
 .ca-juez .ms.err{color:var(--error)}.ca-juez .ms.ok{color:var(--ok)}
 @media (prefers-reduced-motion:reduce){.ca-nad.f-pre .fs,.ca-nad.f-dive .fd,.ca-nad.f-glide .fg,.ca-nad.nada .fa,.ca-nad.nada .fb,.carrera .ca-estado.gana{animation:none}}
+
+/* Botón "en directo" de la portada */
+.en-directo{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:14px;text-decoration:none;color:#fff;background:linear-gradient(135deg,#e5301f,#ec6219);box-shadow:0 6px 18px rgba(229,48,31,.35);border:2px solid rgba(255,255,255,.55)}
+.en-directo .pto{flex:0 0 16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 0 0 0 rgba(255,255,255,.8);animation:ed-pto 1.4s ease-out infinite}
+.en-directo .ed-t{flex:1;line-height:1.15}
+.en-directo .ed-t b{display:block;font:800 1.25rem/1.1 var(--display);text-transform:uppercase;font-style:italic;letter-spacing:.4px}
+.en-directo .ed-t small{display:block;font:600 .85rem var(--body);opacity:.95;margin-top:2px}
+.en-directo .ed-go{flex:0 0 auto;background:#fff;color:#c4260f;font:800 .9rem var(--body);padding:9px 16px;border-radius:99px}
+.en-directo.pausa .pto{animation:none}
+@keyframes ed-pto{0%{box-shadow:0 0 0 0 rgba(255,255,255,.8)}100%{box-shadow:0 0 0 12px rgba(255,255,255,0)}}
+@media (hover:hover){.en-directo:hover{transform:translateY(-1px)}}
+@media (max-width:420px){.en-directo{padding:12px 14px;gap:10px}.en-directo .ed-t b{font-size:1.1rem}.en-directo .ed-go{padding:8px 12px}}
+@media (prefers-reduced-motion:reduce){.en-directo .pto{animation:none}}
 </style>
 </head>
 <body>
@@ -1617,6 +1630,12 @@ tr.grupo:first-child td{padding-top:6px}
   </div>
 
   <main class="stack">
+
+    <a class="en-directo pausa" id="en-directo" href="#carrera">
+      <span class="pto" aria-hidden="true"></span>
+      <span class="ed-t"><b id="ed-b">Sigue la carrera en directo</b><small id="ed-s">Mira quién va ganando, equipo a equipo</small></span>
+      <span class="ed-go">Ver ▸</span>
+    </a>
 
     <!-- Portada -->
     <section class="card hero hero2" aria-labelledby="t">
@@ -2640,7 +2659,14 @@ function render(){
   else if(cerr){ cls = "fin"; html = "<b>Resultado final · ganador: "+esc(nombre(gan.e))+"</b>Ranking oficial confirmado por el juez."; }
   else if(gan && gan.m>=META){ cls = "gana"; html = "<b>GANADOR ESTIMADO: "+esc(nombre(gan.e))+"</b>Resultado provisional según el ritmo. Cuando el juez actualice el ranking, se confirmará el final real."; }
   else{ cls = "marcha"; html = "<b>Carrera en marcha</b>Última actualización del juez: "+(S.act?hora(S.act):"—")+". Los metros con ≈ son estimados al ritmo de 100 m cada 2 minutos."; }
-  est.className = "ca-estado "+cls; if(est.dataset.h!==html){ est.innerHTML = html; est.dataset.h = html; }
+  const ed = document.getElementById("en-directo");
+  if(ed){
+    const en2 = S.estado==="en_curso", fin2 = S.estado==="cerrada";
+    ed.classList.toggle("pausa", !en2);
+    document.getElementById("ed-b").textContent = en2 ? "EN DIRECTO: la carrera está en marcha" : fin2 ? "Carrera terminada: ranking final" : "Sigue la carrera en directo";
+    document.getElementById("ed-s").textContent = en2 ? "Mira quién va ganando ahora mismo" : fin2 ? "Ver el resultado y el podio" : "Mira quién va ganando, equipo a equipo";
+  }
+    est.className = "ca-estado "+cls; if(est.dataset.h!==html){ est.innerHTML = html; est.dataset.h = html; }
   if(rapido && !render._t){ render._t = setTimeout(()=>{ render._t = null; render(); },150); }
 }
 const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
