@@ -26,7 +26,9 @@ function json_(obj) {
 }
 
 // Lista pública: nombre de pila, inicial del primer apellido y equipo. Nunca apellidos completos, email ni teléfono.
-function doGet() {
+function doGet(e) {
+  // ?carrera=1 devuelve el estado de la carrera (sin datos personales)
+  if (e && e.parameter && e.parameter.carrera) return json_(publicoCarrera_());
   const filas = hoja_().getDataRange().getValues().slice(1);
   const lista = filas
     .filter(f => f[1])
@@ -140,6 +142,8 @@ function doPost(e) {
   lock.waitLock(10000);
   try {
     const d = JSON.parse(e.postData.contents);
+    // La carrera del día del evento: la maneja el juez con su código, aunque las inscripciones ya estén cerradas.
+    if (String(d.accion || '').indexOf('carrera') === 0) return json_(carrera_(d));
     if (new Date() >= CIERRE) {
       return json_({ ok: false, error: 'Las inscripciones y los cambios se cerraron a las 00:00 del domingo 20 de diciembre.' });
     }
@@ -199,4 +203,80 @@ function doPost(e) {
   } finally {
     lock.releaseLock();
   }
+}
+
+
+// ===== Carrera virtual en directo (la maneja el juez con un código) =====
+// El código se queda aquí, en el servidor: no aparece en la web. Cámbialo cuando quieras.
+const CODIGO_JUEZ = '123987';
+const META_M = 10000;        // metros de la carrera
+const RITMO_M = 100;         // cada equipo avanza 100 m...
+const RITMO_MS = 120000;     // ...cada 2 minutos
+
+function estadoCarrera_() {
+  const s = PropertiesService.getScriptProperties().getProperty('carrera');
+  return s ? JSON.parse(s) : { estado: 'esperando', inicio: null, act: null, fin: null, base: {}, llegada: {} };
+}
+function guardarCarrera_(c) {
+  PropertiesService.getScriptProperties().setProperty('carrera', JSON.stringify(c));
+}
+function publicoCarrera_() {
+  const c = estadoCarrera_();
+  c.ok = true; c.ahora = Date.now(); c.meta = META_M; c.ritmoM = RITMO_M; c.ritmoMs = RITMO_MS;
+  return c;
+}
+// Lee los metros que manda el juez: un número por equipo, entre 0 y la meta.
+function leerMetros_(d, ids) {
+  const out = {};
+  for (const id of ids) {
+    const v = Number(String((d.metros || {})[id]).replace(',', '.'));
+    if (!isFinite(v) || v < 0 || v > META_M) return null;
+    out[id] = Math.round(v);
+  }
+  return out;
+}
+function carrera_(d) {
+  const props = PropertiesService.getScriptProperties();
+  const ahora = Date.now();
+  const f = JSON.parse(props.getProperty('fallos') || '{"n":0,"hasta":0}');
+  if (f.hasta > ahora) return { ok: false, error: 'Demasiados intentos. Espera unos minutos.' };
+  if (String(d.codigo || '') !== CODIGO_JUEZ) {
+    f.n++; if (f.n >= 8) { f.hasta = ahora + 10 * 60000; f.n = 0; }
+    props.setProperty('fallos', JSON.stringify(f));
+    return { ok: false, error: 'Código incorrecto.' };
+  }
+  props.setProperty('fallos', '{"n":0,"hasta":0}');
+  const c = estadoCarrera_();
+  const ids = (Array.isArray(d.ids) ? d.ids : []).map(Number).filter(n => n > 0).slice(0, 20);
+
+  if (d.accion === 'carreraLogin') return publicoCarrera_();
+  if (d.accion === 'carreraEmpezar') {
+    if (c.estado !== 'esperando') return { ok: false, error: 'La carrera ya ha empezado.' };
+    if (!ids.length) return { ok: false, error: 'No hay equipos en la carrera.' };
+    c.base = {}; ids.forEach(id => { c.base[id] = { m: 0, t: ahora }; });
+    c.estado = 'en_curso'; c.inicio = ahora; c.act = ahora; c.llegada = {};
+  } else if (d.accion === 'carreraActualizar' || d.accion === 'carreraCerrar') {
+    if (c.estado !== 'en_curso') return { ok: false, error: 'La carrera no está en curso.' };
+    const m = leerMetros_(d, Object.keys(c.base).map(Number));
+    if (!m) return { ok: false, error: 'Revisa los metros: un número entre 0 y ' + META_M + ' para cada equipo.' };
+    const previo = c.base;
+    c.base = {};
+    for (const id in m) c.base[id] = { m: m[id], t: ahora };
+    c.act = ahora;
+    if (d.accion === 'carreraCerrar') {
+      // Desempate entre equipos que llegan a la meta: el que antes habría llegado con el ritmo anterior.
+      c.llegada = {};
+      for (const id in m) if (m[id] >= META_M) {
+        const b = previo[id]; c.llegada[id] = b ? b.t + (META_M - b.m) / RITMO_M * RITMO_MS : ahora;
+      }
+      c.estado = 'cerrada'; c.fin = ahora;
+    }
+  } else if (d.accion === 'carreraReiniciar') {
+    props.deleteProperty('carrera');
+    return publicoCarrera_();
+  } else {
+    return { ok: false, error: 'Acción desconocida.' };
+  }
+  guardarCarrera_(c);
+  return publicoCarrera_();
 }
