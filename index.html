@@ -1548,27 +1548,15 @@ tr.grupo:first-child td{padding-top:6px}
 .carrera .ca-estado.fin{background:linear-gradient(135deg,#e8f3ff,#cfe6ff);border-color:#8ebdf0}
 .carrera .ca-estado.fin b{font:800 1.5rem/1.1 var(--display);text-transform:uppercase;font-style:italic;color:var(--marino)}
 @keyframes ca-pulso{50%{box-shadow:0 0 0 6px rgba(236,98,25,.18)}}
-.ca-pool{position:relative;border-radius:12px;overflow:hidden;border:1px solid #9cc3e4;background:#e9f3fa;margin-top:4px}
-.ca-calle{position:relative;display:flex;height:40px;border-top:1px solid rgba(255,255,255,.7)}
-.ca-calle:first-child{border-top:0}
-.ca-et{flex:0 0 82px;display:flex;align-items:center;gap:6px;padding:0 6px;background:#f6fafd;border-right:2px solid #c9dcec;font:700 .68rem/1.05 var(--body);color:var(--marino);overflow:hidden}
-.ca-et i{flex:0 0 10px;height:10px;border-radius:50%;background:var(--tc);box-shadow:0 0 0 1px rgba(0,0,0,.18)}
-.ca-et span{overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.ca-agua{position:relative;flex:1;background:linear-gradient(180deg,#8fd3ee,#6fc3e0);background-image:repeating-linear-gradient(115deg,rgba(255,255,255,.14) 0 10px,transparent 10px 26px),linear-gradient(180deg,#8fd3ee,#6fc3e0)}
-.ca-agua::before{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:repeating-linear-gradient(90deg,#e23b2e 0 10px,#fff 10px 14px,#1a6fc0 14px 24px,#fff 24px 28px);opacity:.85}
-.ca-agua::after{content:"";position:absolute;right:0;top:0;bottom:0;width:10px;background:repeating-conic-gradient(#222 0 25%,#fff 0 50%) 0 0/10px 10px}
-.ca-nad{position:absolute;top:50%;left:0;width:46px;height:26px;margin-top:-13px;transition:left 1s linear;filter:drop-shadow(0 2px 2px rgba(0,60,100,.35))}
-.ca-nad svg{width:100%;height:100%;overflow:visible}
-.ca-nad .br{transform-origin:18px 10px}.ca-nad .br2{transform-origin:18px 18px}
-.ca-nad .pi{transform-origin:40px 14px}
-.ca-nad.nada .br{animation:ca-b1 1s ease-in-out infinite}.ca-nad.nada .br2{animation:ca-b2 1s ease-in-out infinite;animation-delay:-.5s}
-.ca-nad.nada .pi{animation:ca-p .25s ease-in-out infinite alternate}
-@keyframes ca-b1{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(-165deg)}}
-@keyframes ca-b2{0%,100%{transform:rotate(8deg)}50%{transform:rotate(165deg)}}
-@keyframes ca-p{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
-.ca-nad .est{position:absolute;right:100%;top:50%;width:26px;height:8px;margin-top:-4px;border-radius:8px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7));opacity:0}
-.ca-nad.nada .est{opacity:1}
-.ca-escala{display:flex;justify-content:space-between;margin:4px 0 0 82px;font:600 .66rem var(--body);color:var(--suave)}
+.ca-pool{position:relative;border-radius:10px;overflow:hidden;border:1px solid #9cc3e4;background:#e9f3fa;margin-top:4px;aspect-ratio:1074/544}
+.ca-pool>.ca-fondo{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ca-nad{position:absolute;width:15%;aspect-ratio:520/138;margin-top:-1.99%;left:.5%;transition:left 1s linear;filter:drop-shadow(0 2px 2px rgba(0,50,90,.3))}
+.ca-nad .sp{position:absolute;inset:0}
+.ca-nad img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ca-nad .gorro{position:absolute;inset:0;background:var(--tc);mix-blend-mode:multiply;-webkit-mask:url(img/nadador-gorro.png) center/100% 100% no-repeat;mask:url(img/nadador-gorro.png) center/100% 100% no-repeat}
+.ca-nad.nada .sp{animation:ca-rema 1s steps(1,end) infinite}
+@keyframes ca-rema{0%{transform:scaleY(1)}50%{transform:scaleY(-1)}}
+.ca-escala{display:flex;justify-content:space-between;margin:4px 4% 0 13%;font:600 .66rem var(--body);color:var(--suave)}
 .ca-rank{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px}
 .ca-rank li{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;background:#fff;border:1px solid var(--linea);font-size:.92rem}
 .ca-rank .pos{flex:0 0 26px;height:26px;border-radius:50%;background:var(--marino);color:#fff;display:grid;place-items:center;font:800 .85rem var(--body)}
@@ -1588,7 +1576,7 @@ tr.grupo:first-child td{padding-top:6px}
 .ca-juez .fila i{width:12px;height:12px;border-radius:50%;background:var(--tc);box-shadow:0 0 0 1px rgba(0,0,0,.2)}
 .ca-juez .ms{font-size:.85rem;color:var(--suave)}
 .ca-juez .ms.err{color:var(--error)}.ca-juez .ms.ok{color:var(--ok)}
-@media (prefers-reduced-motion:reduce){.ca-nad.nada .br,.ca-nad.nada .br2,.ca-nad.nada .pi,.carrera .ca-estado.gana{animation:none}}
+@media (prefers-reduced-motion:reduce){.ca-nad.nada .sp,.carrera .ca-estado.gana{animation:none}}
 </style>
 </head>
 <body>
@@ -2563,30 +2551,21 @@ async function leer(){
   render(); panel();
 }
 
-/* ---- el nadador (vista desde arriba): brazos y piernas se mueven mientras avanza ---- */
-function nadador(color){
-  const tinta = esClaro(color) ? "#18324d" : "#fff", piel = "#f2c9a0";
-  return '<svg viewBox="0 0 52 28" aria-hidden="true">'
-   +'<g class="pi"><rect x="38" y="11" width="13" height="2.6" rx="1.3" fill="'+piel+'"/><rect x="38" y="14.4" width="13" height="2.6" rx="1.3" fill="'+piel+'"/></g>'
-   +'<ellipse cx="27" cy="14" rx="13" ry="5.2" fill="#1a6fc0"/>'
-   +'<g class="br"><path d="M18 10.5L35 6" stroke="'+piel+'" stroke-width="3.4" stroke-linecap="round"/></g>'
-   +'<g class="br br2"><path d="M18 17.5L35 22" stroke="'+piel+'" stroke-width="3.4" stroke-linecap="round"/></g>'
-   +'<circle cx="12" cy="14" r="6.6" fill="'+color+'" stroke="rgba(0,0,0,.35)" stroke-width="1"/>'
-   +'<circle cx="9.6" cy="14" r="1.1" fill="'+tinta+'" opacity=".0"/></svg>';
-}
-
 /* ---- dibujo ---- */
+const Y0 = 46, DY = 49.6, ALTO = 544;          // posición de la primera calle y separación (en píxeles de la imagen)
+const FIN = n => (0+n*880)/10.74;               // % desde la izquierda: la nariz llega a la meta con n = 1
 function construir(){
   const pool = $c("ca-pool"); pool.textContent = "";
-  eqs.forEach(e=>{
-    const col = colorDeEq(e), fila = el("div","ca-calle"); fila.style.setProperty("--tc",col); fila.dataset.id = e.id;
-    const et = el("div","ca-et"); et.append(el("i"), el("span",null,cortoDe(e.nombre)||nombre(e)));
-    const ag = el("div","ca-agua"), n = el("div","ca-nad"); n.innerHTML = '<span class="est"></span>'+nadador(col);
-    ag.appendChild(n); fila.append(et,ag); pool.appendChild(fila);
+  const fondo = el("img","ca-fondo"); fondo.src = "img/piscina-carrera.jpg"; fondo.alt = ""; pool.appendChild(fondo);
+  eqs.forEach((e,i)=>{
+    const n = el("div","ca-nad"); n.dataset.id = e.id; n.style.setProperty("--tc",colorDeEq(e));
+    n.style.top = ((Y0+i*DY)/ALTO*100)+"%"; n.style.left = FIN(0)+"%";
+    n.title = nombre(e);
+    const sp = el("div","sp"), im = el("img"); im.src = "img/nadador.png"; im.alt = "";
+    sp.append(im, el("span","gorro")); n.appendChild(sp); pool.appendChild(n);
   });
   const nota = $c("ca-nota");
   nota.textContent = eqs.length>6 ? "Los equipos 7 a 10 comparten calle en la piscina real (con la 1, 2, 5 y 6). Aquí cada equipo tiene su propia calle solo para que se vea mejor." : "";
-  if(!eqs.length) pool.appendChild(el("p","pi-nota","Todavía no hay equipos para la carrera."));
 }
 function ordenar(t){
   return eqs.map(e=>({e,m:metros(e.id,t),l:llegada(e.id)})).sort((a,b)=>b.m-a.m||a.l-b.l);
@@ -2597,14 +2576,14 @@ function render(){
   if(f!==firma){ firma = f; construir(); }
   const t = ahora(), r = ordenar(t), en = S.estado==="en_curso", cerr = S.estado==="cerrada";
   r.forEach(x=>{
-    const fila = $c("ca-pool").querySelector('[data-id="'+x.e.id+'"]'); if(!fila) return;
-    const n = fila.querySelector(".ca-nad"); n.style.left = "calc("+(x.m/META)+" * (100% - 46px))";
+    const n = $c("ca-pool").querySelector('.ca-nad[data-id="'+x.e.id+'"]'); if(!n) return;
+    n.style.left = FIN(x.m/META)+"%";
     n.classList.toggle("nada", en && x.m<META);
   });
   const rk = $c("ca-rank"); rk.textContent = "";
   r.forEach((x,i)=>{
     const li = el("li"); li.style.setProperty("--tc",colorDeEq(x.e));
-    li.append(el("span","pos",String(i+1)), el("i","ch"), el("span","nm",nombre(x.e)), el("span","mt",(en?"≈ ":"")+fm(x.m)));
+    li.append(el("span","pos",String(i+1)), el("i","ch"), el("span","nm",nombre(x.e)+" · carril "+(eqs.indexOf(x.e)+1)), el("span","mt",(en?"≈ ":"")+fm(x.m)));
     rk.appendChild(li);
   });
   const est = $c("ca-estado"); let cls = "espera", html;
@@ -2656,6 +2635,11 @@ function panel(){
     const z = el("button","btn peli","Reiniciar carrera (borra todo)"); z.type="button";
     z.onclick = ()=>{ if(confirm("Esto borra la carrera y el ranking final. ¿Seguro?") && confirm("Última confirmación: ¿reiniciar de verdad?")) llamar("carreraReiniciar",null,"Carrera reiniciada."); };
     c.append(el("p","ms","La carrera está cerrada y el ranking final es público."),z);
+  }
+  if(S.estado!=="cerrada"){
+    const r = el("button","btn peli","Reiniciar carrera (borra todo)"); r.type="button";
+    r.onclick = ()=>{ if(confirm("Esto borra la carrera en marcha y todos los metros. ¿Seguro?") && confirm("Última confirmación: ¿reiniciar de verdad?")) llamar("carreraReiniciar",null,"Carrera reiniciada."); };
+    c.appendChild(r);
   }
   const m = el("p","ms"); m.id = "ca-ms"; c.appendChild(m);
 }
