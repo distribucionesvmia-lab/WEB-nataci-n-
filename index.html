@@ -1564,7 +1564,7 @@ tr.grupo:first-child td{padding-top:6px}
 .ca-nad .fr img{position:absolute;inset:0;width:100%;height:100%;display:block}
 .ca-nad .gorro{position:absolute;inset:0;background:var(--tc);mix-blend-mode:multiply;-webkit-mask:var(--m) center/100% 100% no-repeat;mask:var(--m) center/100% 100% no-repeat}
 .ca-nad .fa{--m:url(img/nadador-a-gorro.png)}.ca-nad .fb{--m:url(img/nadador-b-gorro.png);opacity:0}
-.ca-nad .fs{--m:url(img/nadador-s-gorro.png);inset:auto;left:-20.5%;top:-62%;height:118%;aspect-ratio:420/1444;opacity:0}
+.ca-nad .fs{--m:url(img/nadador-s-gorro.png);inset:auto;left:-25%;top:-164%;height:220%;aspect-ratio:420/1444;opacity:0}
 .ca-nad .fd{--m:url(img/nadador-d-gorro.png);inset:auto;left:0;top:50%;width:62%;aspect-ratio:520/377;opacity:0;transform:translateY(-50%)}
 .ca-nad .fg{--m:url(img/nadador-g-gorro.png);opacity:0}
 .ca-nad .fr{transition:opacity .18s}
@@ -2601,7 +2601,7 @@ async function leer(){
 /* Nadador: dos poses (chico y chica) que se alternan en cada brazada; el gorro es del color del equipo */
 const nadadorSvg = () => '<span class="chap"></span>'+["s","d","g","a","b"].map(k=>'<div class="fr f'+k+'"><img src="img/nadador-'+k+'.png" alt=""><span class="gorro"></span></div>').join("");
 const Y0 = 46, DY = 49.6, ALTO = 544;          // posición de la primera calle y separación (en píxeles de la imagen)
-const LARGO = 25;                                 // metros de cada largo de la piscina
+const LARGO = 2000;                               // metros que representa la piscina en cada pasada (5 pasadas = 10 km)
 /* Posición según los metros: el nadador va y vuelve por su calle, un largo cada 25 m.
    Devuelve el % desde la izquierda del cuerpo del nadador y si va de vuelta. */
 function posLargo(m){
@@ -2620,7 +2620,7 @@ function construir(){
     n.innerHTML = nadadorSvg(); pool.appendChild(n);
   });
   const nota = $c("ca-nota");
-  nota.textContent = "Cada nadador va y vuelve por su calle: un largo cada 25 m. "+(eqs.length>6 ? "Los equipos 7 a 10 comparten calle en la piscina real (con la 1, 2, 5 y 6). Aquí cada equipo tiene su propia calle solo para que se vea mejor." : "");
+  nota.textContent = "La piscina representa 2 km: cada nadador la recorre de ida y vuelta por su calle (5 pasadas = 10 km), con viraje en cada pared. "+(eqs.length>6 ? "Los equipos 7 a 10 comparten calle en la piscina real (con la 1, 2, 5 y 6). Aquí cada equipo tiene su propia calle solo para que se vea mejor." : "");
 }
 function ordenar(t){
   return eqs.map(e=>({e,m:metros(e.id,t),l:llegada(e.id)})).sort((a,b)=>b.m-a.m||a.l-b.l);
