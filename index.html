@@ -1564,6 +1564,20 @@ tr.grupo:first-child td{padding-top:6px}
 .ca-nad .fr img{position:absolute;inset:0;width:100%;height:100%;display:block}
 .ca-nad .gorro{position:absolute;inset:0;background:var(--tc);mix-blend-mode:multiply;-webkit-mask:var(--m) center/100% 100% no-repeat;mask:var(--m) center/100% 100% no-repeat}
 .ca-nad .fa{--m:url(img/nadador-a-gorro.png)}.ca-nad .fb{--m:url(img/nadador-b-gorro.png);opacity:0}
+.ca-nad .fs{--m:url(img/nadador-s-gorro.png);inset:auto;left:-17%;top:-17%;height:134%;aspect-ratio:420/1444;opacity:0}
+.ca-nad .fd{--m:url(img/nadador-d-gorro.png);inset:auto;left:0;top:50%;width:62%;aspect-ratio:520/377;opacity:0;transform:translateY(-50%)}
+.ca-nad .fg{--m:url(img/nadador-g-gorro.png);opacity:0}
+.ca-nad .fr{transition:opacity .18s}
+/* Fases: de pie en el poyete (antes de salir), salto, planeo bajo el agua y brazada */
+.ca-nad.f-pre{z-index:3}.ca-nad.f-dive{z-index:3}
+.ca-nad.f-pre .fs{opacity:1;animation:ca-resp 2.2s ease-in-out infinite;transform-origin:50% 100%}
+.ca-nad.f-dive .fd{opacity:1;animation:ca-salto .8s cubic-bezier(.3,.1,.5,1) both}
+.ca-nad.f-glide .fg{opacity:1;animation:ca-planea 1s ease-out both}
+.ca-nad.f-glide .chap{left:6%;animation:ca-chap .9s ease-out}
+.ca-nad:not(.f-swim) .fa,.ca-nad:not(.f-swim) .fb{opacity:0!important;animation:none!important}
+@keyframes ca-resp{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-1.5%) scaleY(1.015)}}
+@keyframes ca-salto{0%{transform:translate(-40%,-78%) scale(.88) rotate(-6deg)}55%{transform:translate(-4%,-62%) scale(1) rotate(0)}100%{transform:translate(16%,-48%) scale(1) rotate(4deg)}}
+@keyframes ca-planea{0%{transform:translateX(-10%) scale(.92);opacity:.4}100%{transform:translateX(0) scale(1);opacity:1}}
 /* Cada brazada cambia de pose (chico / chica) y cada pose se mantiene un rato para que se vea bien */
 .ca-nad.nada .fa{animation:ca-fa 1.4s step-end infinite;animation-delay:calc(var(--ph,0)*-1s)}
 .ca-nad.nada .fb{animation:ca-fb 1.4s step-end infinite;animation-delay:calc(var(--ph,0)*-1s)}
@@ -1589,7 +1603,7 @@ tr.grupo:first-child td{padding-top:6px}
 .ca-juez .fila i{width:12px;height:12px;border-radius:50%;background:var(--tc);box-shadow:0 0 0 1px rgba(0,0,0,.2)}
 .ca-juez .ms{font-size:.85rem;color:var(--suave)}
 .ca-juez .ms.err{color:var(--error)}.ca-juez .ms.ok{color:var(--ok)}
-@media (prefers-reduced-motion:reduce){.ca-nad.nada .fa,.ca-nad.nada .fb,.carrera .ca-estado.gana{animation:none}}
+@media (prefers-reduced-motion:reduce){.ca-nad.f-pre .fs,.ca-nad.f-dive .fd,.ca-nad.f-glide .fg,.ca-nad.nada .fa,.ca-nad.nada .fb,.carrera .ca-estado.gana{animation:none}}
 </style>
 </head>
 <body>
@@ -2566,7 +2580,7 @@ async function leer(){
 
 /* ---- dibujo ---- */
 /* Nadador: dos poses (chico y chica) que se alternan en cada brazada; el gorro es del color del equipo */
-const nadadorSvg = () => '<span class="chap"></span>'+["a","b"].map(k=>'<div class="fr f'+k+'"><img src="img/nadador-'+k+'.png" alt=""><span class="gorro"></span></div>').join("");
+const nadadorSvg = () => '<span class="chap"></span>'+["s","d","g","a","b"].map(k=>'<div class="fr f'+k+'"><img src="img/nadador-'+k+'.png" alt=""><span class="gorro"></span></div>').join("");
 const Y0 = 46, DY = 49.6, ALTO = 544;          // posición de la primera calle y separación (en píxeles de la imagen)
 const LARGO = 25;                                 // metros de cada largo de la piscina
 /* Posición según los metros: el nadador va y vuelve por su calle, un largo cada 25 m.
@@ -2597,8 +2611,14 @@ function render(){
   const f = eqs.map(e=>e.id+":"+e.nombre).join("|");
   if(f!==firma){ firma = f; construir(); }
   const t = ahora(), r = ordenar(t), en = S.estado==="en_curso", cerr = S.estado==="cerrada";
+  let rapido = false;
   r.forEach(x=>{
     const n = $c("ca-pool").querySelector('.ca-nad[data-id="'+x.e.id+'"]'); if(!n) return;
+    const idx = eqs.indexOf(x.e);
+    const trans = en ? ahora()-(S.inicio||0)-idx*50 : 1e9;   // ms desde la salida (cada nadador reacciona un poco distinto)
+    const fase = S.estado==="esperando" ? "pre" : !en ? "swim" : trans<600 ? "pre" : trans<1400 ? "dive" : trans<2400 ? "glide" : "swim";
+    if(n.dataset.f!==fase){ n.classList.remove("f-pre","f-dive","f-glide","f-swim"); n.classList.add("f-"+fase); n.dataset.f = fase; }
+    if(en && trans<2600) rapido = true;
     const ps = posLargo(x.m); n.style.left = ps.x+"%";
     const antes = n.dataset.v==="1";
     if(n.dataset.v!==undefined && antes!==ps.vuelta){
@@ -2606,7 +2626,7 @@ function render(){
       clearTimeout(n._g); n._g = setTimeout(()=>n.classList.remove("giroA","giroB"),950);
     }
     n.dataset.v = ps.vuelta?"1":"0"; n.classList.toggle("vuelta", ps.vuelta);
-    n.classList.toggle("nada", en && x.m<META);
+    n.classList.toggle("nada", en && x.m<META && fase==="swim");
   });
   const rk = $c("ca-rank"); rk.textContent = "";
   r.forEach((x,i)=>{
@@ -2621,6 +2641,7 @@ function render(){
   else if(gan && gan.m>=META){ cls = "gana"; html = "<b>GANADOR ESTIMADO: "+esc(nombre(gan.e))+"</b>Resultado provisional según el ritmo. Cuando el juez actualice el ranking, se confirmará el final real."; }
   else{ cls = "marcha"; html = "<b>Carrera en marcha</b>Última actualización del juez: "+(S.act?hora(S.act):"—")+". Los metros con ≈ son estimados al ritmo de 100 m cada 2 minutos."; }
   est.className = "ca-estado "+cls; if(est.dataset.h!==html){ est.innerHTML = html; est.dataset.h = html; }
+  if(rapido && !render._t){ render._t = setTimeout(()=>{ render._t = null; render(); },150); }
 }
 const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
