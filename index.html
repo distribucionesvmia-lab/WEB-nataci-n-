@@ -2551,7 +2551,9 @@ function demoServidor(d){
 async function pedir(d){
   if(demo) return demoServidor(d);
   const r = await fetch(CONFIG.ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(d)});
-  return JSON.parse(await r.text());
+  const j = JSON.parse(await r.text());
+  if(!j.ok && /nombre, apellidos/i.test(j.error||"")) j.error = "El script de Google todavía es la versión antigua (no incluye la carrera). Despliega el apps-script.gs nuevo como «Nueva versión».";
+  return j;
 }
 async function leer(){
   let j;
