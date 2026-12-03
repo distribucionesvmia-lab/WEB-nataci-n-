@@ -2600,7 +2600,7 @@ const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 function msg(t,tipo){ const m=$c("ca-ms"); if(m){ m.textContent=t||""; m.className="ms "+(tipo||""); } }
 function panel(){
   const c = $c("ca-cuerpo"); if(!c) return;
-  const clave = S.estado+"|"+!!codigo+"|"+eqs.map(e=>e.id).join(",");
+  const clave = "v3|"+S.estado+"|"+!!codigo+"|"+eqs.map(e=>e.id).join(",");
   if(c.dataset.k===clave) return;
   const previo = {}; c.querySelectorAll("input[data-id]").forEach(i=>previo[i.dataset.id]=i.value);
   c.dataset.k = clave; c.textContent = "";
@@ -2636,7 +2636,7 @@ function panel(){
     z.onclick = ()=>{ if(confirm("Esto borra la carrera y el ranking final. ¿Seguro?") && confirm("Última confirmación: ¿reiniciar de verdad?")) llamar("carreraReiniciar",null,"Carrera reiniciada."); };
     c.append(el("p","ms","La carrera está cerrada y el ranking final es público."),z);
   }
-  if(S.estado!=="cerrada"){
+  if(true){
     const r = el("button","btn peli","Reiniciar carrera (borra todo)"); r.type="button";
     r.onclick = ()=>{ if(confirm("Esto borra la carrera en marcha y todos los metros. ¿Seguro?") && confirm("Última confirmación: ¿reiniciar de verdad?")) llamar("carreraReiniciar",null,"Carrera reiniciada."); };
     c.appendChild(r);
