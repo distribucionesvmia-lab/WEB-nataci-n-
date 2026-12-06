@@ -119,7 +119,7 @@ body.juez .ca-juez{margin:0;border:0;padding:0}
 .ca-km i.ini,.ca-km i.fin{border-left:.4cqw solid rgba(255,255,255,.85)}
 .ca-km b{position:absolute;left:0;transform:translateX(-50%);font:800 2.1cqw/1 var(--body);color:#fff;text-shadow:0 0 3px rgba(0,50,95,.9),0 1px 2px rgba(0,50,95,.9);white-space:nowrap}
 .ca-km b{font-size:max(9px,1.45cqw);transform:translate(-50%,-50%)}.ca-km b.t{top:2.75%}.ca-km b.d{top:97.25%}
-.ca-km b.fin{transform:translate(-30%,-50%)}
+.ca-km b.fin{transform:translate(-50%,-50%)}
 .ca-nad{position:absolute;width:var(--sw,18%);aspect-ratio:520/158;margin-top:calc(var(--sw,18%) * -.1519);left:.5%;transition:left 1s linear;filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 .9cqw .45cqw rgba(0,45,90,.3))}
 .ca-nad{transform:scaleX(-1)}
 /* Movimiento: suave al avanzar y con frenada elegante cuando el juez corrige los metros */
@@ -194,7 +194,8 @@ body.juez .ca-juez{margin:0;border:0;padding:0}
 .ca-nom{left:5%;width:86.5%}
 @media (prefers-reduced-motion:reduce){.ca-cuerda{animation:none}}
 @media (max-width:900px){.ca-pool{--ar:1.12}}
-@container (max-width:640px){.ca-km b.impar{display:none}}
+.ca-km b small{font:inherit}
+@container (max-width:640px){.ca-km b small{display:none}.ca-km b{padding:.25em .45em;font-size:max(8px,1.45cqw)}}
 /* ===== Piscina: profundidad, luz, estela de color y marcador ===== */
 .ca-pool{box-shadow:0 1.4cqw 3.4cqw rgba(12,53,99,.18),0 .2cqw .5cqw rgba(12,53,99,.12)}
 .ca-agua .prof{inset:0;background:radial-gradient(120% 95% at 28% 12%,rgba(255,255,255,.2),rgba(255,255,255,0) 55%),linear-gradient(180deg,rgba(0,60,120,0) 55%,rgba(0,45,105,.14));box-shadow:inset 0 0 2.4cqw rgba(0,45,95,.38),inset 0 .5cqw 1cqw rgba(0,45,95,.18)}
@@ -474,7 +475,7 @@ function construir(){
   for(let i=0;i<=N;i++){ const c = el("div","ca-cuerda"+(i===0||i===N?" borde":"")); c.style.top = (AG.T+i*G.lane)+"%"; c.style.setProperty("--i",i); pool.appendChild(c); }
   { const km = el("div","ca-km"); km.setAttribute("aria-hidden","true");
     for(let k=0;k<=10;k++){ const x = kmX(k)+"%", i = el("i", k===0?"ini":k===10?"fin":""); i.style.left = x; km.appendChild(i);
-      ["t","d"].forEach(c=>{ const b = el("b",c+(k===10?" fin":"")+(k%2?" impar":""),k===0?"SALIDA":k===10?"META":k+" km"); b.style.left = x; km.appendChild(b); }); }
+      ["t","d"].forEach(c=>{ const b = el("b",c+(k===10?" fin":""),k===0?"SALIDA":k===10?"META":String(k)); if(k>0&&k<10) b.appendChild(el("small",""," km")); b.style.left = k===10 ? "2.9%" : x; km.appendChild(b); }); }
     pool.appendChild(km); }
   for(let i=0;i<N;i++){
     const e = eqs[i], col = e ? colorDeEq(e) : null, y = yCalle(i)+"%";
