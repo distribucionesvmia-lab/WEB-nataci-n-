@@ -1583,8 +1583,8 @@ tr.grupo:first-child td{padding-top:6px}
 /* Movimiento: suave al avanzar y con frenada elegante cuando el juez corrige los metros */
 .ca-nad{transition:left 1s linear,opacity .6s ease,translate .8s cubic-bezier(.2,.8,.2,1),filter .6s ease}
 .ca-nad.ajuste{transition:left 2.4s cubic-bezier(.22,.9,.24,1),opacity .6s ease,translate .8s ease,filter .6s ease}
-.ca-nad.nada{animation:ca-bob 1.4s ease-in-out infinite;animation-delay:calc(var(--ph,0)*-1s)}
-@keyframes ca-bob{0%,100%{translate:0 0;rotate:-.7deg}25%{translate:0 -.18cqw}50%{translate:0 -.24cqw;rotate:.7deg}75%{translate:0 -.06cqw}}
+.ca-nad.nada{animation:ca-bob 2s ease-in-out infinite;animation-delay:calc(var(--ph,0)*-1s)}
+@keyframes ca-bob{0%{translate:0 0;rotate:-.6deg}9%{translate:-.34cqw -.12cqw}25%{translate:0 0}34%{translate:-.34cqw -.04cqw}50%{translate:0 0;rotate:.6deg}59%{translate:-.34cqw -.12cqw}75%{translate:0 0}84%{translate:-.34cqw -.04cqw}100%{translate:0 0;rotate:-.6deg}}
 /* Salpicadura al entrar en el agua y al tocar la meta: ondas + gotas */
 .ca-nad .spl{position:absolute;left:6%;top:50%;width:0;height:0;pointer-events:none}
 .ca-nad .spl i{position:absolute;left:-1.6cqw;top:-1.6cqw;width:3.2cqw;height:3.2cqw;border-radius:50%;border:.28cqw solid rgba(255,255,255,.95);opacity:0;box-shadow:0 0 .6cqw rgba(255,255,255,.6)}
@@ -1603,13 +1603,6 @@ tr.grupo:first-child td{padding-top:6px}
 .ca-nad.nada .bur b{animation:ca-bur 1.8s ease-out infinite}
 .ca-nad.nada .bur b:nth-child(2){animation-delay:.6s;top:.6cqw}.ca-nad.nada .bur b:nth-child(3){animation-delay:1.2s;top:-.4cqw}
 @keyframes ca-bur{0%{opacity:0;transform:translate(0,0) scale(.5)}20%{opacity:.9}100%{opacity:0;transform:translate(-3.2cqw,-.6cqw) scale(1.3)}}
-/* Posición (1º, 2º, 3º) sobre la cabeza y brillo del líder */
-.ca-nad .pt{position:absolute;right:-5%;top:50%;transform:translateY(-50%) scaleX(-1) scale(0);display:grid;place-items:center;min-width:max(11px,2.6cqw);height:max(11px,2.6cqw);padding:0 .3cqw;border-radius:99px;font:800 max(7px,1.5cqw)/1 var(--body);color:#fff;box-shadow:0 .2cqw .6cqw rgba(0,30,60,.35),inset 0 0 0 .15cqw rgba(255,255,255,.6);transition:transform .45s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
-.ca-nad[data-p="1"] .pt,.ca-nad[data-p="2"] .pt,.ca-nad[data-p="3"] .pt{transform:translateY(-50%) scaleX(-1) scale(1)}
-.ca-nad[data-p="1"] .pt{background:linear-gradient(135deg,#ffd84a,#d39a00)}
-.ca-nad[data-p="2"] .pt{background:linear-gradient(135deg,#d9e1ea,#8d98a5)}
-.ca-nad[data-p="3"] .pt{background:linear-gradient(135deg,#e2a46a,#a5662b)}
-.ca-nad[data-p="1"]{filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 .9cqw rgba(255,200,0,.9)) drop-shadow(0 .9cqw .45cqw rgba(0,45,90,.3))}
 /* Rótulo de diferencia cuando el juez actualiza los metros */
 .ca-dif{position:absolute;z-index:6;transform:translate(-50%,-50%);padding:.35cqw .9cqw;border-radius:99px;background:rgba(10,40,70,.82);color:#fff;font:800 max(7.5px,1.7cqw)/1 var(--body);white-space:nowrap;pointer-events:none;box-shadow:0 .3cqw 1cqw rgba(0,30,60,.3);animation:ca-dif 2.8s cubic-bezier(.2,.8,.2,1) both}
 .ca-dif.mas{background:linear-gradient(135deg,#1aa260,#0e7a45)}
@@ -1659,21 +1652,33 @@ tr.grupo:first-child td{padding-top:6px}
 .ca-nad .sumer{position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(90deg,rgba(25,175,235,.5),rgba(40,185,240,.22) 45%,rgba(40,185,240,0) 70%);
   -webkit-mask:var(--im) center/100% 100% no-repeat;mask:var(--im) center/100% 100% no-repeat}
-.ca-nad .fa .sumer{--im:url(img/nadador-a.png)}.ca-nad .fb .sumer{--im:url(img/nadador-b.png)}.ca-nad .fg .sumer{--im:url(img/nadador-g.png)}
-.ca-nad .mano{position:absolute;right:-2%;top:50%;width:3.4cqw;height:3.4cqw;margin:-1.7cqw -1.7cqw 0 0;border-radius:50%;pointer-events:none;opacity:0;
+.ca-nad .fa .sumer{--im:url(img/nada-a.png)}.ca-nad .fa2 .sumer{--im:url(img/nada-a2.png)}.ca-nad .fb .sumer{--im:url(img/nada-b.png)}.ca-nad .fb2 .sumer{--im:url(img/nada-b2.png)}.ca-nad .fg .sumer{--im:url(img/nadador-g.png)}
+.ca-nad .mano{position:absolute;right:-1%;top:37%;width:3.4cqw;height:3.4cqw;margin:-1.7cqw -1.7cqw 0 0;border-radius:50%;pointer-events:none;opacity:0;
   background:radial-gradient(circle,rgba(255,255,255,.95) 0 18%,rgba(255,255,255,.5) 32%,rgba(255,255,255,0) 60%);box-shadow:0 0 0 .2cqw rgba(255,255,255,.7)}
-.ca-nad.nada .mano{animation:ca-mano 1.4s linear infinite;animation-delay:calc(var(--ph,0)*-1s)}
-@keyframes ca-mano{0%{opacity:.95;transform:scale(.3)}16%{opacity:0;transform:scale(1.5)}49.9%{opacity:0;transform:scale(.3)}50%{opacity:.95;transform:scale(.3)}66%{opacity:0;transform:scale(1.5)}100%{opacity:0;transform:scale(.3)}}
-.ca-nad .proa{position:absolute;right:-6%;top:12%;width:9%;height:76%;border-radius:50%;pointer-events:none;opacity:0;border-right:.3cqw solid rgba(255,255,255,.85);filter:blur(.4px)}
+.ca-nad .mano.m2{top:63%}
+.ca-nad.nada .mano{animation:ca-mano1 2s linear infinite;animation-delay:calc(var(--ph,0)*-1s)}
+.ca-nad.nada .mano.m2{animation-name:ca-mano2}
+@keyframes ca-mano1{0%{opacity:.95;transform:scale(.3)}14%{opacity:0;transform:scale(1.5)}100%{opacity:0;transform:scale(.3)}}
+@keyframes ca-mano2{0%,50%{opacity:0;transform:scale(.3)}51%{opacity:.95;transform:scale(.3)}65%{opacity:0;transform:scale(1.5)}100%{opacity:0;transform:scale(.3)}}
+/* Patada: espuma que bate en los pies */
+.ca-nad .pies{position:absolute;left:-4%;top:28%;width:8%;height:44%;pointer-events:none;opacity:0;transition:opacity .4s}
+.ca-nad.nada .pies{opacity:1}
+.ca-nad .pies i{position:absolute;left:0;width:100%;height:55%;border-radius:50%;background:radial-gradient(ellipse,rgba(255,255,255,.95),rgba(255,255,255,.4) 45%,rgba(255,255,255,0) 72%)}
+.ca-nad .pies i:first-child{top:0;animation:ca-pies .36s ease-in-out infinite alternate}
+.ca-nad .pies i:last-child{bottom:0;animation:ca-pies .36s ease-in-out -.18s infinite alternate}
+@keyframes ca-pies{from{transform:scale(.55);opacity:.3}to{transform:scale(1.2);opacity:.95}}
+.ca-nad .proa{position:absolute;right:15%;top:16%;width:7%;height:62%;border-radius:50%;pointer-events:none;opacity:0;border-right:.3cqw solid rgba(255,255,255,.85);filter:blur(.4px)}
 .ca-nad.nada .proa{opacity:1;animation:ca-proa .7s ease-in-out infinite alternate}
 @keyframes ca-proa{from{transform:scale(.85,.8);opacity:.55}to{transform:scale(1.1,1.08);opacity:.95}}
-@media (prefers-reduced-motion:reduce){.ca-agua .rayos,.ca-traza::after,.ca-reloj .pto,.ca-nad.nada .mano,.ca-nad.nada .proa{animation:none!important}.ca-traza{transition:none!important}}
+@media (prefers-reduced-motion:reduce){.ca-agua .rayos,.ca-traza::after,.ca-reloj .pto,.ca-nad.nada .mano,.ca-nad.nada .proa,.ca-nad .pies i{animation:none!important}.ca-traza{transition:none!important}}
 .ca-conf{position:absolute;inset:-6% 0 0;overflow:hidden;pointer-events:none;z-index:8}
 .ca-conf i{position:absolute;top:-4%;width:1.1cqw;height:.55cqw;border-radius:.12cqw}
 .ca-nad .fr{position:absolute;inset:0}
 .ca-nad .fr img{position:absolute;inset:0;width:100%;height:100%;display:block}
 .ca-nad .gorro{position:absolute;inset:0;background:var(--tc);mix-blend-mode:multiply;-webkit-mask:var(--m) center/100% 100% no-repeat;mask:var(--m) center/100% 100% no-repeat}
-.ca-nad .fa{--m:url(img/nadador-a-gorro.png)}.ca-nad .fb{--m:url(img/nadador-b-gorro.png);opacity:0}
+.ca-nad .fa{--m:url(img/nada-a-gorro.png)}.ca-nad .fa2{--m:url(img/nada-a2-gorro.png)}.ca-nad .fb{--m:url(img/nada-b-gorro.png)}.ca-nad .fb2{--m:url(img/nada-b2-gorro.png)}.ca-nad .fb,.ca-nad .fa2,.ca-nad .fb2{opacity:0}
+/* Ciclo de crol en 4 tiempos (chico, chica, chico, chica): las poses en espejo dan el brazo contrario.
+   Las imágenes están enderezadas y con la cabeza en la misma línea para que la brazada no dé saltos. */
 .ca-nad .fs{--m:url(img/nadador-s-gorro.png);inset:auto;left:5%;top:-164%;height:220%;aspect-ratio:420/1444;opacity:0}
 .ca-nad .fd{--m:url(img/nadador-d-gorro.png);inset:auto;left:0;top:50%;width:62%;aspect-ratio:520/377;opacity:0;transform:translateY(-50%)}
 .ca-nad .fg{--m:url(img/nadador-g-gorro.png);opacity:0}
@@ -1683,26 +1688,24 @@ tr.grupo:first-child td{padding-top:6px}
 .ca-nad.f-pre .fs{opacity:1;animation:ca-resp 2.2s ease-in-out infinite;transform-origin:50% 100%}
 .ca-nad.f-dive .fd{opacity:1;animation:ca-salto .8s cubic-bezier(.3,.1,.5,1) both}
 .ca-nad.f-glide .fg{opacity:1;animation:ca-planea 1s ease-out both}
-.ca-nad:not(.f-swim) .fa,.ca-nad:not(.f-swim) .fb{opacity:0!important;animation:none!important}
+.ca-nad:not(.f-swim) .fa,.ca-nad:not(.f-swim) .fb,.ca-nad:not(.f-swim) .fa2,.ca-nad:not(.f-swim) .fb2{opacity:0!important;animation:none!important}
 @keyframes ca-resp{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-1.5%) scaleY(1.015)}}
 @keyframes ca-salto{0%{transform:translate(-40%,-80%) scale(.86) rotate(-10deg);opacity:.2}18%{opacity:1}45%{transform:translate(-12%,-92%) scale(1) rotate(-2deg)}100%{transform:translate(16%,-48%) scale(1) rotate(8deg)}}
 @keyframes ca-planea{0%{transform:translateX(-12%) scale(.9);opacity:.35;filter:saturate(.5) brightness(.85) blur(.6px)}60%{opacity:.85;filter:saturate(.8) brightness(.95) blur(.2px)}100%{transform:none;opacity:1;filter:none}}
 /* Cada brazada cambia de pose (chico / chica) y cada pose se mantiene un rato para que se vea bien */
-.ca-nad.nada .fa{animation:ca-fa 1.4s linear infinite;animation-delay:calc(var(--ph,0)*-1s)}
-.ca-nad.nada .fb{animation:ca-fb 1.4s linear infinite;animation-delay:calc(var(--ph,0)*-1s)}
-@keyframes ca-fa{0%,46%{opacity:1}50%,96%{opacity:0}100%{opacity:1}}
-@keyframes ca-fb{0%,46%{opacity:0}50%,96%{opacity:1}100%{opacity:0}}
+.ca-nad.nada .fa,.ca-nad.nada .fb,.ca-nad.nada .fa2,.ca-nad.nada .fb2{animation:2s linear infinite;animation-delay:calc(var(--ph,0)*-1s)}
+.ca-nad.nada .fa{animation-name:ca-p0}.ca-nad.nada .fb2{animation-name:ca-p1}.ca-nad.nada .fa2{animation-name:ca-p2}.ca-nad.nada .fb{animation-name:ca-p3}
+@keyframes ca-p0{0%,22%{opacity:1}26%,96%{opacity:0}100%{opacity:1}}
+@keyframes ca-p1{0%,22%{opacity:0}26%,47%{opacity:1}51%,100%{opacity:0}}
+@keyframes ca-p2{0%,47%{opacity:0}51%,72%{opacity:1}76%,100%{opacity:0}}
+@keyframes ca-p3{0%,72%{opacity:0}76%,96%{opacity:1}100%{opacity:0}}
 .ca-rank{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px}
 .ca-rank li{position:relative;overflow:hidden;display:flex;align-items:center;gap:10px;padding:8px 10px 11px;border-radius:12px;background:#fff;border:1px solid var(--linea);font-size:.92rem;box-shadow:0 1px 2px rgba(10,40,70,.05);transition:box-shadow .4s ease,border-color .4s ease;will-change:transform}
 .ca-rank li .bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--tc);transform-origin:0 50%;transform:scaleX(var(--p,0));transition:transform 1.2s cubic-bezier(.2,.8,.2,1);opacity:.85}
-.ca-rank li:nth-child(1){border-color:#f0cf6a;background:linear-gradient(90deg,#fffaf0,#fff 60%);box-shadow:0 4px 14px rgba(217,164,0,.16)}
-.ca-rank li.sube{animation:ca-sube 1.4s ease-out}
-@keyframes ca-sube{0%{box-shadow:0 0 0 3px rgba(26,162,96,.45)}100%{box-shadow:0 0 0 12px rgba(26,162,96,0)}}
 .carrera .ca-estado.cambia{animation:ca-cambia .7s cubic-bezier(.2,.8,.2,1)}
 .carrera .ca-estado.gana.cambia{animation:ca-cambia .7s cubic-bezier(.2,.8,.2,1),ca-pulso 1.6s ease-in-out .7s infinite}
 @keyframes ca-cambia{0%{opacity:0;transform:translateY(8px) scale(.98)}100%{opacity:1;transform:none}}
 .ca-rank .pos{flex:0 0 26px;height:26px;border-radius:50%;background:var(--marino);color:#fff;display:grid;place-items:center;font:800 .85rem var(--body)}
-.ca-rank li:nth-child(1) .pos{background:#d9a400}.ca-rank li:nth-child(2) .pos{background:#8d98a5}.ca-rank li:nth-child(3) .pos{background:#a5662b}
 .ca-rank .ch{flex:0 0 12px;height:12px;border-radius:50%;background:var(--tc);box-shadow:0 0 0 1px rgba(0,0,0,.2)}
 .ca-rank .nm{flex:1;font-weight:700;color:var(--marino)}
 .ca-rank .mt{font:800 .95rem var(--body);color:var(--azul);white-space:nowrap}
@@ -1718,7 +1721,7 @@ tr.grupo:first-child td{padding-top:6px}
 .ca-juez .fila i{width:12px;height:12px;border-radius:50%;background:var(--tc);box-shadow:0 0 0 1px rgba(0,0,0,.2)}
 .ca-juez .ms{font-size:.85rem;color:var(--suave)}
 .ca-juez .ms.err{color:var(--error)}.ca-juez .ms.ok{color:var(--ok)}
-@media (prefers-reduced-motion:reduce){.ca-nad.f-pre .fs,.ca-nad.f-dive .fd,.ca-nad.f-glide .fg,.ca-nad.nada .fa,.ca-nad.nada .fb,.carrera .ca-estado.gana,.ca-nad.nada,.ca-nad .spl *,.ca-nad .bur b,.ca-nad.arranca .fs,.ca-salida.ver,.ca-salida.ver span,.ca-dif,.ca-rank li.sube,.carrera .ca-estado.cambia{animation:none!important}
+@media (prefers-reduced-motion:reduce){.ca-nad.f-pre .fs,.ca-nad.f-dive .fd,.ca-nad.f-glide .fg,.ca-nad.nada .fa,.ca-nad.nada .fb,.ca-nad.nada .fa2,.ca-nad.nada .fb2,.carrera .ca-estado.gana,.ca-nad.nada,.ca-nad .spl *,.ca-nad .bur b,.ca-nad.arranca .fs,.ca-salida.ver,.ca-salida.ver span,.ca-dif,.ca-rank li.sube,.carrera .ca-estado.cambia{animation:none!important}
   .ca-nad,.ca-num,.ca-nom,.ca-km,.ca-rank li .bar{transition:none!important}.ca-pool .ca-nad,.ca-pool .ca-num,.ca-pool .ca-nom,.ca-pool .ca-km{opacity:1;translate:none;letter-spacing:.1em}.ca-salida{display:none}}
 
 /* Botón "en directo" de la portada */
@@ -2722,7 +2725,8 @@ async function leer(){
 /* Nadador: dos poses (chico y chica) que se alternan en cada brazada; el gorro es del color del equipo */
 const GOTAS = [[-3.4,-4.2],[-1.8,-5.6],[0,-6.2],[1.6,-5.4],[3.2,-4],[-4.4,-1.8],[4.2,-2],[-.8,-3.2]];
 const nadadorSvg = () => '<span class="estela"></span><span class="bur"><b></b><b></b><b></b></span><span class="spl"><i></i><i></i><i></i>'
-  + GOTAS.map(([x,y])=>'<b style="--dx:'+x+'cqw;--dy:'+y+'cqw"></b>').join("") + '</span><span class="proa"></span><span class="mano"></span><span class="pt"></span>'+["s","d","g","a","b"].map(k=>'<div class="fr f'+k+'"><img src="img/nadador-'+k+'.png" alt="">'+("agb".includes(k)?'<span class="sumer"></span>':'')+'<span class="gorro"></span></div>').join("");
+  + GOTAS.map(([x,y])=>'<b style="--dx:'+x+'cqw;--dy:'+y+'cqw"></b>').join("") + '</span><span class="proa"></span><span class="mano m1"></span><span class="mano m2"></span><span class="pies"><i></i><i></i></span>'
+  + [["s","nadador-s"],["d","nadador-d"],["g","nadador-g"],["a","nada-a"],["b2","nada-b2"],["a2","nada-a2"],["b","nada-b"]].map(([c,k])=>'<div class="fr f'+c+'"><img src="img/'+k+'.png" alt="">'+(/^[agb]/.test(c)?'<span class="sumer"></span>':'')+'<span class="gorro"></span></div>').join("");
 const Y0 = 46, DY = 49.6, ALTO = 544;          // posición de la primera calle y separación (en píxeles de la imagen)
 /* Posición según los metros: el nadador va y vuelve por su calle, un largo cada 25 m.
    Devuelve el % desde la izquierda del cuerpo del nadador. */
@@ -2802,7 +2806,6 @@ function render(){
   const primera = actVisto===undefined, nuevoAct = !primera && (S.act||null)!==actVisto && (en||cerr);
   actVisto = S.act||null;
   let rapido = false;
-  const hayDif = cerr || (r.length>1 && r[0].m-r[r.length-1].m>=1);
   if(en && t-arranque<900 && !pool._sal){ pool._sal = true; const sa = pool.querySelector(".ca-salida"); if(sa){ sa.classList.remove("ver"); void sa.offsetWidth; sa.classList.add("ver"); setTimeout(()=>sa.classList.remove("ver"),1800); } }
   if(!en) pool._sal = false;
   r.forEach((x,pos)=>{
@@ -2829,8 +2832,6 @@ function render(){
     const fin = x.m>=META;
     if(fin && n._fin===false && !calma){ n.classList.remove("toca"); void n.offsetWidth; n.classList.add("toca"); setTimeout(()=>n.classList.remove("toca"),1600); }
     n._fin = fin;
-    n.dataset.p = (en||cerr) && pos<3 && fase==="swim" && hayDif ? String(pos+1) : "";
-    n.querySelector(".pt").textContent = (pos+1)+"º";
     n.classList.toggle("nada", en && !fin && fase==="swim");
   });
   /* Marcador: preparados / en directo con el tiempo de carrera / final */
@@ -2858,7 +2859,6 @@ function render(){
     const a = antes.get(li.dataset.id); if(!a) return;
     const dy = a.y-li.getBoundingClientRect().top;
     if(Math.abs(dy)>1) li.animate([{transform:"translateY("+dy+"px)"},{transform:"none"}],{duration:700,easing:"cubic-bezier(.2,.8,.2,1)"});
-    if(a.p!==undefined && li._pos<a.p){ li.classList.remove("sube"); void li.offsetWidth; li.classList.add("sube"); clearTimeout(li._sb); li._sb = setTimeout(()=>li.classList.remove("sube"),1500); }
   });
   const est = $c("ca-estado"); let cls = "espera", html;
   const gan = r[0];
