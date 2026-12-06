@@ -102,10 +102,10 @@ body.juez .ca-juez{margin:0;border:0;padding:0}
 /* Agua en movimiento: cáusticas que se desplazan en dos capas, brillo del sol y estela de cada nadador */
 .ca-agua{position:absolute;left:5%;right:8.5%;top:5.5%;bottom:5.5%;overflow:hidden;pointer-events:none;border-radius:2px}
 .ca-agua i{position:absolute;inset:-40%;display:block}
-.ca-agua .c1{background:url(img/agua-a.png) 0 0/32cqw 32cqw;opacity:.42;mix-blend-mode:screen;animation:ca-c1 22s linear infinite}
-.ca-agua .c2{background:url(img/agua-b.png) 0 0/23cqw 23cqw;opacity:.3;mix-blend-mode:screen;animation:ca-c2 17s linear infinite}
-.ca-agua .sol{inset:0;background:linear-gradient(115deg,rgba(255,255,255,0) 20%,rgba(255,255,255,.2) 38%,rgba(255,255,255,0) 56%,rgba(255,255,255,.14) 74%,rgba(255,255,255,0) 90%);background-size:220% 100%;animation:ca-sol 9s ease-in-out infinite alternate}
-.ca-agua .oleaje{inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,0) 0 1.6cqw,rgba(255,255,255,.07) 1.6cqw 2.1cqw,rgba(255,255,255,0) 2.1cqw 3.4cqw);animation:ca-ole 6s ease-in-out infinite alternate}
+.ca-agua .c1{background:url(img/agua-a.png) 0 0/32cqw 32cqw;opacity:.2;mix-blend-mode:screen;animation:ca-c1 70s linear infinite}
+.ca-agua .c2{background:url(img/agua-b.png) 0 0/23cqw 23cqw;opacity:.12;mix-blend-mode:screen;animation:ca-c2 55s linear infinite}
+.ca-agua .sol{inset:0;background:linear-gradient(115deg,rgba(255,255,255,0) 20%,rgba(255,255,255,.2) 38%,rgba(255,255,255,0) 56%,rgba(255,255,255,.14) 74%,rgba(255,255,255,0) 90%);background-size:220% 100%;animation:ca-sol 30s ease-in-out infinite alternate}
+.ca-agua .oleaje{inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,0) 0 1.6cqw,rgba(255,255,255,.035) 1.6cqw 2.1cqw,rgba(255,255,255,0) 2.1cqw 3.4cqw);animation:ca-ole 16s ease-in-out infinite alternate}
 @keyframes ca-c1{to{transform:translate(32cqw,10.6cqw)}}
 @keyframes ca-c2{to{transform:translate(-23cqw,15cqw)}}
 @keyframes ca-sol{to{background-position:100% 0}}
@@ -175,26 +175,29 @@ body.juez .ca-juez{margin:0;border:0;padding:0}
 .ca-base{position:absolute;left:5%;right:8.5%;top:5.5%;bottom:5.5%;border-radius:.3cqw;
   background:repeating-linear-gradient(0deg,rgba(255,255,255,.07) 0 1px,transparent 1px 3cqw),repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,transparent 1px 3cqw),linear-gradient(180deg,#3fc6ef,#17a3df 55%,#1597d6);
   box-shadow:0 0 0 .45cqw #bfe7f6,0 0 0 .7cqw #93cfe6,inset 0 0 1.6cqw rgba(0,60,120,.35)}
+/* Cada calle con un toque del color de su equipo en el fondo */
+.ca-tinte{position:absolute;left:5%;right:8.5%;transform:translateY(-50%);pointer-events:none;
+  background:linear-gradient(90deg,color-mix(in srgb,var(--tc) 7%,transparent),color-mix(in srgb,var(--tc) 15%,transparent) 70%,color-mix(in srgb,var(--tc) 22%,transparent))}
 .ca-linea{position:absolute;left:8%;right:11.5%;height:max(3px,.6cqw);transform:translateY(-50%);background:rgba(14,40,80,.38);border-radius:.2cqw;pointer-events:none}
 .ca-linea::before,.ca-linea::after{content:"";position:absolute;top:50%;width:max(3px,.6cqw);height:max(14px,2.6cqw);transform:translateY(-50%);background:inherit;border-radius:.2cqw}
 .ca-linea::before{left:0}.ca-linea::after{right:0}
 .ca-cuerda{position:absolute;left:5%;right:8.5%;height:max(5px,.95cqw);transform:translateY(-50%);border-radius:99px;pointer-events:none;z-index:2;
   background:radial-gradient(ellipse at 50% 28%,rgba(255,255,255,.75) 0 22%,rgba(255,255,255,0) 58%) 0 0/1.4cqw 100%,repeating-linear-gradient(90deg,#1f56d6 0 1.4cqw,#f4f7fb 1.4cqw 2.8cqw);
-  box-shadow:0 .3cqw .35cqw rgba(0,40,80,.35),inset 0 -.18cqw .2cqw rgba(0,0,0,.18);animation:ca-flota 3.2s ease-in-out infinite alternate;animation-delay:calc(var(--i,0)*-.45s)}
+  box-shadow:0 .3cqw .35cqw rgba(0,40,80,.35),inset 0 -.18cqw .2cqw rgba(0,0,0,.18);animation:ca-flota 7s ease-in-out infinite alternate;animation-delay:calc(var(--i,0)*-.45s)}
 .ca-cuerda::before,.ca-cuerda::after{content:"";position:absolute;top:0;bottom:0;width:7%;border-radius:99px;
   background:radial-gradient(ellipse at 50% 28%,rgba(255,255,255,.75) 0 22%,rgba(255,255,255,0) 58%) 0 0/1.4cqw 100%,repeating-linear-gradient(90deg,#e0262e 0 1.4cqw,#f4f7fb 1.4cqw 2.8cqw)}
 .ca-cuerda::before{left:0}.ca-cuerda::after{right:0}
 .ca-cuerda.borde{opacity:.9}
-@keyframes ca-flota{from{translate:0 -.08cqw}to{translate:0 .1cqw}}
+@keyframes ca-flota{from{translate:0 -.04cqw}to{translate:0 .05cqw}}
 .ca-meta{position:absolute;left:1.6%;width:2.6%;top:5.5%;bottom:5.5%;border-radius:.3cqw;background:repeating-conic-gradient(#1b2633 0 25%,#fff 0 50%) 0 0/1.3cqw 1.3cqw;box-shadow:0 0 0 .2cqw #1b2633}
 .ca-blk{position:absolute;left:92.3%;width:3.7%;transform:translateY(-50%);border-radius:.5cqw;pointer-events:none;
   background:linear-gradient(160deg,#fbfcfd,#d3dae2 60%,#b7c0ca);box-shadow:0 .35cqw .6cqw rgba(20,40,70,.28),inset 0 0 0 .12cqw rgba(255,255,255,.9);border-left:.5cqw solid var(--tc,#9fb0c2)}
 .ca-blk::after{content:"";position:absolute;inset:22% 18%;border-radius:.3cqw;background:repeating-linear-gradient(45deg,rgba(0,0,0,.08) 0 .25cqw,transparent .25cqw .6cqw)}
 .ca-num{right:.6%;width:3.1%;font-size:max(10px,1.9cqw)}
-.ca-nom{left:5%;width:86.5%;color:rgba(4,34,84,.62);text-shadow:0 0 .5cqw rgba(255,255,255,.25);mix-blend-mode:multiply;filter:blur(.05cqw);letter-spacing:.14em;
-  animation:ca-fondo 5s ease-in-out infinite alternate;animation-delay:calc(var(--i,0)*-.8s)}
+.ca-nom{left:5%;width:86.5%;color:rgba(4,30,78,.82);text-shadow:0 0 .5cqw rgba(255,255,255,.25);mix-blend-mode:multiply;filter:blur(.05cqw);letter-spacing:.14em;
+  animation:ca-fondo 12s ease-in-out infinite alternate;animation-delay:calc(var(--i,0)*-.8s)}
 /* El agua por encima deforma un poco las letras del fondo */
-@keyframes ca-fondo{0%{transform:translateY(-50%) skewX(-1.6deg) scale(1,1.03)}50%{transform:translateY(-50%) skewX(.8deg) scale(1.01,.98) translateX(.15cqw)}100%{transform:translateY(-50%) skewX(1.6deg) scale(.995,1.02)}}
+@keyframes ca-fondo{0%{transform:translateY(-50%) skewX(-.6deg)}100%{transform:translateY(-50%) skewX(.6deg)}}
 @media (prefers-reduced-motion:reduce){.ca-nom{animation:none}}
 @media (prefers-reduced-motion:reduce){.ca-cuerda{animation:none}}
 @media (max-width:900px){.ca-pool{--ar:1.12}}
@@ -203,10 +206,10 @@ body.juez .ca-juez{margin:0;border:0;padding:0}
 /* ===== Piscina: profundidad, luz, estela de color y marcador ===== */
 .ca-pool{box-shadow:0 1.4cqw 3.4cqw rgba(12,53,99,.18),0 .2cqw .5cqw rgba(12,53,99,.12)}
 .ca-agua .prof{inset:0;background:radial-gradient(120% 95% at 28% 12%,rgba(255,255,255,.2),rgba(255,255,255,0) 55%),linear-gradient(180deg,rgba(0,60,120,0) 55%,rgba(0,45,105,.14));box-shadow:inset 0 0 2.4cqw rgba(0,45,95,.38),inset 0 .5cqw 1cqw rgba(0,45,95,.18)}
-.ca-agua .rayos{inset:-10% -25%;background:repeating-linear-gradient(104deg,rgba(255,255,255,0) 0 5cqw,rgba(255,255,255,.09) 5cqw 6.6cqw,rgba(255,255,255,0) 6.6cqw 13cqw,rgba(255,255,255,.05) 13cqw 13.8cqw,rgba(255,255,255,0) 13.8cqw 19cqw);mix-blend-mode:screen;animation:ca-rayos 16s ease-in-out infinite alternate}
+.ca-agua .rayos{inset:-10% -25%;background:repeating-linear-gradient(104deg,rgba(255,255,255,0) 0 5cqw,rgba(255,255,255,.05) 5cqw 6.6cqw,rgba(255,255,255,0) 6.6cqw 13cqw,rgba(255,255,255,.05) 13cqw 13.8cqw,rgba(255,255,255,0) 13.8cqw 19cqw);mix-blend-mode:screen;animation:ca-rayos 40s ease-in-out infinite alternate}
 @keyframes ca-rayos{from{transform:translateX(-5cqw)}to{transform:translateX(5cqw)}}
 .ca-km b{padding:.28em .55em;border-radius:99px;background:rgba(6,50,95,.26);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
-.ca-traza{position:absolute;height:3.6%;transform:translateY(-50%);border-radius:99px;pointer-events:none;overflow:hidden;opacity:.7;width:0;
+.ca-traza{position:absolute;height:3.6%;transform:translateY(-50%);border-radius:99px;pointer-events:none;overflow:hidden;opacity:.9;width:0;
   background:linear-gradient(90deg,color-mix(in srgb,var(--tc) 80%,transparent),color-mix(in srgb,var(--tc) 30%,transparent) 50%,transparent);
   transition:left 1s linear,width 1s linear,opacity .6s}
 .ca-traza.ajuste{transition:left 2.4s cubic-bezier(.22,.9,.24,1),width 2.4s cubic-bezier(.22,.9,.24,1),opacity .6s}
@@ -252,7 +255,7 @@ body.juez .ca-juez{margin:0;border:0;padding:0}
    Las imágenes están enderezadas y con la cabeza en la misma línea para que la brazada no dé saltos. */
 .ca-nad .fs{--m:url(img/nadador-s-gorro.png);inset:auto;left:var(--fs-l);top:var(--fs-t);height:var(--fs-h);aspect-ratio:420/1444;opacity:0}
 /* De pie, cada uno encima de su trampolín, con el contorno del color de su equipo */
-.ca-nad .fa img,.ca-nad .fb img,.ca-nad .fa2 img,.ca-nad .fb2 img,.ca-nad .fg img,.ca-nad .fd img{filter:drop-shadow(0 0 .16cqw var(--tc)) drop-shadow(0 0 .1cqw var(--tc))}
+.ca-nad .fa img,.ca-nad .fb img,.ca-nad .fa2 img,.ca-nad .fb2 img,.ca-nad .fg img,.ca-nad .fd img{filter:drop-shadow(0 0 .22cqw var(--tc)) drop-shadow(0 0 .16cqw var(--tc)) drop-shadow(0 0 .1cqw var(--tc))}
 .ca-nad .fs img{filter:drop-shadow(0 0 .22cqw var(--tc)) drop-shadow(0 0 .22cqw var(--tc)) drop-shadow(0 .3cqw .3cqw rgba(0,30,60,.35))}
 .ca-nad.f-pre{z-index:calc(3 + var(--i,0))}
 .ca-nad .fd{--m:url(img/nadador-d-gorro.png);inset:auto;left:var(--fd-l);top:50%;width:62%;aspect-ratio:520/377;opacity:0;transform:translateY(-50%)}
@@ -482,6 +485,7 @@ function construir(){
     const ln = el("div","ca-linea"); ln.style.top = yCalle(i)+"%"; pool.appendChild(ln);
     /* Nombre del equipo pintado en el fondo de su calle: va debajo del agua (los reflejos pasan por encima) */
     const e = eqs[i]; if(!e) continue;
+    const tn = el("div","ca-tinte"); tn.style.top = yCalle(i)+"%"; tn.style.height = G.lane+"%"; tn.style.setProperty("--tc",colorDeEq(e)); pool.insertBefore(tn, ln);
     const nom = el("div","ca-nom",nombre(e)); nom.style.top = yCalle(i)+"%"; nom.style.fontSize = Math.max(1.8, Math.min(4.6, G.lw*.4))+"cqw"; nom.style.setProperty("--i",i); pool.appendChild(nom);
   }
   { const ag = el("div","ca-agua"); ag.setAttribute("aria-hidden","true"); ag.innerHTML = '<i class="c1"></i><i class="c2"></i><i class="rayos"></i><i class="sol"></i><i class="oleaje"></i><i class="prof"></i>'; pool.appendChild(ag); }
