@@ -412,7 +412,7 @@ const BLOQUE = 94.15;                         // centro del trampolín (bloque d
 let G = {N:6, A:1.6, lane:14.83, lw:9.27, W:18};
 function geo(){
   const pool = $c("ca-pool");
-  const N = eqs.length ? Math.max(4, eqs.length) : 6;
+  const N = eqs.length || 6;                                          // una calle por equipo inscrito
   const A = pool && pool.clientHeight ? pool.clientWidth/pool.clientHeight : 1.6;
   const lane = (AG.B-AG.T)/N, lw = lane/A;                          // alto de una calle (en % del alto y en % del ancho)
   const W = Math.min(26, Math.max(9, lw*.78*520/158));               // largo del nadador: que quepa entre las dos corcheras
@@ -478,8 +478,8 @@ function construir(){
     pool.appendChild(km); }
   for(let i=0;i<N;i++){
     const e = eqs[i], col = e ? colorDeEq(e) : null, y = yCalle(i)+"%";
-    const bl = el("div","ca-blk"); bl.style.top = y; bl.style.height = (G.lane*.56)+"%"; if(col) bl.style.setProperty("--tc",col); pool.appendChild(bl);
-    const num = el("div","ca-num"+(!e?" vacia":esClaro(col)?" claro":""),String(i+1)); num.style.top = y; num.style.height = (G.lane*.56)+"%"; if(col) num.style.setProperty("--tc",col); num.style.setProperty("--i",i); pool.appendChild(num);
+    const bl = el("div","ca-blk"); bl.style.top = y; bl.style.height = Math.min(G.lane*.56,12)+"%"; if(col) bl.style.setProperty("--tc",col); pool.appendChild(bl);
+    const num = el("div","ca-num"+(!e?" vacia":esClaro(col)?" claro":""),String(i+1)); num.style.top = y; num.style.height = Math.min(G.lane*.56,12)+"%"; if(col) num.style.setProperty("--tc",col); num.style.setProperty("--i",i); pool.appendChild(num);
     if(!e) continue;
     const tz = el("div","ca-traza"); tz.dataset.id = e.id; tz.style.top = y; tz.style.height = (G.lane*.3)+"%"; tz.style.setProperty("--tc",col); pool.appendChild(tz);
     const nom = el("div","ca-nom",nombre(e)); nom.style.top = y; nom.style.fontSize = Math.max(1.6, Math.min(4.2, G.lw*.36))+"cqw"; nom.style.setProperty("--i",i); pool.appendChild(nom);
@@ -677,7 +677,7 @@ async function cargarEquipos(){
     window.carreraRender(agrupar(l)); aviso("");
   }catch(e){ aviso("No se ha podido cargar la lista de equipos. Reintentando…"); setTimeout(cargarEquipos,30000); }
 }
-cargarEquipos(); setInterval(cargarEquipos,5*60*1000);
+cargarEquipos(); setInterval(cargarEquipos,60*1000);   // si se apunta o cambia un equipo, la piscina se redibuja sola
 
 const hora = document.getElementById("tv-hora");
 const tic = ()=>{ hora.textContent = new Date().toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit"}); };
