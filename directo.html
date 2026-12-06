@@ -234,7 +234,7 @@ body.juez .ca-juez{margin:0;border:0;padding:0}
 .ca-nad .chapa{position:absolute;width:5.5%;aspect-ratio:1;border-radius:50%;pointer-events:none;z-index:2;
   background:radial-gradient(circle,rgba(255,255,255,.95) 0 20%,rgba(255,255,255,.55) 36%,rgba(255,255,255,0) 62%);box-shadow:0 0 0 .18cqw rgba(255,255,255,.75)}
 .ca-nad .chapa.g{width:8%}
-.ca-nad .pies{left:3%}
+.ca-nad .pies,.ca-nad .bur,.ca-nad .proa,.ca-nad .estela,.ca-nad .chapa{display:none!important}
 .ca-nad .bur{left:6%}
 .ca-nad .proa{right:20%}
 .ca-nad.nada{animation:none!important}
@@ -500,59 +500,91 @@ function ponMetros(li,v,pref){
   const paso = now=>{ const k = Math.min(1,(now-t0)/1200), e = 1-Math.pow(1-k,3), val = a+(li._v-a)*e; li._shown = val; s.textContent = li._pref+fm(val); li._tw = k<1 ? requestAnimationFrame(paso) : 0; };
   li._tw = requestAnimationFrame(paso);
 }
-/* ===== Nadador dibujado y animado en tiempo real (vista desde arriba, a crol) =====
-   Dibujado mirando hacia la derecha en una caja de 520×158; la caja se da la vuelta para nadar hacia la meta.
-   Brazos: tirón por debajo del agua y recobro por fuera con el codo alto. Cuerpo que rota, respiración
-   girando la cabeza, batido de piernas de 6 tiempos y salpicadura al entrar y salir cada mano. */
+/* ===== Nadador dibujado y animado en tiempo real (vista cenital, a crol) =====
+   Dibujado mirando a la derecha en una caja de 520×158 (la caja se da la vuelta para nadar hacia la meta).
+   Brazos y piernas con forma (más gruesos en hombro y muslo), cuerpo sombreado que rota con cada brazada,
+   respiración girando la cabeza, tirón bajo el agua (difuminado) y recobro por fuera con el codo alto,
+   batido de 6 tiempos con espuma, ola en la cabeza, estela en V y salpicaduras con gotas. */
 const SVGNS = "http://www.w3.org/2000/svg";
-const CICLO = 1650;                                   // ms por ciclo completo de brazos (cada brazo da una brazada)
-const OUT = "#5b3a2c";                                // contorno
+const CICLO = 1650;                                   // ms por ciclo completo de brazos
+const OUT = "#4a2f24";                                // contorno
 const PIELES = ["#f4c7a1","#e3a982","#f0bd93","#cf9368","#f6cfac","#d9a179"];
 const NADS = new Set();
+const f1 = v => (Math.round(v*10)/10).toString();
 function sv(tag, at, padre){ const e = document.createElementNS(SVGNS, tag); for(const k in at) e.setAttribute(k, at[k]); if(padre) padre.appendChild(e); return e; }
 function mezcla(a, b, t){
   const p = h => [1,3,5].map(i=>parseInt(h.slice(i,i+2),16)), x = p(a), y = p(b);
   return "#"+x.map((v,i)=>Math.round(v+(y[i]-v)*t).toString(16).padStart(2,"0")).join("");
 }
 const suave = u => u<0?0:u>1?1:u*u*(3-2*u);
+/* Filtros y degradados compartidos */
+(function(){
+  const d = sv("svg",{width:"0",height:"0","aria-hidden":"true",style:"position:absolute;width:0;height:0;overflow:hidden"});
+  const defs = sv("defs",{},d);
+  const fa = sv("filter",{id:"nb-agua",x:"-10%",y:"-30%",width:"120%",height:"160%"},defs); sv("feGaussianBlur",{stdDeviation:"1.4"},fa);
+  const g = sv("linearGradient",{id:"nb-sombra",x1:"0",y1:"0",x2:"0",y2:"1"},defs);
+  [[0,"#2a1408",.32],[.28,"#000000",0],[.47,"#ffffff",.2],[.6,"#000000",0],[1,"#2a1408",.34]].forEach(([o,c,a])=>sv("stop",{offset:o,"stop-color":c,"stop-opacity":a},g));
+  document.body.appendChild(d);
+})();
+/* Forma de cápsula entre dos puntos (miembro que se estrecha de wa a wb) */
+function capsula(A, B, wa, wb){
+  const dx = B.x-A.x, dy = B.y-A.y, L = Math.hypot(dx,dy)||1, nx = -dy/L, ny = dx/L, ra = wa/2, rb = wb/2;
+  return `M${f1(A.x+nx*ra)},${f1(A.y+ny*ra)}L${f1(B.x+nx*rb)},${f1(B.y+ny*rb)}A${f1(rb)},${f1(rb)} 0 0 0 ${f1(B.x-nx*rb)},${f1(B.y-ny*rb)}L${f1(A.x-nx*ra)},${f1(A.y-ny*ra)}A${f1(ra)},${f1(ra)} 0 0 0 ${f1(A.x+nx*ra)},${f1(A.y+ny*ra)}Z`;
+}
 function crearNadador(n, color, i){
-  const chica = i%2===0, piel = PIELES[i%PIELES.length], pielAgua = mezcla(piel,"#7cc8ec",.16);
-  const traje = mezcla(color,"#0b1c33",.28), trajeAgua = mezcla(traje,"#7cc8ec",.12);
+  crearNadador.k = (crearNadador.k||0)+1; const id = "nb"+crearNadador.k;
+  const chica = i%2===0, piel = PIELES[i%PIELES.length], pielAgua = mezcla(piel,"#8fd0ee",.14);
+  const traje = mezcla(color,"#0b1c33",.25);
   const svg = sv("svg",{viewBox:"0 0 520 158",class:"sw","aria-hidden":"true",overflow:"visible"});
-  const capa = () => sv("g",{},svg);
-  const gAbajo = capa(), gPiernas = capa(), gCuerpo = capa(), gArriba = capa();
-  const linea = (g, ancho, colorL) => sv("path",{fill:"none",stroke:colorL,"stroke-width":ancho,"stroke-linecap":"round","stroke-linejoin":"round"},g);
+  const defs = sv("defs",{},svg);
+  const gc = sv("radialGradient",{id:id+"c",cx:"36%",cy:"30%",r:"78%"},defs);
+  sv("stop",{offset:"0","stop-color":mezcla(color,"#ffffff",.5)},gc); sv("stop",{offset:".5","stop-color":color},gc); sv("stop",{offset:"1","stop-color":mezcla(color,"#000000",.38)},gc);
+  const raiz = sv("g",{},svg);
+  const gEst = sv("g",{fill:"none",stroke:"#ffffff","stroke-linecap":"round"},raiz);          // estela en V (bajo el cuerpo)
+  const gFondo = sv("g",{filter:"url(#nb-agua)",opacity:".9"},raiz);                          // lo que va bajo el agua
+  const gPiernas = sv("g",{},gFondo), gBrAb = sv("g",{},gFondo);
+  const gCuerpo = sv("g",{},raiz);
+  const gOla = sv("g",{fill:"none",stroke:"#ffffff","stroke-linecap":"round"},raiz);          // ola de la cabeza y agua en los costados
+  const gArriba = sv("g",{},raiz);                                                             // brazo en el aire
+  const gPart = sv("g",{},raiz);                                                               // espuma y gotas
+  const miembro = (g, fill) => ({o:sv("path",{fill:OUT,stroke:OUT,"stroke-width":4.6,"stroke-linejoin":"round"},g), s:sv("path",{fill},g),
+    h:sv("path",{fill:"none",stroke:"#ffffff","stroke-opacity":".22","stroke-linecap":"round","stroke-linejoin":"round"},g)});
+  const manoEl = (g, fill) => { const m = sv("g",{},g); sv("ellipse",{cx:-3,cy:7,rx:6.5,ry:4.2,fill,stroke:OUT,"stroke-width":2.2},m); sv("ellipse",{cx:4,cy:0,rx:15.5,ry:8.8,fill,stroke:OUT,"stroke-width":2.4},m); return m; };
+  /* estela y olas */
+  const est = [-1,1].map(()=>sv("path",{"stroke-width":3,"stroke-opacity":".32","stroke-dasharray":"22 15"},gEst));
+  const proa = sv("path",{"stroke-width":3.4,"stroke-opacity":".6","stroke-dasharray":"13 7"},gOla);
+  const costado = [-1,1].map(()=>sv("path",{"stroke-width":2.4,"stroke-opacity":".4","stroke-dasharray":"8 10"},gOla));
+  const hueco = sv("ellipse",{rx:20,ry:9,fill:"rgba(0,55,105,.28)",stroke:"none",opacity:0},gOla);
   /* piernas */
-  const piernas = [-1,1].map(l=>{
-    const g = sv("g",{},gPiernas);
-    return {l, o:linea(g,24,OUT), s:linea(g,19,pielAgua), pie:sv("ellipse",{rx:17,ry:8,fill:pielAgua,stroke:OUT,"stroke-width":2.5},g)};
-  });
-  /* tronco, bañador y cabeza */
-  const tronco = sv("path",{fill:piel,stroke:OUT,"stroke-width":2.6,"stroke-linejoin":"round"},gCuerpo);
-  const sombra = sv("path",{fill:"rgba(0,0,0,.07)"},gCuerpo);
-  const espalda = sv("path",{fill:"none",stroke:"rgba(91,58,44,.28)","stroke-width":2.2,"stroke-linecap":"round"},gCuerpo);
+  const piernas = [-1,1].map(l=>({l, m:miembro(gPiernas,pielAgua), pie:sv("ellipse",{rx:18,ry:8.5,fill:pielAgua,stroke:OUT,"stroke-width":2.4},gPiernas)}));
+  /* tronco, bañador, sombreado y cabeza */
+  const tronco = sv("path",{fill:piel,stroke:OUT,"stroke-width":2.8,"stroke-linejoin":"round"},gCuerpo);
   const banador = sv("path",{fill:traje,stroke:OUT,"stroke-width":2.2,"stroke-linejoin":"round"},gCuerpo);
+  const sombra = sv("path",{fill:"url(#nb-sombra)"},gCuerpo);
+  const luz = sv("ellipse",{rx:42,ry:9,fill:"#ffffff",opacity:".16"},gCuerpo);
+  const espalda = sv("path",{fill:"none",stroke:"rgba(74,47,36,.3)","stroke-width":2.2,"stroke-linecap":"round"},gCuerpo);
   const cab = sv("g",{},gCuerpo);
-  const cara = sv("ellipse",{rx:28,ry:24,fill:piel,stroke:OUT,"stroke-width":2.6},cab);
-  const gafas = sv("path",{fill:"none",stroke:"#1d2b3a","stroke-width":3,"stroke-linecap":"round"},cab);
-  const gorro = sv("ellipse",{rx:27.5,ry:24,fill:color,stroke:mezcla(color,"#000000",.45),"stroke-width":2.4},cab);
-  const brillo = sv("ellipse",{rx:9,ry:5,fill:"#ffffff",opacity:.45},cab);
-  /* brazos: una copia bajo el cuerpo (tirón) y otra encima (recobro) */
-  const brazo = (g, pielB) => ({g, oF:linea(g,19.5,OUT), oU:linea(g,24,OUT), sF:linea(g,15,pielB), sU:linea(g,19.5,pielB), m:sv("ellipse",{rx:14.5,ry:9,fill:pielB,stroke:OUT,"stroke-width":2.4},g)});
-  const brazos = [-1,1].map(l=>({l, ab:brazo(sv("g",{},gAbajo),pielAgua), ar:brazo(sv("g",{},gArriba),piel), prev:null}));
+  const cara = sv("ellipse",{cx:404,cy:79,rx:13,ry:16,fill:piel,stroke:OUT,"stroke-width":2.4},cab);
+  const gorro = sv("ellipse",{rx:28,ry:23.5,fill:`url(#${id}c)`,stroke:mezcla(color,"#000000",.5),"stroke-width":2.4},cab);
+  const cinta = sv("path",{fill:"none",stroke:"#1d2b3a","stroke-width":3.2,"stroke-linecap":"round"},cab);
+  const lente = sv("ellipse",{rx:5.5,ry:4,fill:"#20354f",stroke:"#0d1724","stroke-width":1.4,opacity:0},cab);
+  const boca = sv("ellipse",{rx:3.6,ry:2.6,fill:"#7a2c22",opacity:0},cab);
+  const brazos = [-1,1].map(l=>({l, ab:{g:sv("g",{},gBrAb)}, ar:{g:sv("g",{},gArriba)}, prev:null}));
+  brazos.forEach(b=>{ Object.assign(b.ab, miembro(b.ab.g,pielAgua)); b.ab.m = manoEl(b.ab.g,pielAgua); Object.assign(b.ar, miembro(b.ar.g,piel)); b.ar.m = manoEl(b.ar.g,piel); });
+  const part = Array.from({length:44},()=>({el:sv("circle",{r:0,opacity:0},gPart), v:0, max:1}));
   n.prepend(svg);
-  const o = {n, svg, piernas, tronco, sombra, espalda, banador, cab, cara, gafas, gorro, brillo, brazos, chica, modo:"quieto", fase:(i*0.37)%1};
+  const o = {n, svg, raiz, gEst, gOla, est, proa, costado, hueco, piernas, tronco, banador, sombra, luz, espalda, cara, gorro, cinta, lente, boca, brazos, part, chica, modo:"quieto", fase:(i*0.37)%1};
   NADS.add(o); dibujar(o, 0, "planea");
   return o;
 }
 /* Mano respecto al hombro según el momento de la brazada (u de 0 a 1) */
 function mano(l, S, u){
-  const lejos = S.x+128, cadera = S.x-110;
-  if(u<.12) return {x:lejos, y:79+l*14, fuera:false};                              // mano estirada delante (agarre)
-  if(u<.56){ const v = suave((u-.12)/.44);                                          // tirón por debajo del cuerpo
-    return {x:lejos-(lejos-cadera)*v, y:79+l*(14+10*v-13*Math.sin(Math.PI*v)), fuera:false}; }
-  const v = (u-.56)/.44, e = suave(v);                                              // recobro por fuera del agua
-  return {x:cadera+(lejos-cadera)*e, y:79+l*(24-10*e+48*Math.sin(Math.PI*v)), fuera:true};
+  const lejos = S.x+128, cadera = S.x-112;
+  if(u<.12) return {x:lejos-6*u/.12, y:79+l*14, fuera:false};                       // agarre, mano estirada delante
+  if(u<.56){ const v = suave((u-.12)/.44);                                          // tirón en «S» por debajo del cuerpo
+    return {x:lejos-6-(lejos-6-cadera)*v, y:79+l*(14+12*v-15*Math.sin(Math.PI*v)), fuera:false}; }
+  const v = (u-.56)/.44, e = suave(v);                                              // recobro por fuera, codo alto
+  return {x:cadera+(lejos-cadera)*e, y:79+l*(26-12*e+46*Math.sin(Math.PI*v)), fuera:true};
 }
 function codo(S, H, l){
   const a = 67, b = 63; let dx = H.x-S.x, dy = H.y-S.y, d = Math.hypot(dx,dy);
@@ -561,72 +593,106 @@ function codo(S, H, l){
   const e1 = {x:S.x+a*Math.cos(base+ang), y:S.y+a*Math.sin(base+ang)}, e2 = {x:S.x+a*Math.cos(base-ang), y:S.y+a*Math.sin(base-ang)};
   return {E: l*(e1.y-79) > l*(e2.y-79) ? e1 : e2, H};                               // el codo siempre hacia fuera
 }
-function salpica(o, x, y, grande){
-  if(calma || !o.n.isConnected) return;
-  const s = document.createElement("span"); s.className = "chapa"+(grande?" g":"");
-  s.style.left = (x/520*100)+"%"; s.style.top = (y/158*100)+"%"; o.n.appendChild(s);
-  s.animate([{transform:"translate(-50%,-50%) scale(.25)",opacity:.95},{transform:"translate(-50%,-50%) scale(1.25)",opacity:0}],{duration:grande?750:520,easing:"cubic-bezier(.2,.7,.3,1)"}).onfinish = ()=>s.remove();
+/* Partículas: espuma, gotas y anillos de agua */
+function chispa(o, x, y, vx, vy, r, vida, anillo){
+  if(calma) return;
+  const p = o.part.find(q=>q.v<=0); if(!p) return;
+  Object.assign(p, {x, y, vx, vy, r, v:vida, max:vida, an:!!anillo}); o.vivas = true;
+  if(anillo){ p.el.setAttribute("fill","none"); p.el.setAttribute("stroke","#ffffff"); }
+  else { p.el.setAttribute("fill","#ffffff"); p.el.setAttribute("stroke","none"); }
 }
-function dibujar(o, ahoraMs, modo){
-  const t = modo==="nada" ? (ahoraMs/CICLO+o.fase)%1 : 0;
-  const giro = modo==="nada" ? Math.sin(2*Math.PI*t) : 0;                           // rotación del cuerpo
-  const wA = 1-.14*(1+giro)/2, wB = 1-.14*(1-giro)/2;                               // ancho visto desde arriba de cada lado
+function salpicadura(o, x, y, fuerte){
+  chispa(o, x, y, 0, 0, fuerte?9:6, fuerte?650:450, true);
+  for(let k=0;k<(fuerte?8:4);k++){ const a = Math.random()*Math.PI*2, v = 50+Math.random()*(fuerte?130:70);
+    chispa(o, x+Math.cos(a)*4, y+Math.sin(a)*4, Math.cos(a)*v, Math.sin(a)*v, 2+Math.random()*3.2, 320+Math.random()*260); }
+}
+function mueve(o, dt){
+  let alguna = false;
+  for(const p of o.part){
+    if(p.v<=0){ if(p.on){ p.el.setAttribute("opacity","0"); p.on = false; } continue; }
+    alguna = true; p.on = true; p.v -= dt;
+    const k = Math.max(0, p.v/p.max), fr = Math.pow(.9, dt/16);
+    p.x += p.vx*dt/1000; p.y += p.vy*dt/1000; p.vx *= fr; p.vy *= fr;
+    p.el.setAttribute("cx", f1(p.x)); p.el.setAttribute("cy", f1(p.y));
+    if(p.an){ p.el.setAttribute("r", f1(p.r*(1+2.6*(1-k)))); p.el.setAttribute("stroke-width", f1(.6+2.6*k)); p.el.setAttribute("opacity", f1(.85*k)); }
+    else { p.el.setAttribute("r", f1(p.r*(.55+.45*k))); p.el.setAttribute("opacity", f1(.9*Math.min(1,k*1.6))); }
+  }
+  o.vivas = alguna;
+}
+function dibujar(o, ms, modo, dt){
+  const nada = modo==="nada", t = nada ? (ms/CICLO+o.fase)%1 : 0;
+  const giro = nada ? Math.sin(2*Math.PI*t) : 0;                                    // rotación del cuerpo
+  const empuje = nada ? Math.sin(2*Math.PI*(2*t-.2)) : 0;                            // acelera en cada tirón
+  o.raiz.setAttribute("transform", `translate(${f1(4.5*empuje)},0) rotate(${(nada?1.2*Math.sin(2*Math.PI*t+1):0).toFixed(2)} 290 79)`);
+  const wA = 1-.16*(1+giro)/2, wB = 1-.16*(1-giro)/2;                               // ancho visto desde arriba de cada lado
   /* tronco */
-  const tr = `M194,${79-23} C232,${79-20} 266,${79-21} 296,${79-31*wA} C320,${79-37*wA} 346,${79-35*wA} 356,${79-16} L356,${79+16} C346,${79+35*wB} 320,${79+37*wB} 296,${79+31*wB} C266,${79+21} 232,${79+20} 194,${79+23} Z`;
-  o.tronco.setAttribute("d", tr);
-  o.espalda.setAttribute("d", `M236,${79+giro*2} C270,${79+giro*3} 305,${79+giro*3} 338,${79+giro*2} M300,${79-20*wA} q16,${6} 30,${2} M300,${79+20*wB} q16,${-6} 30,${-2}`);
-  o.sombra.setAttribute("d", `M210,79 C250,${79+giro*9} 300,${79+giro*12} 345,79 C300,${79+giro*20} 250,${79+giro*14} 210,79 Z`);
+  const tr = `M194,${f1(79-23)}C232,${f1(79-20)} 266,${f1(79-21)} 296,${f1(79-31*wA)}C320,${f1(79-37*wA)} 346,${f1(79-35*wA)} 356,${f1(79-16)}L356,${f1(79+16)}C346,${f1(79+35*wB)} 320,${f1(79+37*wB)} 296,${f1(79+31*wB)}C266,${f1(79+21)} 232,${f1(79+20)} 194,${f1(79+23)}Z`;
+  o.tronco.setAttribute("d", tr); o.sombra.setAttribute("d", tr);
+  o.luz.setAttribute("cx", "300"); o.luz.setAttribute("cy", f1(79-giro*15)); o.luz.setAttribute("ry", f1(8+3*Math.abs(giro)));
+  o.espalda.setAttribute("d", `M228,${f1(79+giro*2)}C266,${f1(79+giro*3)} 304,${f1(79+giro*3)} 340,${f1(79+giro*2)}M298,${f1(79-21*wA)}q17,6 32,2M298,${f1(79+21*wB)}q17,-6 32,-2M240,${f1(79-16)}q20,4 40,3M240,${f1(79+16)}q20,-4 40,-3`);
   o.banador.setAttribute("d", o.chica
-    ? `M186,${79-23} C228,${79-19} 268,${79-19} 300,${79-27*wA} L318,${79-27*wA} L322,${79-14} L322,${79+14} L318,${79+27*wB} L300,${79+27*wB} C268,${79+19} 228,${79+19} 186,${79+23} Z`
-    : `M186,${79-23} C205,${79-21.5} 222,${79-20} 236,${79-19} L236,${79+19} C222,${79+20} 205,${79+21.5} 186,${79+23} Z`);
-  /* cabeza: gira para respirar hacia un lado una vez por ciclo */
-  const resp = modo==="nada" ? Math.max(0, Math.sin(Math.PI*Math.min(1,Math.max(0,(t-.55)/.35)))) : 0;
-  const cy = 79+7*resp;
-  o.cara.setAttribute("cx", 382); o.cara.setAttribute("cy", 79-5*resp);
-  o.gorro.setAttribute("cx", 378-2*resp); o.gorro.setAttribute("cy", cy); o.gorro.setAttribute("ry", 24-2.5*resp);
-  o.brillo.setAttribute("cx", 370); o.brillo.setAttribute("cy", cy-9);
-  o.gafas.setAttribute("d", resp>.15 ? `M396,${79-16*resp} q7,${-4*resp} 10,${2*resp}` : "M0,0");
+    ? `M184,${f1(79-24)}C226,${f1(79-20)} 266,${f1(79-20)} 296,${f1(79-29*wA)}L316,${f1(79-30*wA)}L306,${f1(79-12)}L306,${f1(79+12)}L316,${f1(79+30*wB)}L296,${f1(79+29*wB)}C266,${f1(79+20)} 226,${f1(79+20)} 184,${f1(79+24)}Z`
+    : `M184,${f1(79-24)}C204,${f1(79-22.5)} 222,${f1(79-21)} 238,${f1(79-20)}L238,${f1(79+20)}C222,${f1(79+21)} 204,${f1(79+22.5)} 184,${f1(79+24)}Z`);
+  /* cabeza: respira girándola hacia un lado una vez por ciclo */
+  const resp = nada ? Math.max(0, Math.sin(Math.PI*Math.min(1,Math.max(0,((t+.12)%1)/.38)))) : 0;
+  o.gorro.setAttribute("cx", f1(380-2*resp)); o.gorro.setAttribute("cy", f1(79-5*resp)); o.gorro.setAttribute("ry", f1(23.5-3*resp));
+  o.cara.setAttribute("cx", f1(403-3*resp)); o.cara.setAttribute("cy", f1(79+13*resp)); o.cara.setAttribute("ry", f1(16-2*resp));
+  o.cinta.setAttribute("d", `M${f1(368-2*resp)},${f1(79-23+4*resp)}Q${f1(358-2*resp)},${f1(79-5*resp)} ${f1(368-2*resp)},${f1(79+23-6*resp)}`);
+  o.lente.setAttribute("cx", f1(405)); o.lente.setAttribute("cy", f1(79+19*resp)); o.lente.setAttribute("opacity", f1(Math.min(1,resp*1.6)));
+  o.boca.setAttribute("cx", f1(412)); o.boca.setAttribute("cy", f1(79+24*resp)); o.boca.setAttribute("opacity", f1(Math.max(0,resp*1.8-.6)));
+  o.hueco.setAttribute("cx", "404"); o.hueco.setAttribute("cy", f1(79+36)); o.hueco.setAttribute("opacity", f1(resp));
+  /* olas y estela */
+  const fuerza = nada ? .75+.25*empuje : modo==="planea" ? .5 : 0;
+  o.gEst.setAttribute("opacity", f1(fuerza)); o.gOla.setAttribute("opacity", f1(Math.min(1,fuerza*1.1)));
+  o.est.forEach((e,k)=>{ const l = k?1:-1; e.setAttribute("d", `M320,${79+l*40}Q190,${79+l*60} 20,${79+l*74}`); e.setAttribute("stroke-dashoffset", f1(-(ms*.11)%37)); });
+  const ab = 34+6*empuje;
+  o.proa.setAttribute("d", `M338,${f1(79-ab-8)}C385,${f1(79-ab-14)} 424,${f1(79-ab+2)} 434,79C424,${f1(79+ab-2)} 385,${f1(79+ab+14)} 338,${f1(79+ab+8)}`);
+  o.proa.setAttribute("stroke-dashoffset", f1(-(ms*.05)%20));
+  o.costado.forEach((e,k)=>{ const l = k?1:-1, w = l<0?wA:wB; e.setAttribute("d", `M330,${f1(79+l*40*w)}C290,${f1(79+l*40*w)} 240,${f1(79+l*30)} 186,${f1(79+l*28)}`); e.setAttribute("stroke-dashoffset", f1(-(ms*.08)%18)); });
   /* brazos */
   o.brazos.forEach((b, k)=>{
     const S = {x:336, y:79+b.l*30*(b.l<0?wA:wB)};
+    const u = (t+k*.5)%1;
     let H;
-    if(modo==="nada") H = mano(b.l, S, (t+k*.5)%1);
-    else if(modo==="planea") H = {x:S.x+130, y:79+b.l*9, fuera:false};
-    else H = {x:S.x+120, y:79+b.l*20, fuera:false};
-    const r = codo(S, H, b.l); H = r.H;
-    const dU = `M${S.x},${S.y.toFixed(1)} L${r.E.x.toFixed(1)},${r.E.y.toFixed(1)}`, dF = `M${r.E.x.toFixed(1)},${r.E.y.toFixed(1)} L${H.x.toFixed(1)},${H.y.toFixed(1)}`;
+    if(nada) H = mano(b.l, S, u);
+    else if(modo==="planea") H = {x:S.x+130, y:79+b.l*8, fuera:false};
+    else H = {x:S.x+122, y:79+b.l*20, fuera:false};
+    const r = codo(S, H, b.l); H = r.H; const E = r.E;
     const usa = H.fuera ? b.ar : b.ab, otra = H.fuera ? b.ab : b.ar;
     usa.g.style.display = ""; otra.g.style.display = "none";
-    const z = H.fuera ? 1+.1*Math.sin(Math.PI*((((t+k*.5)%1)-.56)/.44)) : 1;      // fuera del agua se ve algo más cerca
-    usa.oU.setAttribute("d", dU); usa.sU.setAttribute("d", dU); usa.oF.setAttribute("d", dF); usa.sF.setAttribute("d", dF);
-    usa.oU.setAttribute("stroke-width", 24*z); usa.sU.setAttribute("stroke-width", 19.5*z); usa.oF.setAttribute("stroke-width", 19.5*z); usa.sF.setAttribute("stroke-width", 15*z);
-    const ang = Math.atan2(H.y-r.E.y, H.x-r.E.x)*180/Math.PI, hx = H.x+Math.cos(ang*Math.PI/180)*8, hy = H.y+Math.sin(ang*Math.PI/180)*8;
-    usa.m.setAttribute("transform", `translate(${hx.toFixed(1)},${hy.toFixed(1)}) rotate(${ang.toFixed(1)}) scale(${z.toFixed(3)})`);
-    /* salpicaduras: entrada de la mano delante y salida junto a la cadera */
-    if(modo==="nada"){
-      const fuera = H.fuera;
-      if(b.prev!==null && b.prev && !fuera) salpica(o, hx, hy, true);
-      if(b.prev!==null && !b.prev && fuera) salpica(o, H.x, H.y, false);
-      b.prev = fuera;
+    const z = H.fuera ? 1+.14*Math.sin(Math.PI*((u-.56)/.44)) : 1;                  // fuera del agua se ve algo más cerca
+    const d = capsula(S,E,25*z,19*z)+capsula(E,H,19*z,13*z);
+    usa.o.setAttribute("d", d); usa.s.setAttribute("d", d);
+    usa.h.setAttribute("d", `M${f1(S.x)},${f1(S.y-4.5*z)}L${f1(E.x)},${f1(E.y-3.5*z)}L${f1(H.x)},${f1(H.y-2.4*z)}`); usa.h.setAttribute("stroke-width", f1(5*z));
+    const a = Math.atan2(H.y-E.y, H.x-E.x), hx = H.x+Math.cos(a)*9*z, hy = H.y+Math.sin(a)*9*z;
+    usa.m.setAttribute("transform", `translate(${f1(hx)},${f1(hy)}) rotate(${f1(a*180/Math.PI)}) scale(${z.toFixed(3)})`);
+    if(nada){
+      if(b.prev===true && !H.fuera) salpicadura(o, hx+6, hy, true);                // la mano entra delante
+      if(b.prev===false && H.fuera) salpicadura(o, H.x, H.y, false);               // sale junto a la cadera
+      b.prev = H.fuera;
     } else b.prev = null;
   });
   /* piernas: batido de 6 tiempos */
   o.piernas.forEach((p, k)=>{
-    const ola = modo==="nada" ? Math.sin(2*Math.PI*(3*t)+k*Math.PI) : 0;
-    const Hc = {x:206, y:79+p.l*11}, ang = Math.PI+p.l*(.07+.045*ola), L1 = 74, L2 = 70*(1+.04*ola);
+    const ola = nada ? Math.sin(2*Math.PI*(3*t)+k*Math.PI) : 0;
+    const Hc = {x:204, y:79+p.l*12+giro*3}, ang = Math.PI+p.l*(.05+.03*ola), L1 = 74, L2 = 68*(1-.07*Math.max(0,ola));
     const K = {x:Hc.x+L1*Math.cos(ang), y:Hc.y+L1*Math.sin(ang)};
-    const ang2 = ang+p.l*.03*ola, A = {x:K.x+L2*Math.cos(ang2), y:K.y+L2*Math.sin(ang2)};
-    const d = `M${Hc.x},${Hc.y.toFixed(1)} L${K.x.toFixed(1)},${K.y.toFixed(1)} L${A.x.toFixed(1)},${A.y.toFixed(1)}`;
-    p.o.setAttribute("d", d); p.s.setAttribute("d", d);
-    p.pie.setAttribute("transform", `translate(${(A.x-9).toFixed(1)},${A.y.toFixed(1)}) rotate(${(p.l*(6+10*ola)).toFixed(1)}) scale(1,${(1-.25*Math.abs(ola)).toFixed(2)})`);
+    const ang2 = ang+p.l*.04*ola, A = {x:K.x+L2*Math.cos(ang2), y:K.y+L2*Math.sin(ang2)};
+    const d = capsula(Hc,K,31,22)+capsula(K,A,22,13.5);
+    p.m.o.setAttribute("d", d); p.m.s.setAttribute("d", d);
+    p.m.h.setAttribute("d", `M${f1(Hc.x)},${f1(Hc.y-6)}L${f1(K.x)},${f1(K.y-4)}L${f1(A.x)},${f1(A.y-2.5)}`); p.m.h.setAttribute("stroke-width","5");
+    p.pie.setAttribute("transform", `translate(${f1(A.x-11)},${f1(A.y)}) rotate(${f1(p.l*(5+9*ola))}) scale(1,${(1-.3*Math.abs(ola)).toFixed(2)})`);
+    if(nada && dt && Math.random() < dt/40) chispa(o, A.x-16-Math.random()*10, A.y+(Math.random()-.5)*12, -60-Math.random()*70, (Math.random()-.5)*36, 3+Math.random()*4.5, 450+Math.random()*350);
   });
 }
 function bucleNado(ms){
   for(const o of NADS){
     if(!o.n.isConnected){ NADS.delete(o); continue; }
-    if(o.modo==="nada" && !calma) dibujar(o, ms, "nada");
-    else if(o.dib!==o.modo){ dibujar(o, ms, calma && o.modo==="nada" ? "quieto" : o.modo); }
-    o.dib = o.modo;
+    const dt = Math.min(100, ms-(o.last||ms)); o.last = ms;
+    const m = calma && o.modo==="nada" ? "quieto" : o.modo;
+    if(m==="nada") dibujar(o, ms, "nada", dt); else if(o.dib!==m) dibujar(o, ms, m, 0);
+    o.dib = m;
+    if(o.vivas) mueve(o, dt);
   }
   requestAnimationFrame(bucleNado);
 }
