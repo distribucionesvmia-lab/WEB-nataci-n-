@@ -191,7 +191,11 @@ body.juez .ca-juez{margin:0;border:0;padding:0}
   background:linear-gradient(160deg,#fbfcfd,#d3dae2 60%,#b7c0ca);box-shadow:0 .35cqw .6cqw rgba(20,40,70,.28),inset 0 0 0 .12cqw rgba(255,255,255,.9);border-left:.5cqw solid var(--tc,#9fb0c2)}
 .ca-blk::after{content:"";position:absolute;inset:22% 18%;border-radius:.3cqw;background:repeating-linear-gradient(45deg,rgba(0,0,0,.08) 0 .25cqw,transparent .25cqw .6cqw)}
 .ca-num{right:.6%;width:3.1%;font-size:max(10px,1.9cqw)}
-.ca-nom{left:5%;width:86.5%}
+.ca-nom{left:5%;width:86.5%;color:rgba(4,34,84,.62);text-shadow:0 0 .5cqw rgba(255,255,255,.25);mix-blend-mode:multiply;filter:blur(.05cqw);letter-spacing:.14em;
+  animation:ca-fondo 5s ease-in-out infinite alternate;animation-delay:calc(var(--i,0)*-.8s)}
+/* El agua por encima deforma un poco las letras del fondo */
+@keyframes ca-fondo{0%{transform:translateY(-50%) skewX(-1.6deg) scale(1,1.03)}50%{transform:translateY(-50%) skewX(.8deg) scale(1.01,.98) translateX(.15cqw)}100%{transform:translateY(-50%) skewX(1.6deg) scale(.995,1.02)}}
+@media (prefers-reduced-motion:reduce){.ca-nom{animation:none}}
 @media (prefers-reduced-motion:reduce){.ca-cuerda{animation:none}}
 @media (max-width:900px){.ca-pool{--ar:1.12}}
 .ca-km b small{font:inherit}
@@ -470,7 +474,12 @@ function construir(){
   const N = G.N;
   pool.appendChild(el("div","ca-base"));
   pool.appendChild(el("div","ca-meta"));
-  for(let i=0;i<N;i++){ const ln = el("div","ca-linea"); ln.style.top = yCalle(i)+"%"; pool.appendChild(ln); }
+  for(let i=0;i<N;i++){
+    const ln = el("div","ca-linea"); ln.style.top = yCalle(i)+"%"; pool.appendChild(ln);
+    /* Nombre del equipo pintado en el fondo de su calle: va debajo del agua (los reflejos pasan por encima) */
+    const e = eqs[i]; if(!e) continue;
+    const nom = el("div","ca-nom",nombre(e)); nom.style.top = yCalle(i)+"%"; nom.style.fontSize = Math.max(1.8, Math.min(4.6, G.lw*.4))+"cqw"; nom.style.setProperty("--i",i); pool.appendChild(nom);
+  }
   { const ag = el("div","ca-agua"); ag.setAttribute("aria-hidden","true"); ag.innerHTML = '<i class="c1"></i><i class="c2"></i><i class="rayos"></i><i class="sol"></i><i class="oleaje"></i><i class="prof"></i>'; pool.appendChild(ag); }
   for(let i=0;i<=N;i++){ const c = el("div","ca-cuerda"+(i===0||i===N?" borde":"")); c.style.top = (AG.T+i*G.lane)+"%"; c.style.setProperty("--i",i); pool.appendChild(c); }
   { const km = el("div","ca-km"); km.setAttribute("aria-hidden","true");
@@ -483,7 +492,6 @@ function construir(){
     const num = el("div","ca-num"+(!e?" vacia":esClaro(col)?" claro":""),String(i+1)); num.style.top = y; num.style.height = Math.min(G.lane*.56,12)+"%"; if(col) num.style.setProperty("--tc",col); num.style.setProperty("--i",i); pool.appendChild(num);
     if(!e) continue;
     const tz = el("div","ca-traza"); tz.dataset.id = e.id; tz.style.top = y; tz.style.height = (G.lane*.3)+"%"; tz.style.setProperty("--tc",col); pool.appendChild(tz);
-    const nom = el("div","ca-nom",nombre(e)); nom.style.top = y; nom.style.fontSize = Math.max(1.6, Math.min(4.2, G.lw*.36))+"cqw"; nom.style.setProperty("--i",i); pool.appendChild(nom);
   }
   eqs.forEach((e,i)=>{
     const n = el("div","ca-nad"); n.dataset.id = e.id; n.style.setProperty("--tc",colorDeEq(e));
