@@ -1548,7 +1548,7 @@ tr.grupo:first-child td{padding-top:6px}
 .carrera .ca-estado.fin{background:linear-gradient(135deg,#e8f3ff,#cfe6ff);border-color:#8ebdf0}
 .carrera .ca-estado.fin b{font:800 1.5rem/1.1 var(--display);text-transform:uppercase;font-style:italic;color:var(--marino)}
 @keyframes ca-pulso{50%{box-shadow:0 0 0 6px rgba(236,98,25,.18)}}
-.ca-pool{position:relative;border-radius:10px;overflow:visible;border:1px solid #9cc3e4;background:#e9f3fa;margin-top:6%;aspect-ratio:1074/690}
+.ca-pool{position:relative;border-radius:10px;overflow:visible;border:1px solid #9cc3e4;background:#e9f3fa;margin-top:max(6%,34px);aspect-ratio:1074/690}
 .ca-pool>.ca-fondo{position:absolute;inset:0;width:100%;height:100%;display:block;transform:scaleX(-1)}
 .ca-pool{container-type:inline-size}
 .ca-pool>.ca-fondo{filter:saturate(1.3) contrast(1.04)}
@@ -1578,13 +1578,13 @@ tr.grupo:first-child td{padding-top:6px}
 .ca-km b{position:absolute;left:0;transform:translateX(-50%);font:800 2.1cqw/1 var(--body);color:#fff;text-shadow:0 0 3px rgba(0,50,95,.9),0 1px 2px rgba(0,50,95,.9);white-space:nowrap}
 .ca-km b:nth-last-child(2),.ca-km b:last-of-type{transform:translateX(-62%);font-size:1.7cqw}
 .ca-km b.t{top:.4%}.ca-km b.d{bottom:.6%}
-.ca-nad{position:absolute;width:15%;aspect-ratio:520/158;margin-top:-2.28%;left:.5%;transition:left 1s linear;filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 2px 2px rgba(0,50,90,.35))}
+.ca-nad{position:absolute;width:15%;aspect-ratio:520/158;margin-top:-2.28%;left:.5%;transition:left 1s linear;filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 .9cqw .45cqw rgba(0,45,90,.3))}
 .ca-nad{transform:scaleX(-1)}
 /* Movimiento: suave al avanzar y con frenada elegante cuando el juez corrige los metros */
 .ca-nad{transition:left 1s linear,opacity .6s ease,translate .8s cubic-bezier(.2,.8,.2,1),filter .6s ease}
 .ca-nad.ajuste{transition:left 2.4s cubic-bezier(.22,.9,.24,1),opacity .6s ease,translate .8s ease,filter .6s ease}
 .ca-nad.nada{animation:ca-bob 1.4s ease-in-out infinite;animation-delay:calc(var(--ph,0)*-1s)}
-@keyframes ca-bob{0%,100%{translate:0 0}50%{translate:0 -.22cqw}}
+@keyframes ca-bob{0%,100%{translate:0 0;rotate:-.7deg}25%{translate:0 -.18cqw}50%{translate:0 -.24cqw;rotate:.7deg}75%{translate:0 -.06cqw}}
 /* Salpicadura al entrar en el agua y al tocar la meta: ondas + gotas */
 .ca-nad .spl{position:absolute;left:6%;top:50%;width:0;height:0;pointer-events:none}
 .ca-nad .spl i{position:absolute;left:-1.6cqw;top:-1.6cqw;width:3.2cqw;height:3.2cqw;border-radius:50%;border:.28cqw solid rgba(255,255,255,.95);opacity:0;box-shadow:0 0 .6cqw rgba(255,255,255,.6)}
@@ -1604,12 +1604,12 @@ tr.grupo:first-child td{padding-top:6px}
 .ca-nad.nada .bur b:nth-child(2){animation-delay:.6s;top:.6cqw}.ca-nad.nada .bur b:nth-child(3){animation-delay:1.2s;top:-.4cqw}
 @keyframes ca-bur{0%{opacity:0;transform:translate(0,0) scale(.5)}20%{opacity:.9}100%{opacity:0;transform:translate(-3.2cqw,-.6cqw) scale(1.3)}}
 /* Posición (1º, 2º, 3º) sobre la cabeza y brillo del líder */
-.ca-nad .pt{position:absolute;right:-5%;top:50%;transform:translateY(-50%) scaleX(-1) scale(0);display:grid;place-items:center;min-width:max(15px,2.6cqw);height:max(15px,2.6cqw);padding:0 .3cqw;border-radius:99px;font:800 max(9px,1.5cqw)/1 var(--body);color:#fff;box-shadow:0 .2cqw .6cqw rgba(0,30,60,.35),inset 0 0 0 .15cqw rgba(255,255,255,.6);transition:transform .45s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
+.ca-nad .pt{position:absolute;right:-5%;top:50%;transform:translateY(-50%) scaleX(-1) scale(0);display:grid;place-items:center;min-width:max(11px,2.6cqw);height:max(11px,2.6cqw);padding:0 .3cqw;border-radius:99px;font:800 max(7px,1.5cqw)/1 var(--body);color:#fff;box-shadow:0 .2cqw .6cqw rgba(0,30,60,.35),inset 0 0 0 .15cqw rgba(255,255,255,.6);transition:transform .45s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
 .ca-nad[data-p="1"] .pt,.ca-nad[data-p="2"] .pt,.ca-nad[data-p="3"] .pt{transform:translateY(-50%) scaleX(-1) scale(1)}
 .ca-nad[data-p="1"] .pt{background:linear-gradient(135deg,#ffd84a,#d39a00)}
 .ca-nad[data-p="2"] .pt{background:linear-gradient(135deg,#d9e1ea,#8d98a5)}
 .ca-nad[data-p="3"] .pt{background:linear-gradient(135deg,#e2a46a,#a5662b)}
-.ca-nad[data-p="1"]{filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 .9cqw rgba(255,200,0,.9))}
+.ca-nad[data-p="1"]{filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 .9cqw rgba(255,200,0,.9)) drop-shadow(0 .9cqw .45cqw rgba(0,45,90,.3))}
 /* Rótulo de diferencia cuando el juez actualiza los metros */
 .ca-dif{position:absolute;z-index:6;transform:translate(-50%,-50%);padding:.35cqw .9cqw;border-radius:99px;background:rgba(10,40,70,.82);color:#fff;font:800 max(7.5px,1.7cqw)/1 var(--body);white-space:nowrap;pointer-events:none;box-shadow:0 .3cqw 1cqw rgba(0,30,60,.3);animation:ca-dif 2.8s cubic-bezier(.2,.8,.2,1) both}
 .ca-dif.mas{background:linear-gradient(135deg,#1aa260,#0e7a45)}
@@ -1636,6 +1636,38 @@ tr.grupo:first-child td{padding-top:6px}
 .ca-pool:not(.visto) .ca-nad{opacity:0;translate:0 -30%}
 .ca-pool.visto .ca-nad.f-pre{transition:left 1s linear,opacity .6s ease calc(var(--i,0)*70ms + .3s),translate .8s cubic-bezier(.2,1.3,.4,1) calc(var(--i,0)*70ms + .3s),filter .6s ease}
 /* Confeti del ganador */
+/* ===== Piscina: profundidad, luz, estela de color y marcador ===== */
+.ca-pool{box-shadow:0 1.4cqw 3.4cqw rgba(12,53,99,.18),0 .2cqw .5cqw rgba(12,53,99,.12)}
+.ca-agua .prof{inset:0;background:radial-gradient(120% 95% at 28% 12%,rgba(255,255,255,.2),rgba(255,255,255,0) 55%),linear-gradient(180deg,rgba(0,60,120,0) 55%,rgba(0,45,105,.14));box-shadow:inset 0 0 2.4cqw rgba(0,45,95,.38),inset 0 .5cqw 1cqw rgba(0,45,95,.18)}
+.ca-agua .rayos{inset:-10% -25%;background:repeating-linear-gradient(104deg,rgba(255,255,255,0) 0 5cqw,rgba(255,255,255,.09) 5cqw 6.6cqw,rgba(255,255,255,0) 6.6cqw 13cqw,rgba(255,255,255,.05) 13cqw 13.8cqw,rgba(255,255,255,0) 13.8cqw 19cqw);mix-blend-mode:screen;animation:ca-rayos 16s ease-in-out infinite alternate}
+@keyframes ca-rayos{from{transform:translateX(-5cqw)}to{transform:translateX(5cqw)}}
+.ca-km b{padding:.28em .55em;border-radius:99px;background:rgba(6,50,95,.26);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.ca-traza{position:absolute;height:3.6%;transform:translateY(-50%);border-radius:99px;pointer-events:none;overflow:hidden;opacity:.7;width:0;
+  background:linear-gradient(90deg,color-mix(in srgb,var(--tc) 80%,transparent),color-mix(in srgb,var(--tc) 30%,transparent) 50%,transparent);
+  transition:left 1s linear,width 1s linear,opacity .6s}
+.ca-traza.ajuste{transition:left 2.4s cubic-bezier(.22,.9,.24,1),width 2.4s cubic-bezier(.22,.9,.24,1),opacity .6s}
+.ca-traza::after{content:"";position:absolute;top:0;bottom:0;left:0;width:22%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);animation:ca-brillo 2.8s linear infinite}
+@keyframes ca-brillo{from{transform:translateX(480%)}to{transform:translateX(-120%)}}
+.ca-reloj{position:absolute;left:0;bottom:100%;margin-bottom:1.2%;z-index:5;display:flex;align-items:center;gap:.55em;padding:.5em .95em;border-radius:99px;background:linear-gradient(135deg,#0c3563,#1a5fa6);color:#fff;font:800 max(10px,1.55cqw)/1 var(--body);letter-spacing:.05em;font-variant-numeric:tabular-nums;box-shadow:0 .4cqw 1.2cqw rgba(12,53,99,.28);white-space:nowrap}
+.ca-reloj .pto{width:.7em;height:.7em;border-radius:50%;background:#9fb3c8}
+.ca-reloj.vivo{background:linear-gradient(135deg,#b3150b,#e5301f)}
+.ca-reloj.vivo .pto{background:#fff;animation:ca-vivo 1.4s ease-out infinite}
+.ca-reloj.final{background:linear-gradient(135deg,#a87400,#d9a400)}
+.ca-reloj .tm{font-weight:900;padding-left:.55em;border-left:1px solid rgba(255,255,255,.4)}
+@keyframes ca-vivo{0%{box-shadow:0 0 0 0 rgba(255,255,255,.8)}100%{box-shadow:0 0 0 .7em rgba(255,255,255,0)}}
+/* ===== Nadadores: cuerpo dentro del agua, brazada, ola de proa ===== */
+.ca-nad .sumer{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(25,175,235,.5),rgba(40,185,240,.22) 45%,rgba(40,185,240,0) 70%);
+  -webkit-mask:var(--im) center/100% 100% no-repeat;mask:var(--im) center/100% 100% no-repeat}
+.ca-nad .fa .sumer{--im:url(img/nadador-a.png)}.ca-nad .fb .sumer{--im:url(img/nadador-b.png)}.ca-nad .fg .sumer{--im:url(img/nadador-g.png)}
+.ca-nad .mano{position:absolute;right:-2%;top:50%;width:3.4cqw;height:3.4cqw;margin:-1.7cqw -1.7cqw 0 0;border-radius:50%;pointer-events:none;opacity:0;
+  background:radial-gradient(circle,rgba(255,255,255,.95) 0 18%,rgba(255,255,255,.5) 32%,rgba(255,255,255,0) 60%);box-shadow:0 0 0 .2cqw rgba(255,255,255,.7)}
+.ca-nad.nada .mano{animation:ca-mano 1.4s linear infinite;animation-delay:calc(var(--ph,0)*-1s)}
+@keyframes ca-mano{0%{opacity:.95;transform:scale(.3)}16%{opacity:0;transform:scale(1.5)}49.9%{opacity:0;transform:scale(.3)}50%{opacity:.95;transform:scale(.3)}66%{opacity:0;transform:scale(1.5)}100%{opacity:0;transform:scale(.3)}}
+.ca-nad .proa{position:absolute;right:-6%;top:12%;width:9%;height:76%;border-radius:50%;pointer-events:none;opacity:0;border-right:.3cqw solid rgba(255,255,255,.85);filter:blur(.4px)}
+.ca-nad.nada .proa{opacity:1;animation:ca-proa .7s ease-in-out infinite alternate}
+@keyframes ca-proa{from{transform:scale(.85,.8);opacity:.55}to{transform:scale(1.1,1.08);opacity:.95}}
+@media (prefers-reduced-motion:reduce){.ca-agua .rayos,.ca-traza::after,.ca-reloj .pto,.ca-nad.nada .mano,.ca-nad.nada .proa{animation:none!important}.ca-traza{transition:none!important}}
 .ca-conf{position:absolute;inset:-6% 0 0;overflow:hidden;pointer-events:none;z-index:8}
 .ca-conf i{position:absolute;top:-4%;width:1.1cqw;height:.55cqw;border-radius:.12cqw}
 .ca-nad .fr{position:absolute;inset:0}
@@ -1933,7 +1965,7 @@ tr.grupo:first-child td{padding-top:6px}
       <h2 class="titulo deporte" id="ca">La carrera en directo</h2>
       <p class="pi-sub">10 km por equipos: gana quien llegue antes. Cada equipo avanza 100 m cada 2 minutos y el juez actualiza los metros reales cada media hora.</p>
       <div class="ca-estado espera" id="ca-estado" role="status" aria-live="polite"></div>
-      <div class="ca-pool" id="ca-pool" role="img" aria-label="Piscina en horizontal con un nadador por equipo; cuanto más a la derecha, más metros lleva"></div>
+      <div class="ca-pool" id="ca-pool" role="img" aria-label="Piscina en horizontal con un nadador por equipo; cuanto más a la izquierda, más metros lleva"></div>
       <ol class="ca-rank" id="ca-rank"></ol>
       <p class="pi-nota" id="ca-nota"></p>
       <details class="ca-juez" id="ca-juez"><summary>Acceso del juez</summary><div class="cuerpo" id="ca-cuerpo"></div></details>
@@ -2690,7 +2722,7 @@ async function leer(){
 /* Nadador: dos poses (chico y chica) que se alternan en cada brazada; el gorro es del color del equipo */
 const GOTAS = [[-3.4,-4.2],[-1.8,-5.6],[0,-6.2],[1.6,-5.4],[3.2,-4],[-4.4,-1.8],[4.2,-2],[-.8,-3.2]];
 const nadadorSvg = () => '<span class="estela"></span><span class="bur"><b></b><b></b><b></b></span><span class="spl"><i></i><i></i><i></i>'
-  + GOTAS.map(([x,y])=>'<b style="--dx:'+x+'cqw;--dy:'+y+'cqw"></b>').join("") + '</span><span class="pt"></span>'+["s","d","g","a","b"].map(k=>'<div class="fr f'+k+'"><img src="img/nadador-'+k+'.png" alt=""><span class="gorro"></span></div>').join("");
+  + GOTAS.map(([x,y])=>'<b style="--dx:'+x+'cqw;--dy:'+y+'cqw"></b>').join("") + '</span><span class="proa"></span><span class="mano"></span><span class="pt"></span>'+["s","d","g","a","b"].map(k=>'<div class="fr f'+k+'"><img src="img/nadador-'+k+'.png" alt="">'+("agb".includes(k)?'<span class="sumer"></span>':'')+'<span class="gorro"></span></div>').join("");
 const Y0 = 46, DY = 49.6, ALTO = 544;          // posición de la primera calle y separación (en píxeles de la imagen)
 /* Posición según los metros: el nadador va y vuelve por su calle, un largo cada 25 m.
    Devuelve el % desde la izquierda del cuerpo del nadador. */
@@ -2731,13 +2763,14 @@ function ponMetros(li,v,pref){
 function construir(){
   const pool = $c("ca-pool"); pool.textContent = "";
   const fondo = el("img","ca-fondo"); fondo.src = "img/piscina-carrera.jpg"; fondo.alt = ""; pool.appendChild(fondo);
-  { const ag = el("div","ca-agua"); ag.setAttribute("aria-hidden","true"); ag.innerHTML = '<i class="c1"></i><i class="c2"></i><i class="sol"></i><i class="oleaje"></i>'; pool.appendChild(ag);
+  { const ag = el("div","ca-agua"); ag.setAttribute("aria-hidden","true"); ag.innerHTML = '<i class="c1"></i><i class="c2"></i><i class="rayos"></i><i class="sol"></i><i class="oleaje"></i><i class="prof"></i>'; pool.appendChild(ag);
     const km = el("div","ca-km"); km.setAttribute("aria-hidden","true");
     for(let k=0;k<=10;k++){ const x = (79-k*7.6)+"%", i = el("i", k===0?"ini":k===10?"fin":""); i.style.left = x; km.appendChild(i);
       [["t"],["d"]].forEach(([c])=>{ const b = el("b",c,k===0?"SALIDA":k===10?"META":k+" km"); b.style.left = x; km.appendChild(b); }); }
     pool.appendChild(km); }
   eqs.forEach((e,i)=>{
     const col = colorDeEq(e), y = ((Y0+i*DY)/ALTO*100)+"%";
+    const tz = el("div","ca-traza"); tz.dataset.id = e.id; tz.style.top = y; tz.style.setProperty("--tc",col); pool.appendChild(tz);
     const nom = el("div","ca-nom",nombre(e)); nom.style.top = ((Y0+(i+0.3)*DY)/ALTO*100)+"%"; pool.appendChild(nom);
     nom.style.setProperty("--i",i);
     const num = el("div","ca-num"+(esClaro(col)?" claro":""),String(i+1)); num.style.top = y; num.style.setProperty("--tc",col); num.style.setProperty("--i",i); pool.appendChild(num);
@@ -2750,6 +2783,7 @@ function construir(){
     n.innerHTML = nadadorSvg(); pool.appendChild(n);
   });
   { const sa = el("div","ca-salida"); sa.setAttribute("aria-hidden","true"); sa.appendChild(el("span","","¡Salida!")); pool.appendChild(sa); }
+  { const rj = el("div","ca-reloj"); rj.id = "ca-reloj"; rj.append(el("i","pto"), el("span","tx"), el("span","tm")); pool.appendChild(rj); }
   $c("ca-rank").textContent = "";
   verPiscina(pool);
   const nota = $c("ca-nota");
@@ -2789,6 +2823,9 @@ function render(){
       }
     }
     n.style.left = ps.x+"%"; n._m = x.m;
+    const tz = pool.querySelector('.ca-traza[data-id="'+x.e.id+'"]');
+    if(tz){ if(nuevoAct){ tz.classList.add("ajuste"); clearTimeout(tz._aj); tz._aj = setTimeout(()=>tz.classList.remove("ajuste"),2500); }
+      const l = ps.x+8; tz.style.left = l+"%"; tz.style.width = (x.m>0 && fase==="swim" ? Math.max(0,93.6-l) : 0)+"%"; }
     const fin = x.m>=META;
     if(fin && n._fin===false && !calma){ n.classList.remove("toca"); void n.offsetWidth; n.classList.add("toca"); setTimeout(()=>n.classList.remove("toca"),1600); }
     n._fin = fin;
@@ -2796,6 +2833,14 @@ function render(){
     n.querySelector(".pt").textContent = (pos+1)+"º";
     n.classList.toggle("nada", en && !fin && fase==="swim");
   });
+  /* Marcador: preparados / en directo con el tiempo de carrera / final */
+  const rj = $c("ca-reloj");
+  if(rj){
+    const dur = ms=>{ const z = Math.max(0,Math.floor(ms/1000)), h = Math.floor(z/3600), m = Math.floor(z%3600/60), sg = z%60; return h+":"+String(m).padStart(2,"0")+":"+String(sg).padStart(2,"0"); };
+    rj.className = "ca-reloj"+(en?" vivo":cerr?" final":"");
+    rj.querySelector(".tx").textContent = en ? "EN DIRECTO" : cerr ? "FINAL" : "PREPARADOS";
+    rj.querySelector(".tm").textContent = en ? dur(t-(S.inicio||t)) : cerr ? dur((S.fin||S.act||t)-(S.inicio||t)) : "10 km";
+  }
   /* Ranking: cada fila se desliza a su nuevo puesto */
   const rk = $c("ca-rank"), antes = new Map();
   [...rk.children].forEach(li=>antes.set(li.dataset.id,{y:li.getBoundingClientRect().top,p:li._pos}));
