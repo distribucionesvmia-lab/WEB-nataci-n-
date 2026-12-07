@@ -326,6 +326,9 @@ body.juez .ca-juez{margin:0;border:0;padding:0}
 .ca-juez .ms.err{color:var(--error)}.ca-juez .ms.ok{color:var(--ok)}
 @media (prefers-reduced-motion:reduce){.ca-nad.f-pre .fs,.ca-nad.f-dive .fd,.ca-nad.f-glide .fg,.ca-nad.nada .fa,.ca-nad.nada .fb,.ca-nad.nada .fa2,.ca-nad.nada .fb2,.carrera .ca-estado.gana,.ca-nad.nada,.ca-nad .spl *,.ca-nad .bur b,.ca-nad.arranca .fs,.ca-salida.ver,.ca-salida.ver span,.ca-dif,.ca-rank li.sube,.carrera .ca-estado.cambia{animation:none!important}
   .ca-nad,.ca-num,.ca-nom,.ca-km,.ca-rank li .bar{transition:none!important}.ca-pool .ca-nad,.ca-pool .ca-num,.ca-pool .ca-nom,.ca-pool .ca-km{opacity:1;translate:none;letter-spacing:.1em}.ca-salida{display:none}}
+/* Nombres largos sin espacios: se parten y no ensanchan la página */
+.ca-rank .nm,.ca-juez .fila span{min-width:0;overflow-wrap:anywhere}
+.ca-rank li{min-width:0}
 </style>
 </head>
 <body>

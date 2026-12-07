@@ -1539,6 +1539,27 @@ tr.grupo:first-child td{padding-top:6px}
 .tramp svg rect:nth-of-type(2){fill:#a9e0f2!important;stroke:#4fabcf!important}
 .tramp svg path{stroke:#e3f6fc!important}
 
+/* ===== Nombres largos sin espacios (equipos, personas, emails): se parten y nunca ensanchan la página ===== */
+main,footer{overflow-wrap:anywhere}
+.equipos>*,.equipo,.equipo header,.equipo header>*,.equipo li,.eq-pie,.eq-pie>*,.espera-card,.lista-espera,.lista-espera li,.gestion,.personas li{min-width:0;max-width:100%}
+.equipo h3,.equipo li,.lista-espera li,.personas li{overflow-wrap:anywhere;word-break:break-word}
+.stack>*:not(.hero){min-width:0;max-width:100%}
+.pool-lanes{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+.pool-lanes>*,.lane{min-width:0}
+.lane-eq b,.lane-eq span,.lane-txt{overflow-wrap:anywhere;word-break:break-word}
+.ley-col,.ley-f,.ley-t{min-width:0}
+.pi-leyenda{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ley-t b{overflow-wrap:anywhere}
+/* ===== Cabecera SIEMPRE fija arriba (también en iPhone/Safari): fixed en vez de sticky ===== */
+.top{position:fixed!important;top:0;left:0;right:0;margin:0!important;z-index:60;border-radius:0!important;
+  padding-left:max(14px,calc((100% - 980px)/2 + 14px))!important;padding-right:max(14px,calc((100% - 980px)/2 + 14px))!important}
+.wrap{padding-top:var(--htop,66px)}
+[id]{scroll-margin-top:calc(var(--htop,66px) + 10px)}
+@media (min-width:900px){
+  .top{padding-left:max(28px,calc((100% - 1200px)/2 + 28px))!important;padding-right:max(28px,calc((100% - 1200px)/2 + 28px))!important}
+  .wrap{padding-top:var(--htop,80px)}
+}
+
 </style>
 </head>
 <body>
@@ -2437,6 +2458,16 @@ cargar();
   } else cards.forEach(c=>c.classList.add("in"));
 
   const top = document.querySelector(".top"), hero = document.querySelector(".hero"), cta = $("cta-top");
+  /* Hueco para la cabecera fija: su altura sin encoger (se mide una vez y al cambiar el ancho) */
+  let anchoH = 0;
+  const hueco = ()=>{ if(innerWidth===anchoH) return; anchoH = innerWidth; const s = top.classList.contains("scrolled"); if(s) top.classList.remove("scrolled");
+    const img = top.querySelector("img"), tr = [top.style.transition, img && img.style.transition]; top.style.transition = "none"; if(img) img.style.transition = "none";
+    document.documentElement.style.setProperty("--htop", top.offsetHeight+"px");
+    if(s) top.classList.add("scrolled"); void top.offsetWidth; top.style.transition = tr[0]; if(img) img.style.transition = tr[1]; };
+  hueco(); addEventListener("resize", hueco, {passive:true});
+  const remide = ()=>{ anchoH = 0; hueco(); };
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(remide);
+  addEventListener("load", remide);
   const barra = $("progreso"), cartel = hero.querySelector(".cartel");
   let pend = false;
   function frame(){
