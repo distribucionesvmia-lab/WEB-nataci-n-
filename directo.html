@@ -368,7 +368,7 @@ function el(tag,cls,txt){ const e=document.createElement(tag); if(cls) e.classNa
 /* Colores muy claros (amarillo, verde lima, naranja dorado): el texto va en tono oscuro para que se lea */
 const esClaro = hex => { const n=parseInt(hex.slice(1),16), lin=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)}; return .2126*lin(n>>16&255)+.7152*lin(n>>8&255)+.0722*lin(n&255) > .38; };
 /* Colores fijos de cada equipo, según su nombre (la organización los ha elegido) */
-const NOMBRES_FIJOS = {1:"Bob Esponja y compañía",2:"Las Orcas",3:"Los peces en el río",4:"Atómico",5:"Clarios Memesa",6:"La Rebe Tú y Yo"};
+const NOMBRES_FIJOS = {1:"Bob Esponja y compañía",2:"Las Orcas",3:"Los peces en el río",4:"Atómico",5:"Clarios Memesa",6:"La Rebe Tú y Yo",7:"Espesit@s Glu Glu"};
 const COLORES_FIJOS = [ // [nombre, color, calle de la piscina, nombre corto (móvil)]
   [/esponja/,            "#fdf403", 1, "Bob Esponja..."],     // Bob Esponja y compañía · amarillo
   [/\borcas?\b/,         "#0315fe", 2, "Las Orcas"],       // Las Orcas · azul
@@ -376,6 +376,7 @@ const COLORES_FIJOS = [ // [nombre, color, calle de la piscina, nombre corto (m�
   [/atomico/,            "#ca03fc", 4, "Atómico"],         // Atómico · morado
   [/clarios|memesa/,     "#fcb305", 5, "Clarios Memesa"],  // Clarios Memesa · naranja claro
   [/rebe/,                  "#d03039", 6, "Rebe y..."],         // La Rebe Tú y Yo · rojo
+  [/espesit/,            "#9c6644", 7, "Espesit@s..."],    // Espesit@s Glu Glu · marrón · subcalle 7
 ];
 const sinTildes = t => String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 const equipoFijo = nombre => { const n = sinTildes(nombre); return COLORES_FIJOS.find(([re])=>re.test(n)) || null; };
@@ -385,7 +386,10 @@ const calleDe = nombre => { const f = equipoFijo(nombre); return f ? f[2] : null
 /* Colores automáticos para los demás equipos (sin repetir los fijos de arriba) */
 const COLORES = ["#d6336c","#0c8599","#364fc7","#66a80f","#ae3ec9","#1098ad","#9c6644","#087f5b","#a61e4d","#495057","#5c940d","#e8590c","#862e9c","#2b8a3e"];
 const GRIS_SIN_NOMBRE = "#c9d3de";   // equipo todavía sin nombre: gris claro
-const colorDeEq = e => colorFijo(e.nombre) || (e.nombre ? colorEquipo(e.id) : GRIS_SIN_NOMBRE);
+/* Colores elegidos por la organización para las subcalles (el equipo que nade en ella) */
+const COLOR_CALLE = {7:"#9c6644"};
+const colorAuto = id => { let c = colorEquipo(id); if(Object.values(COLOR_CALLE).includes(c)) c = COLORES[((Number(id)||1)) % COLORES.length]; return c; };
+const colorDeEq = e => colorFijo(e.nombre) || COLOR_CALLE[e.calleX] || (e.nombre ? colorAuto(e.id) : GRIS_SIN_NOMBRE);
 const colorEquipo = id => COLORES[((Number(id)||1)-1) % COLORES.length];
 </script>
 <script>
@@ -926,6 +930,8 @@ function agrupar(lista){
   });
   m.forEach(e=>{ const c = calleDe(e.nombre); if(c && NOMBRES_FIJOS[c]) e.nombre = NOMBRES_FIJOS[c]; });
   const orden = e => calleDe(e.nombre) || 100+e.id;     // mismo orden de calles que en la web
+  let sig = 7; const fijas = new Set(Object.keys(NOMBRES_FIJOS).map(Number));
+  [...m.values()].filter(e=>!calleDe(e.nombre)).sort((a,b)=>a.id-b.id).forEach(e=>{ while(fijas.has(sig)) sig++; e.calleX = sig++; });   // subcalles 7 a 10
   return [...m.values()].sort((a,b)=>orden(a)-orden(b));
 }
 async function cargarEquipos(){
