@@ -30,7 +30,7 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--fondo);color:var(--texto);font:16px/1.55 var(--body);overflow-x:hidden}
+body{margin:0;background:var(--fondo);color:var(--texto);font:16px/1.55 var(--body);overflow-x:hidden;overflow-x:clip}
 img{max-width:100%;display:block}
 h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;text-wrap:balance}
 p{margin:0}
@@ -253,8 +253,8 @@ footer a{color:var(--azul);font-weight:700}
 /* Cabecera fija tipo cristal */
 .top{position:sticky;top:0;z-index:50;margin:0 -14px;padding:10px 14px;border-radius:0 0 18px 18px;transition:background-color .5s var(--ease),box-shadow .5s var(--ease),padding .5s var(--ease)}
 .top img{transition:height .5s var(--ease)}
-.top.scrolled{background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);box-shadow:0 1px 0 rgba(12,53,99,.06),0 10px 30px rgba(12,53,99,.10);padding-top:7px;padding-bottom:7px}
-.top.scrolled img{height:38px}
+.top.scrolled{background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);box-shadow:0 1px 0 rgba(12,53,99,.06),0 10px 30px rgba(12,53,99,.10);padding-top:7px;padding-bottom:7px}
+.top.scrolled img{height:42px}
 .btn.mini{min-height:38px;padding:8px 16px;font-size:.9rem;opacity:0;transform:translateY(-8px) scale(.94);pointer-events:none;transition:opacity .45s var(--ease),transform .45s var(--ease),background-color .25s}
 .top.cta .btn.mini{opacity:1;transform:none;pointer-events:auto}
 
