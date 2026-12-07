@@ -1391,6 +1391,7 @@ tr td small{display:block;font-weight:400;font-size:.74rem;color:var(--suave);ma
 .cal.solo .arr{height:100%;background-image:linear-gradient(rgba(255,255,255,.2) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.2) 1px,transparent 1px),linear-gradient(180deg,var(--tc) 0%,color-mix(in srgb,var(--tc) 70%,#fff) 55%,color-mix(in srgb,var(--tc) 45%,#7fd0ea) 100%)}
 .cal .aba{top:50%;bottom:0;border-top:3px solid #fff;background-color:#bcc8d4;background-image:linear-gradient(rgba(255,255,255,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.22) 1px,transparent 1px),linear-gradient(180deg,#b3c0cd,#cdd8e2)}
 .cal .aba{background-size:100% 26px,26px 100%,100% 100%}
+.cal .aba.con-color{background-color:var(--sc);background-image:linear-gradient(rgba(255,255,255,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.22) 1px,transparent 1px),linear-gradient(180deg,rgba(0,0,0,.08),rgba(255,255,255,.08))}
 .cal.libre .arr{background-color:#cfd9e3}
 /* corcheras entre calles: rojas y azules, con un tramo blanco de 48 px en cada extremo */
 .cal+.cal::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;z-index:6;
@@ -2010,7 +2011,7 @@ function el(tag,cls,txt){ const e=document.createElement(tag); if(cls) e.classNa
 const esClaro = hex => { const n=parseInt(hex.slice(1),16), lin=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)}; return .2126*lin(n>>16&255)+.7152*lin(n>>8&255)+.0722*lin(n&255) > .38; };
 
 /* Colores fijos de cada equipo, según su nombre (la organización los ha elegido) */
-const NOMBRES_FIJOS = {1:"Bob Esponja y compañía",2:"Las Orcas",3:"Los peces en el río",4:"Atómico",5:"Clarios Memesa",6:"La Rebe Tú y Yo"};
+const NOMBRES_FIJOS = {1:"Bob Esponja y compañía",2:"Las Orcas",3:"Los peces en el río",4:"Atómico",5:"Clarios Memesa",6:"La Rebe Tú y Yo",7:"Espesit@s Glu Glu"};
 const COLORES_FIJOS = [ // [nombre, color, calle de la piscina, nombre corto (móvil)]
   [/esponja/,            "#fdf403", 1, "Bob Esponja..."],     // Bob Esponja y compañía · amarillo
   [/\borcas?\b/,         "#0315fe", 2, "Las Orcas"],       // Las Orcas · azul
@@ -2018,6 +2019,7 @@ const COLORES_FIJOS = [ // [nombre, color, calle de la piscina, nombre corto (m�
   [/atomico/,            "#ca03fc", 4, "Atómico"],         // Atómico · morado
   [/clarios|memesa/,     "#fcb305", 5, "Clarios Memesa"],  // Clarios Memesa · naranja claro
   [/rebe/,                  "#d03039", 6, "Rebe y..."],         // La Rebe Tú y Yo · rojo
+  [/espesit/,            "#9c6644", 7, "Espesit@s..."],    // Espesit@s Glu Glu · marrón · subcalle 7
 ];
 const sinTildes = t => String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 const equipoFijo = nombre => { const n = sinTildes(nombre); return COLORES_FIJOS.find(([re])=>re.test(n)) || null; };
@@ -2028,14 +2030,18 @@ const cortoDe = nombre => { const f = equipoFijo(nombre); return f ? f[3] : Stri
 /* Colores automáticos para los demás equipos (sin repetir los fijos de arriba) */
 const COLORES = ["#d6336c","#0c8599","#364fc7","#66a80f","#ae3ec9","#1098ad","#9c6644","#087f5b","#a61e4d","#495057","#5c940d","#e8590c","#862e9c","#2b8a3e"];
 const GRIS_SIN_NOMBRE = "#c9d3de";   // equipo todavía sin nombre: gris claro
-const colorDeEq = e => colorFijo(e.nombre) || (e.nombre ? colorEquipo(e.id) : GRIS_SIN_NOMBRE);
+/* Colores elegidos por la organización para las subcalles (el equipo que nade en ella) */
+const COLOR_CALLE = {7:"#9c6644"};
+const colorAuto = id => { let c = colorEquipo(id); if(Object.values(COLOR_CALLE).includes(c)) c = COLORES[((Number(id)||1)) % COLORES.length]; return c; };
+const colorDeEq = e => colorFijo(e.nombre) || COLOR_CALLE[CALLES_EXTRA.get(e.id)] || (e.nombre ? colorAuto(e.id) : GRIS_SIN_NOMBRE);
 const colorEquipo = id => COLORES[((Number(id)||1)-1) % COLORES.length];
 
 let CALLES_EXTRA = new Map();   // id de equipo -> calle (7 a 10) para los que no tienen una fija
 const calleDeEq = e => calleDe(e.nombre) || CALLES_EXTRA.get(e.id) || null;
 function repartirCalles(eq){
   CALLES_EXTRA = new Map(); let sig = 7;
-  eq.filter(e=>!calleDe(e.nombre)).sort((a,b)=>a.id-b.id).forEach(e=>{ if(sig<=NUM_EQUIPOS) CALLES_EXTRA.set(e.id,sig++); });
+  const fijas = new Set(Object.keys(NOMBRES_FIJOS).map(Number)), libre = ()=>{ while(fijas.has(sig)) sig++; return sig; };   // salta las subcalles con equipo fijo (la 7)
+  eq.filter(e=>!calleDe(e.nombre)).sort((a,b)=>a.id-b.id).forEach(e=>{ if(libre()<=NUM_EQUIPOS) CALLES_EXTRA.set(e.id,sig++); });
 }
 
 function pintar(){
@@ -2352,7 +2358,9 @@ function pintarPiscina(eq){
     const arr = el("div","arr"); arr.appendChild(rotulo("CALLE",c,true));
     cal.append(arr, trampolin(c));
     // mitad de abajo: la subcalle, en gris
-    if(sub){ const aba = el("div","aba"); aba.appendChild(rotulo("SUBCALLE",sub,false)); cal.appendChild(aba); }
+    if(sub){ const aba = el("div","aba"), xs = porSlot.get(sub), cs = xs && (colorFijo(xs.nombre) || COLOR_CALLE[sub]);
+      if(cs){ aba.classList.add("con-color"); aba.style.setProperty("--sc", cs); }
+      aba.appendChild(rotulo("SUBCALLE",sub,false)); cal.appendChild(aba); }
     cal.append(el("i","raya ra"), el("i","raya rb"));
     lanes.appendChild(cal);
   }
@@ -2383,7 +2391,7 @@ function pintarPiscina(eq){
   c1.appendChild(el("h3",null,"Calles"));
   for(let c=1;c<=NUM_CALLES;c++){ const x = porSlot.get(c); c1.appendChild(fila(x?colorDeEq(x):"#cfd9e3",String(c),x)); }
   c2.appendChild(el("h3",null,"Subcalles"));
-  [7,8,9,10].forEach(n=>c2.appendChild(fila("#b9c7d6",String(n),porSlot.get(n))));
+  [7,8,9,10].forEach(n=>{ const x = porSlot.get(n); c2.appendChild(fila((x && (colorFijo(x.nombre) || COLOR_CALLE[n])) || "#b9c7d6",String(n),x)); });
   ley.append(c1,c2);
 
   let nadando = 0; eq.forEach(x=>{ if(calleDeEq(x)) nadando += x.miembros.length; });
