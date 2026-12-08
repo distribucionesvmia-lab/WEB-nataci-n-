@@ -1551,6 +1551,10 @@ main,footer{overflow-wrap:anywhere}
 .ley-col,.ley-f,.ley-t{min-width:0}
 .pi-leyenda{grid-template-columns:repeat(2,minmax(0,1fr))}
 .ley-t b{overflow-wrap:anywhere}
+/* Logo del organizador (Club Triatlón Bomberos), más grande */
+.apoyos .logos .logo.org{flex:0 0 auto!important;width:min(100%,260px)!important;max-width:none;padding:16px}
+.apoyos .logo.org img{height:230px!important;max-width:100%}
+@media (max-width:520px){.apoyos .logos .logo.org{width:min(100%,220px)!important}.apoyos .logo.org img{height:190px!important}}
 /* ===== Cabecera SIEMPRE fija arriba (también en iPhone/Safari): fixed en vez de sticky ===== */
 .top{position:fixed!important;top:0;left:0;right:0;margin:0!important;z-index:60;border-radius:0!important;
   padding-left:max(14px,calc((100% - 980px)/2 + 14px))!important;padding-right:max(14px,calc((100% - 980px)/2 + 14px))!important}
