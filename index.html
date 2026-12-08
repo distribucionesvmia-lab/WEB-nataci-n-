@@ -1558,6 +1558,10 @@ main,footer{overflow-wrap:anywhere}
 /* Colaboradores que aportan dinero: tarjeta con borde naranja (los que aportan productos, borde normal) */
 .apoyos .logo.dinero:not(.org){border:2px solid var(--llama);box-shadow:0 0 0 3px rgba(236,98,25,.12),0 6px 16px rgba(236,98,25,.12);background:#fff}
 @media (hover:hover){.apoyos .logo.dinero:not(.org):hover{border-color:#d4520f;box-shadow:0 0 0 4px rgba(236,98,25,.16),0 10px 24px rgba(236,98,25,.18)}}
+.ap-ley{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px 14px;margin:-4px 0 12px;font:600 .8rem var(--body);color:var(--suave)}
+.ap-ley i{display:inline-block;width:16px;height:12px;border-radius:4px;margin-right:-6px;vertical-align:middle;background:#fff}
+.ap-ley i.d{border:2px solid var(--llama);box-shadow:0 0 0 2px rgba(236,98,25,.14)}
+.ap-ley i.e{border:1px solid var(--linea)}
 /* ===== Cabecera SIEMPRE fija arriba (también en iPhone/Safari): fixed en vez de sticky ===== */
 .top{position:fixed!important;top:0;left:0;right:0;margin:0!important;z-index:60;border-radius:0!important;
   padding-left:max(14px,calc((100% - 980px)/2 + 14px))!important;padding-right:max(14px,calc((100% - 980px)/2 + 14px))!important}
@@ -1647,13 +1651,13 @@ main,footer{overflow-wrap:anywhere}
         <div class="logo patro"><img src="img/clarios.jpg" alt="Clarios" loading="lazy" decoding="async"></div>
       </div>
       <h2 class="ap2">Colaboradores</h2>
+      <p class="ap-ley"><i class="d"></i>Aportan dinero <i class="e"></i>Aportan productos</p>
       <div class="logos">
         <div class="logo dinero"><img src="img/churreria-versalles.jpg" alt="Churrería Los Jardines de Versalles" loading="lazy"></div>
         <div class="logo dinero"><img src="img/garaje-maito.jpg" alt="Garaje Maito, venta y reparación de bicicletas, Medina del Campo" loading="lazy"></div>
         <div class="logo dinero"><img src="img/bar-cazadores.jpg" alt="Bar Los Cazadores (Águila Real), Ronda de Gracia 13, Medina del Campo" loading="lazy"></div>
         <div class="logo dinero"><img src="img/verite.jpg" alt="Verite Abogados" loading="lazy"></div>
         <div class="logo dinero"><img src="img/body-kan.jpg" alt="Gimnasio Body Kan" loading="lazy"></div>
-        <div class="logo dinero"><img src="img/laura-de-castro.jpg" alt="Laura de Castro, dietética y nutrición, Medina del Campo" loading="lazy"></div>
         <div class="logo dinero"><img src="img/castano.jpg" alt="Neumáticos y Mecánica Castaño, Calle Cañada de Rueda 8, Medina del Campo" loading="lazy"></div>
         <i class="logos-sep" aria-hidden="true"></i>
         <div class="logo especie"><img src="img/valentin.jpg?v=3" alt="Distribuciones Valentín, Medina del Campo" loading="lazy" decoding="async"></div>
@@ -1661,6 +1665,7 @@ main,footer{overflow-wrap:anywhere}
         <div class="logo especie"><img src="img/frutas-amigo.jpg" alt="Frutas Amigo, Medina del Campo" loading="lazy"></div>
         <div class="logo especie"><img src="img/tattoo-ganso.jpg" alt="Tattoo Ganso, estudio de tatuajes, Medina del Campo" loading="lazy"></div>
         <div class="logo especie"><img src="img/marques-riscal.jpg" alt="Herederos del Marqués de Riscal" loading="lazy"></div>
+        <div class="logo especie"><img src="img/laura-de-castro.jpg" alt="Laura de Castro, dietética y nutrición, Medina del Campo" loading="lazy"></div>
       </div>
       <p class="instituciones">Ayuntamiento de Medina del Campo · Piscina municipal · Asociación de Diabetes Valladolid · Voluntarios y familias</p>
     </section>
