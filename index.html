@@ -1555,6 +1555,9 @@ main,footer{overflow-wrap:anywhere}
 .apoyos .logos .logo.org{flex:0 0 auto!important;width:min(100%,260px)!important;max-width:none;padding:16px}
 .apoyos .logo.org img{height:230px!important;max-width:100%}
 @media (max-width:520px){.apoyos .logos .logo.org{width:min(100%,220px)!important}.apoyos .logo.org img{height:190px!important}}
+/* Colaboradores que aportan dinero: tarjeta con borde naranja (los que aportan productos, borde normal) */
+.apoyos .logo.dinero:not(.org){border:2px solid var(--llama);box-shadow:0 0 0 3px rgba(236,98,25,.12),0 6px 16px rgba(236,98,25,.12);background:#fff}
+@media (hover:hover){.apoyos .logo.dinero:not(.org):hover{border-color:#d4520f;box-shadow:0 0 0 4px rgba(236,98,25,.16),0 10px 24px rgba(236,98,25,.18)}}
 /* ===== Cabecera SIEMPRE fija arriba (también en iPhone/Safari): fixed en vez de sticky ===== */
 .top{position:fixed!important;top:0;left:0;right:0;margin:0!important;z-index:60;border-radius:0!important;
   padding-left:max(14px,calc((100% - 980px)/2 + 14px))!important;padding-right:max(14px,calc((100% - 980px)/2 + 14px))!important}
