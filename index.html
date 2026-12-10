@@ -2858,7 +2858,7 @@ const movil = matchMedia("(max-width:520px)");
 function ajustar(){
   const v = window.visualViewport;
   if(panel.hidden || !movil.matches || !v){ panel.classList.remove("vv","tec"); panel.style.removeProperty("--vvt"); panel.style.removeProperty("--vvh"); return; }
-  const tec = (window.innerHeight - v.height) > 120;          // teclado abierto
+  const tec = document.activeElement === inp || (window.innerHeight - v.height) > 120;   // teclado abierto (o a punto)
   const h = tec ? v.height : Math.min(v.height*0.88, v.height - 40);
   panel.style.setProperty("--vvt", Math.round(v.offsetTop + v.height - h) + "px");
   panel.style.setProperty("--vvh", Math.round(h) + "px");
@@ -2868,7 +2868,9 @@ function ajustar(){
 }
 if(window.visualViewport){ visualViewport.addEventListener("resize", ajustar); visualViewport.addEventListener("scroll", ajustar); }
 addEventListener("resize", ajustar); addEventListener("orientationchange", ajustar);
-inp.addEventListener("focus", ()=>{ setTimeout(ajustar,60); setTimeout(ajustar,300); setTimeout(()=>{ if(movil.matches) window.scrollTo(0, window.scrollY); },320); });
+let vigila = 0;   // iOS avisa del teclado a destiempo: mientras el campo tiene el foco, reajustamos cada 150 ms
+inp.addEventListener("focus", ()=>{ ajustar(); clearInterval(vigila); vigila = setInterval(ajustar, 150); setTimeout(()=>{ if(movil.matches) window.scrollTo(0, window.scrollY); },350); });
+inp.addEventListener("blur", ()=>{ clearInterval(vigila); setTimeout(ajustar, 50); setTimeout(ajustar, 400); });
 async function abrir(){
   panel.hidden = false; btn.classList.add("abierto"); btn.setAttribute("aria-expanded","true");
   if(movil.matches) document.documentElement.classList.add("neo-bloq");
