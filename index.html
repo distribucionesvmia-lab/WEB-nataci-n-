@@ -2047,8 +2047,9 @@ const cortoDe = nombre => { const f = equipoFijo(nombre); return f ? f[3] : Stri
 const COLORES = ["#d6336c","#0c8599","#364fc7","#66a80f","#ae3ec9","#1098ad","#9c6644","#087f5b","#a61e4d","#495057","#5c940d","#e8590c","#862e9c","#2b8a3e"];
 const GRIS_SIN_NOMBRE = "#c9d3de";   // equipo todavía sin nombre: gris claro
 /* Colores elegidos por la organización para las subcalles (el equipo que nade en ella) */
-const COLOR_CALLE = {7:"#9c6644"};
-const colorAuto = id => { let c = colorEquipo(id); if(Object.values(COLOR_CALLE).includes(c)) c = COLORES[((Number(id)||1)) % COLORES.length]; return c; };
+const COLOR_NUEVO = "#ff4fa8";   // rosa: color de todo equipo nuevo (los 7 fijos conservan el suyo)
+const COLOR_CALLE = {7:"#9c6644",8:COLOR_NUEVO,9:COLOR_NUEVO,10:COLOR_NUEVO};
+const colorAuto = id => COLOR_NUEVO;
 const colorDeEq = e => colorFijo(e.nombre) || COLOR_CALLE[CALLES_EXTRA.get(e.id)] || (e.nombre ? colorAuto(e.id) : GRIS_SIN_NOMBRE);
 const colorEquipo = id => COLORES[((Number(id)||1)-1) % COLORES.length];
 
