@@ -388,7 +388,7 @@ const COLORES = ["#d6336c","#0c8599","#364fc7","#66a80f","#ae3ec9","#1098ad","#9
 const GRIS_SIN_NOMBRE = "#c9d3de";   // equipo todavía sin nombre: gris claro
 /* Colores elegidos por la organización para las subcalles (el equipo que nade en ella) */
 const COLOR_NUEVO = "#ff4fa8";   // rosa: equipo 8 y color por defecto de un equipo nuevo
-const COLOR_CALLE = {7:"#9c6644",8:COLOR_NUEVO,9:"#0b6623",10:"#b57edc"};   // subcalle 8 rosa · 9 verde oscuro · 10 lila
+const COLOR_CALLE = {7:"#9c6644",8:COLOR_NUEVO,9:"#0b6623",10:"#01ffff"};   // subcalle 8 rosa · 9 verde oscuro · 10 cian
 const colorAuto = id => COLOR_NUEVO;
 const colorDeEq = e => colorFijo(e.nombre) || COLOR_CALLE[e.calleX] || (e.nombre ? colorAuto(e.id) : GRIS_SIN_NOMBRE);
 const colorEquipo = id => COLORES[((Number(id)||1)-1) % COLORES.length];
