@@ -2527,26 +2527,26 @@ cargar();
 
 <!-- ===== Neo: asistente de la jornada (responde con los datos de esta web, al momento) ===== -->
 <style>
-.neo-btn{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:80;display:flex;align-items:center;gap:10px;padding:7px 16px 7px 7px;border:0;border-radius:99px;cursor:pointer;
+.neo-btn{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:80;display:flex;align-items:center;gap:10px;padding:6px 18px 6px 6px;border:0;border-radius:99px;cursor:pointer;
   background:linear-gradient(135deg,#0c3563,#1a5fa6);color:#fff;font:800 1rem var(--body);box-shadow:0 10px 28px rgba(8,38,70,.35),0 0 0 3px rgba(255,255,255,.9);transition:transform .25s ease,box-shadow .25s ease,opacity .25s ease}
 .neo-btn:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(8,38,70,.4),0 0 0 3px #fff}
 .neo-btn small{display:block;font:600 .7rem/1.1 var(--body);opacity:.85}
 .neo-btn b{display:block;font:800 1.05rem/1 var(--display);letter-spacing:.06em;text-transform:uppercase}
 .neo-btn .neo-txt{text-align:left;line-height:1.1}
 .neo-btn.abierto{opacity:0;pointer-events:none;transform:scale(.9)}
-.neo-ava{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;position:relative;
-  background:radial-gradient(circle at 30% 28%,#ffd0ad,#ec6219 45%,#b33d07 100%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
-.neo-ava svg{width:62%;height:62%}
+.neo-ava{flex:none;width:52px;height:52px;overflow:visible;border-radius:50%;display:grid;place-items:center;position:relative;
+  background:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.85)}
+.neo-ava img{width:100%;height:100%;border-radius:50%;display:block;object-fit:cover}
 .neo-ava::after{content:"";position:absolute;right:0;bottom:1px;width:11px;height:11px;border-radius:50%;background:#2fd27a;box-shadow:0 0 0 2px #0c3563}
 .neo-btn .neo-ava::before{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid rgba(236,98,25,.7);animation:neo-pulso 2.4s ease-out infinite}
 @keyframes neo-pulso{0%{transform:scale(.9);opacity:.9}100%{transform:scale(1.35);opacity:0}}
 
-.neo-panel{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:90;width:min(400px,calc(100vw - 32px));height:min(620px,calc(100dvh - 100px));
+.neo-panel{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:90;width:min(400px,calc(100vw - 32px));height:min(620px,calc(100dvh - 100px));
   display:flex;flex-direction:column;background:#f4f8fc;border-radius:22px;overflow:hidden;box-shadow:0 24px 70px rgba(8,38,70,.38),0 0 0 1px rgba(12,53,99,.08);
-  transform-origin:100% 100%;transition:transform .32s cubic-bezier(.2,.9,.25,1),opacity .25s ease}
+  transform-origin:0 100%;transition:transform .32s cubic-bezier(.2,.9,.25,1),opacity .25s ease}
 .neo-panel[hidden]{display:flex!important;opacity:0;transform:translateY(16px) scale(.94);pointer-events:none;visibility:hidden}
 .neo-cab{display:flex;align-items:center;gap:12px;padding:14px 14px 14px 16px;background:linear-gradient(135deg,#0c3563,#1a5fa6);color:#fff}
-.neo-cab .neo-ava{width:44px;height:44px}
+.neo-cab .neo-ava{width:48px;height:48px}
 .neo-cab div{flex:1;min-width:0}
 .neo-cab b{display:block;font:800 1.25rem/1 var(--display);letter-spacing:.06em;text-transform:uppercase}
 .neo-cab small{display:block;font:500 .74rem/1.3 var(--body);opacity:.85;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -2583,18 +2583,18 @@ cargar();
 .neo-pie{flex:none;padding:0 14px 10px;font:500 .68rem/1.35 var(--body);color:#7a8ca0;text-align:center}
 @media (max-width:520px){
   .neo-panel{right:0;left:0;bottom:0;width:100%;height:min(88dvh,calc(100dvh - 40px));border-radius:22px 22px 0 0}
-  .neo-btn{right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));padding:6px 14px 6px 6px}
+  .neo-btn{left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));padding:6px 14px 6px 6px}
   .neo-btn small{display:none}
 }
 @media (prefers-reduced-motion:reduce){.neo-btn .neo-ava::before,.neo-m,.neo-m.bot>*,.neo-esc i{animation:none!important}.neo-panel,.neo-btn{transition:none}}
 </style>
 <button class="neo-btn" id="neo-btn" type="button" aria-haspopup="dialog" aria-controls="neo-panel">
-  <span class="neo-ava" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v2M12 19v2M5 12H3M21 12h-2"/><path d="M12 7l1.4 3.6L17 12l-3.6 1.4L12 17l-1.4-3.6L7 12l3.6-1.4z" fill="#fff"/></svg></span>
+  <span class="neo-ava" aria-hidden="true"><img src="img/neo.png?v=1" alt="" width="256" height="256"></span>
   <span class="neo-txt"><b>Neo</b><small>Pregúntame lo que quieras</small></span>
 </button>
 <section class="neo-panel" id="neo-panel" role="dialog" aria-modal="false" aria-labelledby="neo-t" hidden>
   <header class="neo-cab">
-    <span class="neo-ava" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v2M12 19v2M5 12H3M21 12h-2"/><path d="M12 7l1.4 3.6L17 12l-3.6 1.4L12 17l-1.4-3.6L7 12l3.6-1.4z" fill="#fff"/></svg></span>
+    <span class="neo-ava" aria-hidden="true"><img src="img/neo.png?v=1" alt="" width="256" height="256"></span>
     <div><b id="neo-t">Neo</b><small id="neo-estado">Asistente de Cien por Cien Solidarios · datos al momento</small></div>
     <button class="neo-x" id="neo-x" type="button" aria-label="Cerrar el chat">×</button>
   </header>
