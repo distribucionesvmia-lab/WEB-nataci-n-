@@ -2585,6 +2585,16 @@ cargar();
   .neo-panel{right:0;left:0;bottom:0;width:100%;height:min(88dvh,calc(100dvh - 40px));border-radius:22px 22px 0 0}
   .neo-btn{left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));padding:6px 14px 6px 6px}
   .neo-btn small{display:none}
+  /* con el teclado abierto: el chat sigue a la parte VISIBLE de la pantalla (lo coloca el script) */
+  .neo-panel.vv{top:var(--vvt,auto);bottom:auto;height:var(--vvh,auto);max-height:none}
+  .neo-panel.tec{border-radius:0}
+  .neo-panel.tec .neo-pie{display:none}
+  .neo-panel.tec .neo-cab{padding:8px 10px 8px 14px}
+  .neo-panel.tec .neo-cab .neo-ava{width:36px;height:36px}
+  .neo-panel.tec .neo-cab small{display:none}
+  .neo-panel.tec .neo-form{padding:6px 10px 8px}
+  .neo-panel.tec .neo-sug{padding:6px 12px 2px}
+  html.neo-bloq,html.neo-bloq body{overflow:hidden;overscroll-behavior:none}
 }
 @media (prefers-reduced-motion:reduce){.neo-btn .neo-ava::before,.neo-m,.neo-m.bot>*,.neo-esc i{animation:none!important}.neo-panel,.neo-btn{transition:none}}
 </style>
@@ -2844,13 +2854,30 @@ async function enviar(texto){
   setTimeout(()=>{ esc.remove(); const m = burbuja("bot", r.h); acciones(m, r.a); pintarSug(r.s); log.scrollTop = Math.max(0, m.offsetTop - 70); ocupado = false; }, espera);
 }
 let saludado = false;
+const movil = matchMedia("(max-width:520px)");
+function ajustar(){
+  const v = window.visualViewport;
+  if(panel.hidden || !movil.matches || !v){ panel.classList.remove("vv","tec"); panel.style.removeProperty("--vvt"); panel.style.removeProperty("--vvh"); return; }
+  const tec = (window.innerHeight - v.height) > 120;          // teclado abierto
+  const h = tec ? v.height : Math.min(v.height*0.88, v.height - 40);
+  panel.style.setProperty("--vvt", Math.round(v.offsetTop + v.height - h) + "px");
+  panel.style.setProperty("--vvh", Math.round(h) + "px");
+  const cambio = panel.classList.contains("tec") !== tec;
+  panel.classList.add("vv"); panel.classList.toggle("tec", tec);
+  if(cambio) requestAnimationFrame(()=>{ log.scrollTop = log.scrollHeight; });
+}
+if(window.visualViewport){ visualViewport.addEventListener("resize", ajustar); visualViewport.addEventListener("scroll", ajustar); }
+addEventListener("resize", ajustar); addEventListener("orientationchange", ajustar);
+inp.addEventListener("focus", ()=>{ setTimeout(ajustar,60); setTimeout(ajustar,300); setTimeout(()=>{ if(movil.matches) window.scrollTo(0, window.scrollY); },320); });
 async function abrir(){
   panel.hidden = false; btn.classList.add("abierto"); btn.setAttribute("aria-expanded","true");
-  setTimeout(()=>inp.focus({preventScroll:true}), 250);
+  if(movil.matches) document.documentElement.classList.add("neo-bloq");
+  ajustar();
+  if(!movil.matches) setTimeout(()=>inp.focus({preventScroll:true}), 250);   // en móvil no abrimos el teclado solos: así se ven las respuestas
   if(!saludado){ saludado = true; await refrescar(true); const r = R.saludo(); const m = burbuja("bot", r.h); pintarSug(); }
   else refrescar(false);
 }
-function cerrar(){ panel.hidden = true; btn.classList.remove("abierto"); btn.setAttribute("aria-expanded","false"); btn.focus({preventScroll:true}); }
+function cerrar(){ panel.hidden = true; document.documentElement.classList.remove("neo-bloq"); inp.blur(); ajustar(); btn.classList.remove("abierto"); btn.setAttribute("aria-expanded","false"); btn.focus({preventScroll:true}); }
 btn.onclick = abrir; $n("neo-x").onclick = cerrar;
 document.addEventListener("keydown", e=>{ if(e.key==="Escape" && !panel.hidden) cerrar(); });
 $n("neo-form").onsubmit = e=>{ e.preventDefault(); enviar(inp.value); };
