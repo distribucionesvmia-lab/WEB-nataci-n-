@@ -2680,6 +2680,7 @@ function cuentas(){
 const R = {};   // cada intención devuelve {h: html, a: acciones, s: sugerencias}
 const ir = (txt,href) => ({txt,href});
 R.saludo = () => { const d = D(); return {h:`<p>¡Hola! Soy <b>Neo</b>, el asistente de <b>Cien por Cien Solidarios</b> 👋</p><p>Ahora mismo hay <b>${d.ins.length} ${plural(d.ins.length,"persona inscrita","personas inscritas")}</b> de ${d.plazas} y ${d.cerrado?"las inscripciones están <b>cerradas</b>":"quedan <b>"+d.quedan+" plazas</b>"}. Pregúntame lo que quieras: equipos libres, horarios, cómo apuntarte, quién está inscrito…</p>`}; };
+R.creador = () => ({h:`<p>Me ha creado <b>Pablo Martín Castañeda</b> 💙</p><p>Soy Neo, el asistente de <b>Cien por Cien Solidarios</b>.</p>`});
 R.quien = () => ({h:`<p>Soy <b>Neo</b>, el asistente de esta web. Leo al momento la lista de inscritos y toda la información de la jornada para responderte.</p><p>No veo ni guardo emails ni teléfonos: solo lo que ya es público en la web (nombre de pila e inicial).</p>`});
 R.fecha = () => { const f = diasHasta(); return {h:`<p>La jornada es el <b>domingo 20 de diciembre de 2026</b> a las <b>10:00 h</b>, en la piscina cubierta municipal de Medina del Campo.</p>${f?`<p>Faltan <b>${f}</b>.</p>`:""}`, s:["¿Dónde es?","¿Cuánto cuesta?"]}; };
 R.lugar = () => { const l = linkLlegar(); return {h:`<p>Nadamos en la <b>piscina cubierta municipal de Medina del Campo</b> (piscina de 25 m). Domingo 20 de diciembre, 10:00 h.</p>`, a:[l?ir("Cómo llegar",l):null, ir("Ver el mapa","#mapa")].filter(Boolean), s:["¿A qué hora empieza?","¿Qué incluye?"]}; };
@@ -2755,6 +2756,7 @@ R.persona = (hits) => { const d = D(), grupos = new Map();
 /* ---------- entender la pregunta ---------- */
 const INT = [
   ["gracias",  /\b(gracias|genial|perfecto|vale gracias|muchas gracias|ok gracias)\b/],
+  ["creador",  /\b(quien te (ha |has )?(hizo|hecho|creo|creado|programo|programado|desarrollo|desarrollado|diseno|disenado|monto|invento|fabrico)\b|quien (esta )?detras|tu (creador|autor|dueno|programador|desarrollador)|quien es tu (creador|autor|dueno|padre|programador)|(creador|autor|programador|desarrollador) de (neo|la web|esta web|la pagina|esta pagina)|quien (ha |a )?(hecho|creado|programado|desarrollado|disenado) (neo|la web|esta web|la pagina|esta pagina|el chat))/],
   ["quien",    /\b(quien eres|que eres|eres una ia|eres un bot|como te llamas|neo)\b/],
   ["saludo",   /^(hola|buenas|hey|ey|buenos dias|buenas tardes|buenas noches|que tal)\b/],
   ["libres",   /\b(libre|libres|sitio|hueco|huecos|disponible|disponibles|quedan .*equipo|equipos? con (sitio|plaza)|que equipos|cuantos equipos|equipos hay|plazas? en (los|algun|el) equipo|admiten)\b/],
