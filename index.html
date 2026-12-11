@@ -1677,7 +1677,7 @@ main,footer{overflow-wrap:anywhere}
     <section class="card video-card" aria-labelledby="vd">
       <div class="vd-txt">
         <h2 class="titulo deporte" id="vd">Mira el vídeo</h2>
-        <p>En 30 segundos: qué es <b>Cien por Cien Solidarios</b>, quién lo apoya y cómo te puedes apuntar.</p>
+        <p>En menos de un minuto: qué es <b>Cien por Cien Solidarios</b>, quién lo apoya y cómo te puedes apuntar.</p>
         <a class="btn" href="#inscripcion">Quiero inscribirme</a>
       </div>
       <div class="vd-marco">
@@ -2597,6 +2597,10 @@ cargar();
   .neo-panel.tec .neo-sug{padding:6px 12px 2px}
   html.neo-bloq,html.neo-bloq body{overflow:hidden;overscroll-behavior:none}
 }
+.neo-flash{animation:neo-flash 2s ease}
+@keyframes neo-flash{0%,60%{box-shadow:0 0 0 4px rgba(236,98,25,.75);border-radius:10px}100%{box-shadow:0 0 0 4px rgba(236,98,25,0)}}
+.neo-m blockquote{margin:6px 0 0;padding:6px 10px;border-left:3px solid #ec6219;background:#fff7f1;border-radius:0 8px 8px 0;font-size:.88rem}
+.neo-m blockquote small{display:block;color:#7a8ca0;font:700 .68rem var(--body);letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
 @media (prefers-reduced-motion:reduce){.neo-btn .neo-ava::before,.neo-m,.neo-m.bot>*,.neo-esc i{animation:none!important}.neo-panel,.neo-btn{transition:none}}
 </style>
 <button class="neo-btn" id="neo-btn" type="button" aria-haspopup="dialog" aria-controls="neo-panel">
@@ -2729,9 +2733,10 @@ R.apoyos = () => { const g = grupoLogos(); const L = a => (a&&a.length)?a.map(es
   return {h:`<ul><li><b>Organiza:</b> ${L(g.organiza)}</li><li><b>Con el apoyo de:</b> ${L(g.apoyo)}</li><li><b>Patrocinadores:</b> ${L(g.patro)}</li><li><b>Colaboradores con aportación económica:</b> ${L(g.colabDinero)}</li><li><b>Colaboradores con aportación en especie:</b> ${L(g.colabEspecie)}</li></ul><p>¡Gracias a todos!</p>`}; };
 R.contacto = () => { const m = correo(); return {h:`<p>Para cualquier duda puedes escribir a la organización${m?`: <a href="mailto:${escN(m)}">${escN(m)}</a>`:"."}</p>`}; };
 R.privacidad = () => ({h:`<p>En la web solo se publica tu <b>nombre de pila y la inicial de tu primer apellido</b>. El <b>email y el teléfono nunca se publican</b>: solo los ve la organización para gestionar la jornada.</p><p>Aparecer en fotos o vídeos es <b>opcional</b>: lo marcas (o no) al inscribirte.</p>`, a:[ir("Protección de datos","#privacidad")]});
-R.video = () => ({h:`<p>Tienes un vídeo de 30 segundos que explica qué es Cien por Cien Solidarios, quién lo apoya y cómo apuntarte.</p>`, a:[ir("Ver el vídeo",".video-card")]});
+R.video = () => ({h:`<p>Tienes un vídeo de menos de un minuto que explica qué es Cien por Cien Solidarios, quién lo apoya y cómo apuntarte.</p>`, a:[ir("Ver el vídeo",".video-card")]});
 R.gracias = () => ({h:`<p>¡A ti! 💙 Si tienes cualquier otra duda, aquí estoy. ¡Nos vemos en el agua!</p>`});
-R.noSe = () => { const m = correo(); return {h:`<p>Mmm, eso no lo sé seguro 🤔. Puedo ayudarte con: fechas y lugar, precio, cómo apuntarte, equipos con sitio, inscritos, calles, cuentas, patrocinadores…</p>${m?`<p>Si es otra cosa, escribe a <a href="mailto:${escN(m)}">${escN(m)}</a>.</p>`:""}`, s:["¿Qué equipos tienen sitio?","¿Cuántos inscritos hay?","¿Cómo me apunto?"]}; };
+R.sinNombre = () => ({h:`<p>No encuentro ese nombre en la lista de inscritos ahora mismo.</p><p>Ten en cuenta que en la web solo aparece el <b>nombre de pila y la inicial</b> del apellido. Si se apuntó hace un momento, prueba otra vez en unos segundos.</p>`, s:["¿Cuántos inscritos hay?","¿Quién busca equipo?"]});
+R.noSe = () => { const m = correo(); return {h:`<p>Mmm, eso no lo encuentro en la web 🤔. Puedo ayudarte con: fechas y lugar, precio, cómo apuntarte, equipos con sitio, inscritos, calles, cuentas, patrocinadores…</p>${m?`<p>Si es otra cosa, escribe a <a href="mailto:${escN(m)}">${escN(m)}</a>.</p>`:""}`, s:["¿Qué equipos tienen sitio?","¿Cuántos inscritos hay?","¿Cómo me apunto?"]}; };
 
 /* Equipos y personas concretas */
 function buscaEquipo(q){
@@ -2777,7 +2782,7 @@ const INT = [
   ["baja",     /\b(baja|darme de baja|borrar|cancelar|anular|no puedo ir|salir del equipo|salirme|cambiar de equipo|cambiarme|me equivoque)\b/],
   ["precio",   /\b(precio|cuesta|cuanto vale|cuanto es|pagar|pago|paga|euros|bizum|tarjeta|efectivo|gratis)\b/],
   ["formato", /\b(km|kilometros|largos|metros|distancia)\b/],
-  ["calles",   /\b(calle|calles|subcalle|carril|carriles)\b/],
+  ["calles",   /\b(calle|calles|subcalle|subcalles|carril|carriles)\b/],
   ["plazas",   /\b(cuantos|cuantas|inscritos|inscritas|apuntados|apuntadas|plazas|aforo|lista de espera|cuanta gente|participantes|hay gente)\b/],
   ["plazo",    /\b(plazo|hasta cuando|fecha limite|ultimo dia|cierre|se cierra|cierran)\b/],
   ["inscribir",/\b(inscrib|inscripcion|apunto|apuntar|apuntarme|registr|participar|como me)\w*/],
@@ -2793,22 +2798,128 @@ const INT = [
   ["privacidad",/\b(datos|privacidad|fotos|publica|publicar|mi nombre|telefono|rgpd)\b/],
   ["video",    /\b(video|videos)\b/]
 ];
+
+/* ---------- Búsqueda en TODO el texto de la web (para cualquier pregunta que no tenga respuesta preparada) ---------- */
+const STOP = new Set("de la el los las un una unos unas y o u e que en es por para con sin se su sus al del lo le les como mas muy hay me mi mis te tu tus yo nos si no ni ya pero sobre entre cual cuales cuando donde quien quienes cuanto cuanta cuantos cuantas que quiero quiere puedo puede pueden saber decir dime dimelo oye hola neo web pagina esta este esto eso esa ese son ser estan estoy esta va van voy hacer hace tiene tienen tengo teneis hay habra sera seran podria podeis algo alguna algun todo toda todos todas dado da dan dar puesto pone ponen aportado ha han he hemos hizo hecho cuesta cuestan costo coste dicen dice pasa pasan pago pagado pagaron incluido incluida incluidos iva importe estimado estimada total".split(" "));
+const stem = w => w.length>5 ? w.slice(0,5) : (w.length===5 && /s$/.test(w) ? w.slice(0,4) : w);
+const SIN = {premio:"sorteo",premios:"sorteo",regalos:"bolsa",regalo:"bolsa",camiseta:"gorro",hora:"horas"};
+const toks = t => norm(t).split(" ").map(w=>SIN[w]||w).filter(w=>w && !STOP.has(w) && (w.length>1 || /\d/.test(w))).map(stem);
+let CHUNKS = null;
+function chunkTxt(el){   // texto del elemento con un espacio entre bloques (para que «4» y «Sorteos» no se peguen)
+  const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), p = []; let n;
+  while((n = w.nextNode())){ const t = n.nodeValue.replace(/\s+/g," ").trim(); if(t) p.push(t); }
+  return p.join(" ").replace(/\s+([.,;:!?)])/g,"$1");
+}
+function construirIndice(){
+  const out = [], vistos = new Set();
+  const add = (el, texto, sec, tag, nom, fila) => {
+    texto = texto.replace(/\s+/g," ").trim(); if(texto.length<12 || vistos.has(texto)) return; vistos.add(texto);
+    const t = toks(texto + " " + (sec||"") + " " + (tag||"")); if(!t.length) return;
+    out.push({el, texto, sec: sec||"", tag: tag||"", nom: nom||"", fila: !!fila, t:new Set(t), n:t.length});
+  };
+  const raices = [...document.querySelectorAll("main > section, footer")].filter(x=>!x.matches(".piscina-card,.neo-panel"));
+  raices.forEach(root=>{
+    const h = root.tagName==="FOOTER" ? null : root.querySelector("h2,summary"); const sec = h ? chunkTxt(h).replace(/\s*\d[\d.,]*\s*€$/,"") : "";
+    // logos de patrocinadores y colaboradores (solo tienen la imagen: usamos su texto alternativo)
+    root.querySelectorAll(".logo img[alt]").forEach(im=>{
+      const c = im.closest(".logo").classList; const tipo = c.contains("org")?"Organiza":c.contains("inst")?"Con el apoyo de":c.contains("dinero")?"Colaborador (aportación económica)":c.contains("especie")?"Colaborador (aportación en especie)":"Patrocinador";
+      add(im.closest(".logo"), im.alt + " — " + tipo, "Apoyos y colaboradores", tipo, im.alt);
+    });
+    const marcados = [];
+    root.querySelectorAll("p,li,tr,figcaption,summary,.calle,.mc-txt,dd,.dato,.hero-dato,.fecha").forEach(el=>{
+      if(el.closest(".neo-panel,dialog,form,script,.lista-inscritos,#lista,.logos")) return;
+      if(marcados.some(m=>m.contains(el))) return;
+      let tx = el.tagName==="TR" ? [...el.children].map(chunkTxt).filter(Boolean).join(" · ") : chunkTxt(el);
+      if(el.tagName==="SUMMARY") return;                 // el título se añade como sección
+      marcados.push(el);
+      // sección más cercana: último h2/h3/summary anterior dentro de su raíz
+      let sc = sec, d = el.closest("details"); if(d && d.querySelector("summary")) sc = chunkTxt(d.querySelector("summary")).replace(/\s*\d[\d.,]*\s*€$/,"");
+      add(el, tx, sc, "", "", el.tagName==="TR");
+    });
+  });
+  return out;
+}
+function recortar(t, max){ if(t.length<=max) return t; const c = t.slice(0,max); const i = Math.max(c.lastIndexOf(". "), c.lastIndexOf("; ")); return (i>max*0.5 ? c.slice(0,i+1) : c.replace(/\s+\S*$/,"")+"…"); }
+let ENT = null;   // palabras que identifican a una entidad concreta de la web (empresas y organizaciones), p. ej. «castaño», «redexis», «riscal»
+function mencionaEntidad(q){
+  if(!CHUNKS) CHUNKS = construirIndice();
+  if(!ENT){ const df = {}; CHUNKS.forEach(c=>c.t.forEach(w=>df[w]=(df[w]||0)+1)); ENT = new Set(); CHUNKS.forEach(c=>{
+      if(c.nom) norm(c.nom).split(" ").forEach(p=>{ if(p.length>=4 && !STOP.has(p) && !INT.some(([k,re])=>re.test(p))){ const w = stem(SIN[p]||p); if(df[w]<=4) ENT.add(w); } });
+      // palabras que solo salen en una fila de las cuentas (p. ej. «seguro», «vino», «morenitos») y que no tienen ya respuesta preparada
+      if(c.fila) norm(c.texto).split(" ").forEach(p=>{ if(p.length>=4 && !STOP.has(p) && !/\d/.test(p)){ const w = stem(SIN[p]||p); if(df[w]===1 && !INT.some(([k,re])=>re.test(p))) ENT.add(w); } });
+    }); }
+  return toks(q).some(w=>ENT.has(w));
+}
+function buscaWeb(q, estricto){
+  if(!CHUNKS) CHUNKS = construirIndice();
+  const qt = [...new Set(toks(q))]; if(!qt.length) return null;
+  const N = CHUNKS.length, df = {};
+  CHUNKS.forEach(c=>c.t.forEach(w=>df[w]=(df[w]||0)+1));
+  const idf = w => Math.pow(Math.log(1 + N/((df[w]||0)+0.5)), 2)/4;   // las palabras raras pesan mucho más que las corrientes
+  const qTotal = qt.reduce((a,w)=>a+idf(w),0) || 1;   // una palabra que la web no contiene (p. ej. «llueve») baja la cobertura y no se contesta con algo que no viene a cuento
+  const res = CHUNKS.map(c=>{
+    let sc = 0;
+    qt.forEach(w=>{ if(c.t.has(w)){ sc += idf(w); } else { // prefijo (plurales, derivados)
+      for(const x of c.t){ if(x.length>=4 && w.length>=4 && (x.startsWith(w)||w.startsWith(x))){ sc += idf(w)*0.6; break; } } } });
+    return {c, sc: sc/(1+0.015*c.n), cob: sc/qTotal};
+  }).filter(x=>(estricto ? [...x.c.t].some(w=>qt.includes(w)&&(df[w]||0)<=3) : x.cob >= 0.55) && x.sc>0.9).sort((a,b)=>b.sc-a.sc);
+  if(!res.length) return null;
+  // modo estricto: solo si la pregunta nombra algo MUY concreto de la web (una empresa, un concepto raro…) y no una palabra suelta corriente
+  if(estricto){ const raras = qt.filter(w=>(df[w]||0)>0 && (df[w]||0)<=3); if(!raras.length || raras.reduce((a,w)=>a+idf(w),0)/qTotal < 0.5) return null; }
+  const top = res.slice(0,2).filter((x,i)=>i===0 || x.sc>=res[0].sc*0.7);
+  const h = `<p>Esto es lo que pone la web sobre eso:</p>` + top.map(x=>`<blockquote>${x.c.sec?`<small>${escN(x.c.sec)}</small>`:""}${escN(recortar(x.c.texto,330))}</blockquote>`).join("");
+  const a = top.slice(0,2).map((x,i)=>({txt: top.length>1 ? "Ver "+(i+1)+" en la web" : "Ver en la web", fn:()=>irAEl(x.c.el)}));
+  return {h, a, s:["¿Qué equipos tienen sitio?","¿Cómo me apunto?","¿Cuánto cuesta?"]};
+}
+function irAEl(el){
+  const d = el.closest("details"); if(d) d.open = true;
+  if(window.innerWidth<=520) cerrar();
+  el.scrollIntoView({behavior:reduce?"auto":"smooth", block:"center"});
+  el.classList.remove("neo-flash"); void el.offsetWidth; el.classList.add("neo-flash"); setTimeout(()=>el.classList.remove("neo-flash"), 2200);
+}
+
+/* ---------- Conexión opcional con una IA de verdad (desactivada por defecto) ----------
+   Se activa poniendo NEO_IA = true cuando el script de Google tiene la clave de la IA (ver apps-script.gs, función neoPreguntar_). */
+const NEO_IA = false;
+function contextoIA(){
+  if(!CHUNKS) CHUNKS = construirIndice();
+  const d = D();
+  const eq = d.lista.map(x=>`- ${x.nombre}: ${x.n}/${d.max} integrantes, ${calleTxt(x.calle)}${x.n>=d.max?" (completo)":" (quedan "+(d.max-x.n)+")"}`).join("\n");
+  const web = CHUNKS.map(c=>(c.sec?"["+c.sec+"] ":"")+c.texto).join("\n");
+  return `DATOS EN VIVO (ahora mismo)\nInscritos: ${d.ins.length} de ${d.plazas}; plazas libres: ${d.quedan}; en lista de espera: ${d.esp.length}; ${d.cerrado?"inscripciones CERRADAS":"inscripciones abiertas"}.\nEquipos (máx. ${d.max}, mín. ${d.min}):\n${eq}\n\nTEXTO DE LA WEB\n${web}`.slice(0,14000);
+}
+async function preguntarIA(q){
+  try{
+    const ctl = new AbortController(); const to = setTimeout(()=>ctl.abort(), 20000);
+    const res = await fetch(CONFIG.ENDPOINT, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify({accion:"neoPreguntar", pregunta:q, contexto:contextoIA()}), signal:ctl.signal});
+    clearTimeout(to);
+    const j = await res.json();
+    if(!j || !j.ok || !j.texto) return null;
+    const h = String(j.texto).split(/\n+/).map(x=>x.trim()).filter(Boolean).map(x=>"<p>"+escN(x).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>")+"</p>").join("");
+    return {h, s:["¿Qué equipos tienen sitio?","¿Cómo me apunto?","¿Cuánto cuesta?"]};
+  }catch(e){ return null; }
+}
 function responder(q){
   const qn = norm(q);
   if(!qn) return R.noSe();
   if(errorCarga() && /\b(inscrit|equipo|plaza|libre|apuntad|quien)\w*/.test(qn)) return {h:`<p>Ahora mismo no puedo leer la lista de inscritos (la conexión con la hoja ha fallado). Prueba de nuevo en un momento.</p>`};
   // ¿Pregunta por una persona concreta?
+  let sinNombre = false;
   if(/\b(esta|estan|apuntad|inscrit|equipo de|en que equipo|donde esta|va|nada)\b/.test(qn)){
     const hits = buscaPersona(q);
     const eqTambien = buscaEquipo(q);
     if(hits.length && !(eqTambien && !/\b(esta|apuntad|inscrit|en que equipo|donde esta)\b/.test(qn))) return R.persona(hits);
-    if(!hits.length && !eqTambien && /\b(esta|estan) (apuntad|inscrit)|\b(en que equipo|donde esta)\b/.test(qn)) return {h:`<p>No encuentro ese nombre en la lista de inscritos ahora mismo.</p><p>Ten en cuenta que en la web solo aparece el <b>nombre de pila y la inicial</b> del apellido. Si se apuntó hace un momento, prueba otra vez en unos segundos.</p>`, s:["¿Cuántos inscritos hay?","¿Quién busca equipo?"]};
+    if(!hits.length && !eqTambien && /\b(esta|estan) (apuntad|inscrit)|\b(en que equipo|donde esta)\b/.test(qn)) sinNombre = true;
   }
   // ¿Pregunta por un equipo concreto?
   const eq = buscaEquipo(q);
   if(eq && !/\b(que equipos|equipos libres|todos los equipos)\b/.test(qn)) return R.equipo(eq);
+  // ¿Nombra algo muy concreto que sale en la web (una empresa colaboradora, un concepto…)?
+  const fuerte = mencionaEntidad(q) ? buscaWeb(q, true) : null; if(fuerte) return fuerte;
+  if(sinNombre) return R.sinNombre();
   for(const [k,re] of INT) if(re.test(qn)) return R[k]();
-  return R.noSe();
+  if(NEO_IA) return {ia:true};
+  return buscaWeb(q) || R.noSe();
 }
 
 /* ---------- interfaz ---------- */
@@ -2827,7 +2938,8 @@ function acciones(m, acc){
   if(!acc||!acc.length) return;
   const w = document.createElement("div"); w.className = "neo-acc"; w.style.setProperty("--k", m.children.length);
   acc.forEach(a=>{ const l = document.createElement("a"); l.textContent = a.txt;
-    if(/^https?:/.test(a.href)){ l.href = a.href; l.target = "_blank"; l.rel = "noopener"; }
+    if(a.fn){ l.href = "#"; l.onclick = e=>{ e.preventDefault(); a.fn(); }; }
+    else if(/^https?:/.test(a.href)){ l.href = a.href; l.target = "_blank"; l.rel = "noopener"; }
     else { l.href = a.href.startsWith("#")?a.href:"#"; l.onclick = e=>{ e.preventDefault(); irA(a.href); }; }
     w.appendChild(l); });
   m.appendChild(w);
@@ -2851,6 +2963,7 @@ async function enviar(texto){
   const t0 = Date.now();
   await refrescar(false);                 // datos al momento antes de responder
   let r; try{ r = responder(q); }catch(e){ r = R.noSe(); }
+  if(r && r.ia){ const x = await preguntarIA(q); r = x || buscaWeb(q) || R.noSe(); }
   const espera = reduce ? 0 : Math.max(0, Math.min(1100, 380 + r.h.length*0.8) - (Date.now()-t0));
   setTimeout(()=>{ esc.remove(); const m = burbuja("bot", r.h); acciones(m, r.a); pintarSug(r.s); log.scrollTop = Math.max(0, m.offsetTop - 70); ocupado = false; }, espera);
 }
