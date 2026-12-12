@@ -959,6 +959,16 @@ footer{margin-top:60px;padding:40px 22px;background:#082646}
 .aviso-cierre.fin svg{color:var(--error)}
 .aviso-cierre.fin b{color:var(--error)}
 
+/* Contador de donaciones recibidas */
+.recaudado{display:flex;align-items:center;gap:16px;padding:16px 20px;border:1.5px solid rgba(236,98,25,.35);background:linear-gradient(135deg,#fff,#fff6ef)}
+.recaudado .rc-ico{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#ec6219;color:#fff;box-shadow:0 6px 16px rgba(236,98,25,.35)}
+.recaudado .rc-ico svg{width:26px;height:26px}
+.recaudado .rc-txt{min-width:0;flex:1}
+.recaudado small{display:block;font:700 .72rem var(--body);letter-spacing:.08em;text-transform:uppercase;color:#7a8ca0}
+.recaudado .rc-cifra{font:800 2.3rem/1.05 var(--display);color:#0c3563;font-variant-numeric:tabular-nums;margin:2px 0}
+.recaudado .rc-cifra span:last-child{color:#ec6219}
+.recaudado p{margin:0;font-size:.86rem;color:var(--suave)}
+.recaudado p a{font-weight:700;color:#1a6fc0;cursor:pointer;white-space:nowrap}
 /* Cuentas: inscripciones realizadas (informativo, no suma) */
 tr.realizadas td{font-weight:400;color:var(--suave);font-style:italic;font-size:.84rem;padding-top:2px}
 tr.realizadas td:first-child{padding-left:18px}
@@ -1637,6 +1647,16 @@ main,footer{overflow-wrap:anywhere}
       </div>
     </section>
 
+    <!-- Contador de donaciones -->
+    <section class="card recaudado" id="recaudado" aria-label="Dinero recaudado">
+      <div class="rc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></div>
+      <div class="rc-txt">
+        <small>Recaudado hasta ahora</small>
+        <div class="rc-cifra"><span id="rc-n">0</span> <span>€</span></div>
+        <p>Solo aportaciones en dinero de personas que no nadan, para el evento. <a id="rc-ver" href="#cuentas-claras">Ver las cuentas</a></p>
+      </div>
+    </section>
+
     <!-- Apoyos -->
     <section class="card apoyos" aria-labelledby="ap">
       <h2 id="ap">Con el apoyo de</h2>
@@ -1849,7 +1869,7 @@ main,footer{overflow-wrap:anywhere}
               <tr class="real especie"><td>Herederos del Marqués de Riscal <small>Aporta botellas de vino</small></td><td>En especie</td></tr>
               <tr class="grupo"><td colspan="2">Donaciones</td></tr>
               <tr><td>Donaciones particulares</td><td>100</td></tr>
-              <tr class="realizadas"><td>↳ Recaudación de donaciones de personas que no participan <small>Dinero que donan para el evento quienes no nadan. Aún no hay ninguna; se actualizará al recibirlas.</small></td><td>0</td></tr>
+              <tr class="realizadas"><td>↳ Recaudación de donaciones de personas que no participan <small>Solo aportaciones en dinero que donan para el evento quienes no nadan. Aún no hay ninguna; se actualizará al recibirlas.</small></td><td id="cu-don">0</td></tr>
               <tr class="total"><td>Total</td><td>2.880,65</td></tr>
             </tbody>
           </table>
@@ -1945,11 +1965,25 @@ const CONFIG = {
   CIERRE: "2026-12-20T00:00:00+01:00",   // a partir de aquí no se admiten inscripciones, cambios ni bajas
   MAX_EQUIPO: 10,
   MIN_EQUIPO: 6,
-  PLAZAS: 100
+  PLAZAS: 100,
+  DONADO: 0                              // € donados por personas que no nadan (se actualiza a mano; sale en el contador y en las cuentas)
 };
 
 const $ = id => document.getElementById(id);
 const demo = !CONFIG.ENDPOINT;
+/* Contador de dinero recaudado: sube de 0 a la cifra al verse en pantalla */
+(function(){
+  const n = document.getElementById("rc-n"), fin = Number(CONFIG.DONADO)||0;
+  const fmt = v => v.toLocaleString("es-ES",{maximumFractionDigits:2});
+  n.textContent = fmt(fin);
+  const quieto = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  if(!fin || quieto || !("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver(es=>{ if(!es[0].isIntersecting) return; io.disconnect();
+    const t0 = performance.now(), dur = 1600;
+    (function paso(t){ const k = Math.min(1,(t-t0)/dur), e = 1-Math.pow(1-k,3); n.textContent = fmt(Math.round(fin*e*100)/100); if(k<1) requestAnimationFrame(paso); })(t0);
+  },{threshold:.5}); io.observe(n);
+})();
+document.getElementById("rc-ver").addEventListener("click",e=>{ e.preventDefault(); const sec = document.querySelector('section[aria-label="Cuentas del evento"]'); if(!sec) return; const d = sec.querySelector("details"); if(d) d.open = true; sec.scrollIntoView({behavior:"smooth",block:"start"}); });
 let inscritos = [], espera = [], todos = [];
 const lleno = () => inscritos.length >= CONFIG.PLAZAS;
 
@@ -2157,6 +2191,7 @@ function pintar(){
   aplicarCierre();
   pintarPiscina(eq);
   $("cu-n").textContent = inscritos.length;
+  $("cu-don").textContent = CONFIG.DONADO.toLocaleString("es-ES");
   $("cu-imp").textContent = (inscritos.length*10).toLocaleString("es-ES");
   const ne = $("n-espera"); ne.hidden = !espera.length; ne.textContent = "· "+espera.length+" en lista de espera";
   const full = lleno();
@@ -2729,7 +2764,7 @@ R.formato = () => ({h:`<p>Nadamos <b>en equipo</b>: cada equipo tiene su calle (
 R.calles = () => { const d = D(); const con = d.lista.filter(x=>x.calle);
   return {h:`<p>Así están las calles ahora:</p><ul>${con.map(x=>`<li>${chip(x.color)}<b>${calleTxt(x.calle).replace(/^./,c=>c.toUpperCase())}</b>: ${escN(x.nombre)} (${x.n}/${d.max})</li>`).join("")||"<li>Todavía no hay equipos con calle.</li>"}</ul>${d.lista.filter(x=>!x.calle).length?`<p>Sin calle todavía: ${d.lista.filter(x=>!x.calle).map(x=>escN(x.nombre)).join(", ")}.</p>`:""}`}; };
 R.causa = () => { const c = cuentas(); return {h:`<p>Lo recaudado, descontados los gastos, va a la <b>Asociación de Diabetes Valladolid (ADIVA)</b>, beneficiaria de la jornada, para dar visibilidad al <b>diagnóstico precoz</b> de la diabetes. Porque detectar a tiempo puede cambiar el futuro.</p>${c.neta?`<p>Donación estimada ahora mismo: <b>${escN(c.neta)}</b>.</p>`:""}`, s:["¿Cómo son las cuentas?"]}; };
-R.cuentas = () => { const c = cuentas(); return {h:`<p>Las cuentas son públicas en la web (<b>Cuentas claras</b>):</p><ul>${c.ingresos?`<li>Ingresos previstos: <b>${escN(c.ingresos)} €</b></li>`:""}${c.gastos?`<li>Gastos: <b>${escN(c.gastos)} €</b></li>`:""}${c.neta?`<li>Donación estimada a ADIVA: <b>${escN(c.neta)}</b></li>`:""}</ul><p>Las aportaciones en especie no suman en euros.</p>`, a:[ir("Ver las cuentas","#cuentas-neo")]}; };
+R.cuentas = () => { const c = cuentas(); return {h:`<p>Las cuentas son públicas en la web (<b>Cuentas claras</b>):</p><ul>${c.ingresos?`<li>Ingresos previstos: <b>${escN(c.ingresos)} €</b></li>`:""}${c.gastos?`<li>Gastos: <b>${escN(c.gastos)} €</b></li>`:""}${c.neta?`<li>Donación estimada a ADIVA: <b>${escN(c.neta)}</b></li>`:""}</ul><p>Donaciones recibidas hasta ahora de personas que no nadan: <b>${CONFIG.DONADO.toLocaleString("es-ES")} €</b>.</p><p>Las aportaciones en especie no suman en euros.</p>`, a:[ir("Ver las cuentas","#cuentas-neo")]}; };
 R.apoyos = () => { const g = grupoLogos(); const L = a => (a&&a.length)?a.map(escN).join(", "):"—";
   return {h:`<ul><li><b>Organiza:</b> ${L(g.organiza)}</li><li><b>Con el apoyo de:</b> ${L(g.apoyo)}</li><li><b>Patrocinadores:</b> ${L(g.patro)}</li><li><b>Colaboradores con aportación económica:</b> ${L(g.colabDinero)}</li><li><b>Colaboradores con aportación en especie:</b> ${L(g.colabEspecie)}</li></ul><p>¡Gracias a todos!</p>`}; };
 R.contacto = () => { const m = correo(); return {h:`<p>Para cualquier duda puedes escribir a la organización${m?`: <a href="mailto:${escN(m)}">${escN(m)}</a>`:"."}</p>`}; };
