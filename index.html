@@ -1660,7 +1660,7 @@ main,footer{overflow-wrap:anywhere}
           <div><small>Nº pax</small><div class="rc-cifra"><span id="rc-p">0</span></div></div>
           <div><small>Importe</small><div class="rc-cifra"><span id="rc-n">0</span> <span>€</span></div></div>
         </div>
-        <p>Solo aportaciones en dinero de personas que colaboran, para el evento. <a id="rc-ver" href="#cuentas-claras">Ver las cuentas</a></p>
+        <p>Solo aportaciones en dinero de personas que colaboran. Se donan en la piscina el día del evento. <a id="rc-ver" href="#cuentas-claras">Ver las cuentas</a></p>
       </div>
     </section>
 
@@ -1876,7 +1876,7 @@ main,footer{overflow-wrap:anywhere}
               <tr class="real especie"><td>Herederos del Marqués de Riscal <small>Aporta botellas de vino</small></td><td>En especie</td></tr>
               <tr class="grupo"><td colspan="2">Donaciones</td></tr>
               <tr><td>Donaciones particulares</td><td>100</td></tr>
-              <tr class="realizadas"><td>↳ Recaudación de donaciones de personas que colaboran <small>Solo aportaciones en dinero que donan para el evento las personas que colaboran. Donantes: <span id="cu-dp">0 personas</span>. Se actualizará al recibir donaciones.</small></td><td id="cu-don">0</td></tr>
+              <tr class="realizadas"><td>↳ Recaudación de donaciones de personas que colaboran <small>Solo aportaciones en dinero de las personas que colaboran, que se donan en la piscina el día del evento. Donantes: <span id="cu-dp">0 personas</span>. Se actualizará con lo recibido ese día.</small></td><td id="cu-don">0</td></tr>
               <tr class="total"><td>Total</td><td>2.880,65</td></tr>
             </tbody>
           </table>
@@ -2775,7 +2775,8 @@ R.formato = () => ({h:`<p>Nadamos <b>en equipo</b>: cada equipo tiene su calle (
 R.calles = () => { const d = D(); const con = d.lista.filter(x=>x.calle);
   return {h:`<p>Así están las calles ahora:</p><ul>${con.map(x=>`<li>${chip(x.color)}<b>${calleTxt(x.calle).replace(/^./,c=>c.toUpperCase())}</b>: ${escN(x.nombre)} (${x.n}/${d.max})</li>`).join("")||"<li>Todavía no hay equipos con calle.</li>"}</ul>${d.lista.filter(x=>!x.calle).length?`<p>Sin calle todavía: ${d.lista.filter(x=>!x.calle).map(x=>escN(x.nombre)).join(", ")}.</p>`:""}`}; };
 R.causa = () => { const c = cuentas(); return {h:`<p>Lo recaudado, descontados los gastos, va a la <b>Asociación de Diabetes Valladolid (ADIVA)</b>, beneficiaria de la jornada, para dar visibilidad al <b>diagnóstico precoz</b> de la diabetes. Porque detectar a tiempo puede cambiar el futuro.</p>${c.neta?`<p>Donación estimada ahora mismo: <b>${escN(c.neta)}</b>.</p>`:""}`, s:["¿Cómo son las cuentas?"]}; };
-R.cuentas = () => { const c = cuentas(); return {h:`<p>Las cuentas son públicas en la web (<b>Cuentas claras</b>):</p><ul>${c.ingresos?`<li>Ingresos previstos: <b>${escN(c.ingresos)} €</b></li>`:""}${c.gastos?`<li>Gastos: <b>${escN(c.gastos)} €</b></li>`:""}${c.neta?`<li>Donación estimada a ADIVA: <b>${escN(c.neta)}</b></li>`:""}</ul><p>Donaciones recibidas hasta ahora de personas que colaboran: <b>${CONFIG.DONADO.toLocaleString("es-ES")} €</b> (${CONFIG.DONANTES} ${CONFIG.DONANTES===1?"persona":"personas"}).</p><p>Las aportaciones en especie no suman en euros.</p>`, a:[ir("Ver las cuentas","#cuentas-neo")]}; };
+R.donar = () => ({h:`<p>Las <b>donaciones en dinero</b> se hacen <b>en la piscina el día del evento</b> (domingo 20 de diciembre, 10:00 h, piscina cubierta municipal de Medina del Campo).</p><p>Hasta ahora: <b>${CONFIG.DONADO.toLocaleString("es-ES")} €</b> donados por <b>${CONFIG.DONANTES} ${CONFIG.DONANTES===1?"persona":"personas"}</b>. Todo va a ADIVA.</p>`, a:[ir("Ver el contador","#recaudado"),ir("Cómo llegar","#mapa")], s:["¿Cuándo y dónde es?","¿Dónde va el dinero?"]});
+R.cuentas = () => { const c = cuentas(); return {h:`<p>Las cuentas son públicas en la web (<b>Cuentas claras</b>):</p><ul>${c.ingresos?`<li>Ingresos previstos: <b>${escN(c.ingresos)} €</b></li>`:""}${c.gastos?`<li>Gastos: <b>${escN(c.gastos)} €</b></li>`:""}${c.neta?`<li>Donación estimada a ADIVA: <b>${escN(c.neta)}</b></li>`:""}</ul><p>Las donaciones en dinero se hacen en la piscina el día del evento. Recibidas hasta ahora de personas que colaboran: <b>${CONFIG.DONADO.toLocaleString("es-ES")} €</b> (${CONFIG.DONANTES} ${CONFIG.DONANTES===1?"persona":"personas"}).</p><p>Las aportaciones en especie no suman en euros.</p>`, a:[ir("Ver las cuentas","#cuentas-neo")]}; };
 R.apoyos = () => { const g = grupoLogos(); const L = a => (a&&a.length)?a.map(escN).join(", "):"—";
   return {h:`<ul><li><b>Organiza:</b> ${L(g.organiza)}</li><li><b>Con el apoyo de:</b> ${L(g.apoyo)}</li><li><b>Patrocinadores:</b> ${L(g.patro)}</li><li><b>Colaboradores con aportación económica:</b> ${L(g.colabDinero)}</li><li><b>Colaboradores con aportación en especie:</b> ${L(g.colabEspecie)}</li></ul><p>¡Gracias a todos!</p>`}; };
 R.contacto = () => { const m = correo(); return {h:`<p>Para cualquier duda puedes escribir a la organización${m?`: <a href="mailto:${escN(m)}">${escN(m)}</a>`:"."}</p>`}; };
@@ -2827,6 +2828,7 @@ const INT = [
   ["crear",    /\b(crear|creo|montar|nuevo equipo|mi propio equipo|hacer un equipo)\b/],
   ["unirse",   /\b(unirme|unir|meterme|entrar en|apuntarme a un equipo|soy yo)\b/],
   ["baja",     /\b(baja|darme de baja|borrar|cancelar|anular|no puedo ir|salir del equipo|salirme|cambiar de equipo|cambiarme|me equivoque)\b/],
+  ["donar",    /\b(donar|donativo|donativos|donaciones? (en dinero|de la gente|particulares|en la piscina)|(puedo|quiero|como|se puede) (donar|ayudar|colaborar con)|aportar dinero|dar dinero|cuanto se ha donado|cuanto han donado)\b/],
   ["precio",   /\b(precio|cuesta|cuanto vale|cuanto es|pagar|pago|paga|euros|bizum|tarjeta|efectivo|gratis)\b/],
   ["formato", /\b(km|kilometros|largos|metros|distancia)\b/],
   ["calles",   /\b(calle|calles|subcalle|subcalles|carril|carriles)\b/],
