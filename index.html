@@ -1876,7 +1876,7 @@ main,footer{overflow-wrap:anywhere}
               <tr class="real especie"><td>Herederos del Marqués de Riscal <small>Aporta botellas de vino</small></td><td>En especie</td></tr>
               <tr class="grupo"><td colspan="2">Donaciones</td></tr>
               <tr><td>Donaciones particulares</td><td>100</td></tr>
-              <tr class="realizadas"><td>↳ Recaudación de donaciones de personas que colaboran <small>Solo aportaciones en dinero de las personas que colaboran, que se donan en la piscina el día del evento. Donantes: <span id="cu-dp">0 personas</span>. Se actualizará con lo recibido ese día.</small></td><td id="cu-don">0</td></tr>
+              <tr class="realizadas"><td>↳ Recaudación de donaciones de personas que colaboran <small>Solo aportaciones en dinero de las personas que colaboran, que se donan en la piscina el día del evento. Donantes: <span id="cu-dp">0 personas</span> · Incluye la colaboración del <b>Bar Yo Voy</b> (10 €, en metálico). Se actualizará con lo recibido ese día.</small></td><td id="cu-don">0</td></tr>
               <tr class="total"><td>Total</td><td>2.880,65</td></tr>
             </tbody>
           </table>
@@ -1973,8 +1973,8 @@ const CONFIG = {
   MAX_EQUIPO: 10,
   MIN_EQUIPO: 6,
   PLAZAS: 100,
-  DONANTES: 0,                           // número de personas que han donado (se actualiza a mano)
-  DONADO: 0                              // € donados por personas que colaboran (se actualiza a mano; sale en el contador y en las cuentas)
+  DONANTES: 1,                           // número de personas que han donado (se actualiza a mano)
+  DONADO: 10                              // € donados por personas que colaboran (se actualiza a mano; sale en el contador y en las cuentas)
 };
 
 const $ = id => document.getElementById(id);
