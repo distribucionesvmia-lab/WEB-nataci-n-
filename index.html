@@ -968,7 +968,9 @@ footer{margin-top:60px;padding:40px 22px;background:#082646}
 .recaudado .cero{position:relative;display:inline-block}
 .recaudado .cero::after{content:"";position:absolute;left:-.12em;right:-.12em;top:50%;height:.14em;min-height:1.5px;background:currentColor;border-radius:2px;transform:translateY(-50%) rotate(-58deg)}
 .recaudado .rc-cifra{font:800 2.3rem/1.05 var(--display);color:#0c3563;font-variant-numeric:tabular-nums;margin:2px 0}
-.recaudado .rc-cifra span:last-child{color:#ec6219}
+.recaudado .rc-cifra span:last-child:not(:first-child){color:#ec6219}
+.recaudado .rc-stats{display:flex;gap:26px;flex-wrap:wrap;margin:12px 0 6px}
+.recaudado .rc-stats small{letter-spacing:.06em}
 .recaudado p{margin:0;font-size:.86rem;color:var(--suave)}
 .recaudado p a{font-weight:700;color:#1a6fc0;cursor:pointer;white-space:nowrap}
 /* Cuentas: inscripciones realizadas (informativo, no suma) */
@@ -1654,7 +1656,10 @@ main,footer{overflow-wrap:anywhere}
       <div class="rc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></div>
       <div class="rc-txt">
         <small aria-label="Donado hasta ahora">DONAD<span class="cero" aria-hidden="true">0</span> hasta ahora</small>
-        <div class="rc-cifra"><span id="rc-n">0</span> <span>€</span></div>
+        <div class="rc-stats">
+          <div><small>Nº pax</small><div class="rc-cifra"><span id="rc-p">0</span></div></div>
+          <div><small>Importe</small><div class="rc-cifra"><span id="rc-n">0</span> <span>€</span></div></div>
+        </div>
         <p>Solo aportaciones en dinero de personas que colaboran, para el evento. <a id="rc-ver" href="#cuentas-claras">Ver las cuentas</a></p>
       </div>
     </section>
@@ -1871,7 +1876,7 @@ main,footer{overflow-wrap:anywhere}
               <tr class="real especie"><td>Herederos del Marqués de Riscal <small>Aporta botellas de vino</small></td><td>En especie</td></tr>
               <tr class="grupo"><td colspan="2">Donaciones</td></tr>
               <tr><td>Donaciones particulares</td><td>100</td></tr>
-              <tr class="realizadas"><td>↳ Recaudación de donaciones de personas que colaboran <small>Solo aportaciones en dinero que donan para el evento las personas que colaboran. Aún no hay ninguna; se actualizará al recibirlas.</small></td><td id="cu-don">0</td></tr>
+              <tr class="realizadas"><td>↳ Recaudación de donaciones de personas que colaboran <small>Solo aportaciones en dinero que donan para el evento las personas que colaboran. Donantes: <span id="cu-dp">0 personas</span>. Se actualizará al recibir donaciones.</small></td><td id="cu-don">0</td></tr>
               <tr class="total"><td>Total</td><td>2.880,65</td></tr>
             </tbody>
           </table>
@@ -1968,6 +1973,7 @@ const CONFIG = {
   MAX_EQUIPO: 10,
   MIN_EQUIPO: 6,
   PLAZAS: 100,
+  DONANTES: 0,                           // número de personas que han donado (se actualiza a mano)
   DONADO: 0                              // € donados por personas que colaboran (se actualiza a mano; sale en el contador y en las cuentas)
 };
 
@@ -1976,6 +1982,8 @@ const demo = !CONFIG.ENDPOINT;
 /* Contador de dinero recaudado: sube de 0 a la cifra al verse en pantalla */
 (function(){
   const n = document.getElementById("rc-n"), fin = Number(CONFIG.DONADO)||0;
+  const dp = Number(CONFIG.DONANTES)||0;
+  document.getElementById("rc-p").textContent = dp;
   const fmt = v => v.toLocaleString("es-ES",{maximumFractionDigits:2});
   n.textContent = fmt(fin);
   const quieto = matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -2194,6 +2202,7 @@ function pintar(){
   pintarPiscina(eq);
   $("cu-n").textContent = inscritos.length;
   $("cu-don").textContent = CONFIG.DONADO.toLocaleString("es-ES");
+  $("cu-dp").textContent = CONFIG.DONANTES+" "+(CONFIG.DONANTES===1?"persona":"personas");
   $("cu-imp").textContent = (inscritos.length*10).toLocaleString("es-ES");
   const ne = $("n-espera"); ne.hidden = !espera.length; ne.textContent = "· "+espera.length+" en lista de espera";
   const full = lleno();
@@ -2766,7 +2775,7 @@ R.formato = () => ({h:`<p>Nadamos <b>en equipo</b>: cada equipo tiene su calle (
 R.calles = () => { const d = D(); const con = d.lista.filter(x=>x.calle);
   return {h:`<p>Así están las calles ahora:</p><ul>${con.map(x=>`<li>${chip(x.color)}<b>${calleTxt(x.calle).replace(/^./,c=>c.toUpperCase())}</b>: ${escN(x.nombre)} (${x.n}/${d.max})</li>`).join("")||"<li>Todavía no hay equipos con calle.</li>"}</ul>${d.lista.filter(x=>!x.calle).length?`<p>Sin calle todavía: ${d.lista.filter(x=>!x.calle).map(x=>escN(x.nombre)).join(", ")}.</p>`:""}`}; };
 R.causa = () => { const c = cuentas(); return {h:`<p>Lo recaudado, descontados los gastos, va a la <b>Asociación de Diabetes Valladolid (ADIVA)</b>, beneficiaria de la jornada, para dar visibilidad al <b>diagnóstico precoz</b> de la diabetes. Porque detectar a tiempo puede cambiar el futuro.</p>${c.neta?`<p>Donación estimada ahora mismo: <b>${escN(c.neta)}</b>.</p>`:""}`, s:["¿Cómo son las cuentas?"]}; };
-R.cuentas = () => { const c = cuentas(); return {h:`<p>Las cuentas son públicas en la web (<b>Cuentas claras</b>):</p><ul>${c.ingresos?`<li>Ingresos previstos: <b>${escN(c.ingresos)} €</b></li>`:""}${c.gastos?`<li>Gastos: <b>${escN(c.gastos)} €</b></li>`:""}${c.neta?`<li>Donación estimada a ADIVA: <b>${escN(c.neta)}</b></li>`:""}</ul><p>Donaciones recibidas hasta ahora de personas que colaboran: <b>${CONFIG.DONADO.toLocaleString("es-ES")} €</b>.</p><p>Las aportaciones en especie no suman en euros.</p>`, a:[ir("Ver las cuentas","#cuentas-neo")]}; };
+R.cuentas = () => { const c = cuentas(); return {h:`<p>Las cuentas son públicas en la web (<b>Cuentas claras</b>):</p><ul>${c.ingresos?`<li>Ingresos previstos: <b>${escN(c.ingresos)} €</b></li>`:""}${c.gastos?`<li>Gastos: <b>${escN(c.gastos)} €</b></li>`:""}${c.neta?`<li>Donación estimada a ADIVA: <b>${escN(c.neta)}</b></li>`:""}</ul><p>Donaciones recibidas hasta ahora de personas que colaboran: <b>${CONFIG.DONADO.toLocaleString("es-ES")} €</b> (${CONFIG.DONANTES} ${CONFIG.DONANTES===1?"persona":"personas"}).</p><p>Las aportaciones en especie no suman en euros.</p>`, a:[ir("Ver las cuentas","#cuentas-neo")]}; };
 R.apoyos = () => { const g = grupoLogos(); const L = a => (a&&a.length)?a.map(escN).join(", "):"—";
   return {h:`<ul><li><b>Organiza:</b> ${L(g.organiza)}</li><li><b>Con el apoyo de:</b> ${L(g.apoyo)}</li><li><b>Patrocinadores:</b> ${L(g.patro)}</li><li><b>Colaboradores con aportación económica:</b> ${L(g.colabDinero)}</li><li><b>Colaboradores con aportación en especie:</b> ${L(g.colabEspecie)}</li></ul><p>¡Gracias a todos!</p>`}; };
 R.contacto = () => { const m = correo(); return {h:`<p>Para cualquier duda puedes escribir a la organización${m?`: <a href="mailto:${escN(m)}">${escN(m)}</a>`:"."}</p>`}; };
