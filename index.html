@@ -965,6 +965,8 @@ footer{margin-top:60px;padding:40px 22px;background:#082646}
 .recaudado .rc-ico svg{width:26px;height:26px}
 .recaudado .rc-txt{min-width:0;flex:1}
 .recaudado small{display:block;font:700 .72rem var(--body);letter-spacing:.08em;text-transform:uppercase;color:#7a8ca0}
+.recaudado .cero{position:relative;display:inline-block}
+.recaudado .cero::after{content:"";position:absolute;left:-.12em;right:-.12em;top:50%;height:.14em;min-height:1.5px;background:currentColor;border-radius:2px;transform:translateY(-50%) rotate(-58deg)}
 .recaudado .rc-cifra{font:800 2.3rem/1.05 var(--display);color:#0c3563;font-variant-numeric:tabular-nums;margin:2px 0}
 .recaudado .rc-cifra span:last-child{color:#ec6219}
 .recaudado p{margin:0;font-size:.86rem;color:var(--suave)}
@@ -1651,7 +1653,7 @@ main,footer{overflow-wrap:anywhere}
     <section class="card recaudado" id="recaudado" aria-label="Dinero recaudado">
       <div class="rc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></div>
       <div class="rc-txt">
-        <small>Recaudado hasta ahora</small>
+        <small aria-label="Donado hasta ahora">DONAD<span class="cero" aria-hidden="true">0</span> hasta ahora</small>
         <div class="rc-cifra"><span id="rc-n">0</span> <span>€</span></div>
         <p>Solo aportaciones en dinero de personas que colaboran, para el evento. <a id="rc-ver" href="#cuentas-claras">Ver las cuentas</a></p>
       </div>
