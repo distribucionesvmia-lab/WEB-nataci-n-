@@ -2035,6 +2035,11 @@ function equipos(){
   /* Los equipos con calle asignada van primero, por orden de calle (1 a 6); el resto, después, por número */
   const orden = e => { const c = calleDe(e.nombre); return c ? c : 100+e.id; };   // los extra van después, por número
   m.forEach(e=>{ const c = calleDe(e.nombre); if(c && NOMBRES_FIJOS[c]) e.nombre = NOMBRES_FIJOS[c]; });   // "LaRebeTuyYo" -> "La Rebe Tú y Yo"
+  /* Si en un mismo equipo hay dos personas con el mismo nombre e inicial (p. ej. dos «Raúl G.»), se numeran para poder distinguirlas */
+  m.forEach(e=>{
+    const cuenta = {}; e.miembros.forEach(n=>cuenta[n]=(cuenta[n]||0)+1);
+    const vistos = {}; e.miembros = e.miembros.map(n=>cuenta[n]>1 ? n+" ("+(vistos[n]=(vistos[n]||0)+1)+")" : n);
+  });
   return [...m.values()].sort((a,b)=>orden(a)-orden(b));
 }
 

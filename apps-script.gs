@@ -218,6 +218,13 @@ function doPost(e) {
       return json_({ ok: false, error: 'Escribe un teléfono válido (9 cifras).' });
     }
 
+    // La misma persona (mismo nombre y apellidos y mismo teléfono) no puede apuntarse dos veces con emails distintos.
+    const limpia = t => String(t || '').trim().toLowerCase().replace(/\s+/g, ' ');
+    const ultimas9 = t => String(t || '').replace(/\D/g, '').slice(-9);
+    if (filas.some(f => limpia(f[1]) === limpia(nombre) && limpia(f[2]) === limpia(apellidos) && ultimas9(f[8]) === ultimas9(telefono))) {
+      return json_({ ok: false, error: 'Ya existe una inscripción con ese nombre y ese teléfono.' });
+    }
+
     // Plazas cubiertas: se apunta a la lista de espera, sin equipo.
     const conPlaza = filas.filter(f => !esEspera_(f)).length;
     if (conPlaza >= MAX_PARTICIPANTES) {
