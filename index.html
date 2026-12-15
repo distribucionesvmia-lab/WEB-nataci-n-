@@ -1406,6 +1406,7 @@ tr td small{display:block;font-weight:400;font-size:.74rem;color:var(--suave);ma
 .cal.solo .arr{height:100%;background-image:linear-gradient(rgba(255,255,255,.2) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.2) 1px,transparent 1px),linear-gradient(180deg,var(--tc) 0%,color-mix(in srgb,var(--tc) 70%,#fff) 55%,color-mix(in srgb,var(--tc) 45%,#7fd0ea) 100%)}
 .cal .aba{top:50%;bottom:0;border-top:3px solid #fff;background-color:#bcc8d4;background-image:linear-gradient(rgba(255,255,255,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.22) 1px,transparent 1px),linear-gradient(180deg,#b3c0cd,#cdd8e2)}
 .cal .aba{background-size:100% 26px,26px 100%,100% 100%}
+.cal .aba:not(.con-color){background-color:#fff;background-image:linear-gradient(rgba(12,53,99,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(12,53,99,.07) 1px,transparent 1px),linear-gradient(180deg,#fff,#f3f6fa)}   /* subcalle sin adjudicar: en blanco */
 .cal .aba.con-color{background-color:var(--sc);background-image:linear-gradient(rgba(255,255,255,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.22) 1px,transparent 1px),linear-gradient(180deg,rgba(0,0,0,.08),rgba(255,255,255,.08))}
 .cal.libre .arr{background-color:#cfd9e3}
 /* corcheras entre calles: rojas y azules, con un tramo blanco de 48 px en cada extremo */
@@ -1450,6 +1451,7 @@ tr td small{display:block;font-weight:400;font-size:.74rem;color:var(--suave);ma
 .ley-t small{display:block;font:700 .62rem var(--body);letter-spacing:.14em;color:var(--suave);text-transform:uppercase}
 .ley-t b{display:block;font:700 .95rem var(--body);color:#0c3563;overflow:hidden;text-overflow:ellipsis}
 .ley-f.vacia .ley-t b{color:#8fa0b3;font-weight:500;font-style:italic}
+.ley-f.vacia .ley-chip{box-shadow:inset 0 0 0 1.5px #c9d3de}   /* sin adjudicar: en blanco, con borde fino */
 .ley-n{margin-left:auto;font:700 .74rem var(--body);color:var(--suave);white-space:nowrap}
 @media (max-width:640px){.pi-leyenda{grid-template-columns:1fr;padding:14px}}
 
@@ -2407,7 +2409,7 @@ function aplicarCierre(){
 /* ===== Piscina simulada: calles en vertical (6 · 5 · 4 · 3 · 2 · 1), una por equipo ===== */
 const NUM_CALLES = 6;                                   // la piscina tiene 6 calles físicas
 const NUM_EQUIPOS = 10;                                  // pero pueden apuntarse hasta 10 equipos
-const COMPARTE = {7:1, 8:6, 9:5, 10:2};                 // los equipos 7 a 10 comparten calle: primero los extremos (7 con la 1, 8 con la 6), luego 9 con la 5 y 10 con la 2
+const COMPARTE = {7:1, 8:6, 9:2, 10:5};                 // los equipos 7 a 10 comparten calle: primero los extremos (7 con la 1, 8 con la 6), luego 9 con la 2 y 10 con la 5
 const calleFisica = n => n<=NUM_CALLES ? n : (COMPARTE[n]||null);
 const compañeraDe = c => Number(Object.keys(COMPARTE).find(k=>COMPARTE[k]===c))||null;
 const NADADORES_MOVILES = false;   // pon true para que los nadadores recorran cada calle (de momento desactivado)
@@ -2462,7 +2464,7 @@ function pintarPiscina(eq){
   c1.appendChild(el("h3",null,"Calles"));
   for(let c=1;c<=NUM_CALLES;c++){ const x = porSlot.get(c); c1.appendChild(fila(x?colorDeEq(x):"#cfd9e3",String(c),x)); }
   c2.appendChild(el("h3",null,"Subcalles"));
-  [7,8,9,10].forEach(n=>{ const x = porSlot.get(n); c2.appendChild(fila((x && (colorFijo(x.nombre) || COLOR_CALLE[n])) || "#b9c7d6",String(n),x)); });
+  [7,8,9,10].forEach(n=>{ const x = porSlot.get(n); c2.appendChild(fila((x && (colorFijo(x.nombre) || COLOR_CALLE[n])) || "#ffffff",String(n),x)); });
   ley.append(c1,c2);
 
   let nadando = 0; eq.forEach(x=>{ if(calleDeEq(x)) nadando += x.miembros.length; });
@@ -2711,7 +2713,7 @@ function D(){
   const solos = ins.filter(p=>!p.equipo).map(p=>visible(p));
   return {ins, esp, lista, solos, max, min, plazas:CONFIG.PLAZAS, quedan:Math.max(0,CONFIG.PLAZAS-ins.length), cerrado:(typeof cerrado==="function"?cerrado():false)};
 }
-const calleTxt = c => !c ? "sin calle asignada todavía" : c<=6 ? "calle "+c : "subcalle "+c+" (de la calle "+({7:1,8:6,9:5,10:2}[c]||"?")+")";
+const calleTxt = c => !c ? "sin calle asignada todavía" : c<=6 ? "calle "+c : "subcalle "+c+" (de la calle "+({7:1,8:6,9:2,10:5}[c]||"?")+")";
 const chip = col => '<span class="eq" style="background:'+escN(col)+'"></span>';
 function diasHasta(){
   const ms = new Date(CONFIG.FECHA_EVENTO).getTime()-Date.now();
