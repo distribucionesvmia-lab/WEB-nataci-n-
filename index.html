@@ -1763,7 +1763,7 @@ main,footer{overflow-wrap:anywhere}
           <li><b>Rellena tus datos.</b> Solo te pedimos lo básico.</li>
           <li><b>Elige cómo participar:</b> busca equipo, únete a uno o crea el tuyo.</li>
           <li><b>Pulsa «Enviar inscripción»</b> y saldrás en la lista de inscritos.</li>
-          <li><b>El día del evento</b> se formaliza la inscripción y se pagan los 10 €.</li>
+          <li><b>El día del evento</b> se formaliza la inscripción y se pagan los 10 €. <small>(El equipo Clarios Memesa no paga: sus inscripciones las cubre Clarios.)</small></li>
         </ol>
         <div class="aviso-cierre" id="aviso-cierre">
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
@@ -1840,7 +1840,7 @@ main,footer{overflow-wrap:anywhere}
     <!-- Cuentas -->
     <section class="card" aria-label="Cuentas del evento">
       <details>
-        <summary><span>Cuentas claras · donación estimada <span class="neta">2.054,40 €</span></span></summary>
+        <summary><span>Cuentas claras · donación estimada <span class="neta">1.954,40 €</span></span></summary>
         <div class="tablas">
           <table>
             <thead><tr><th>Gastos</th><th>€</th></tr></thead>
@@ -1858,11 +1858,12 @@ main,footer{overflow-wrap:anywhere}
             <tbody>
               <tr class="grupo"><td colspan="2">Inscripciones</td></tr>
               <tr><td>Inscripciones estimadas (100 × 10 €)</td><td>1.000</td></tr>
-              <tr class="realizadas"><td>↳ Inscripciones realizadas: <span id="cu-n">0</span> personas inscritas × 10 € <small>Personas ya apuntadas. Pendiente de pago: se formaliza y se paga el día del evento.</small></td><td id="cu-imp">0</td></tr>
+              <tr class="realizadas"><td>↳ Inscripciones realizadas: <span id="cu-n">0</span> personas inscritas × 10 € <small>Personas ya apuntadas. Pendiente de pago: se formaliza y se paga el día del evento. <span id="cu-cl-txt"></span></small></td><td id="cu-imp">0</td></tr>
               <tr class="grupo"><td colspan="2">Patrocinadores</td></tr>
               <tr class="real"><td>Fundación Redexis</td><td>1.000</td></tr>
               <tr class="real"><td>Clarios · gorros <small>Paga directamente los 100 gorros</small></td><td>320,65</td></tr>
-              <tr class="real"><td>Clarios · en efectivo <small>El resto de su aportación (450,65 € en total)</small></td><td>130</td></tr>
+              <tr class="realizadas confirmada"><td>↳ Clarios · inscripciones de su equipo <small>De su aportación en efectivo (130 €), 100 € cubren las inscripciones de los 10 integrantes de Clarios Memesa: no pagan los 10 € en la piscina. Ahora hay <span id="cu-cl-n">0</span> apuntados. Ya están dentro de las inscripciones estimadas, por eso no se suman otra vez.</small></td><td>100</td></tr>
+              <tr class="real"><td>Clarios · en efectivo <small>Patrocinio: lo que sobra de su aportación en efectivo tras las inscripciones de su equipo (450,65 € en total con los gorros). No es una donación de particulares: es aportación como patrocinador.</small></td><td>30</td></tr>
               <tr class="grupo"><td colspan="2">Colaboradores · aportación económica</td></tr>
               <tr class="real"><td>Verite Abogados</td><td>100</td></tr>
               <tr class="real"><td>Churrería Los Jardines de Versalles</td><td>50</td></tr>
@@ -1880,11 +1881,11 @@ main,footer{overflow-wrap:anywhere}
               <tr class="grupo"><td colspan="2">Donaciones</td></tr>
               <tr><td>Donaciones particulares</td><td>100</td></tr>
               <tr class="realizadas confirmada"><td>↳ Recaudación de donaciones de personas que colaboran <small>Solo aportaciones en dinero de las personas que colaboran: las ya recogidas y las que se donen en la piscina el día del evento. Donantes: <span id="cu-dp">0 personas</span> · Incluye la colaboración del <b>Bar Yo Voy</b> (10 €, en metálico) y <b>dos donaciones anónimas</b> (55 € en total: 50 € y 5 €). Se irá actualizando.</small></td><td id="cu-don">0</td></tr>
-              <tr class="total"><td>Total</td><td>2.880,65</td></tr>
+              <tr class="total"><td>Total</td><td>2.780,65</td></tr>
             </tbody>
           </table>
         </div>
-        <div class="resultado"><span>Donación estimada a ADIVA (Asociación de Diabetes Valladolid) <small>(ingresos 2.880,65 − gastos 826,25)</small></span><b>2.054,40 €</b></div>
+        <div class="resultado"><span>Donación estimada a ADIVA (Asociación de Diabetes Valladolid) <small>(ingresos 2.780,65 − gastos 826,25)</small></span><b>1.954,40 €</b></div>
         <p class="leyenda"><b>En negrita</b>: importes ya confirmados. El resto son estimaciones. <i>En especie</i>: aportación en mercancía, sin importe en euros, que no suma en las cuentas. Las inscripciones realizadas se actualizan solas con la lista de inscritos. Las filas «realizadas» (↳) son informativas y no se suman al total, porque ya están dentro de las estimadas.</p>
         <p class="compromiso">Publicaremos el resultado final y la memoria de la actividad, y entregaremos la recaudación a ADIVA, la Asociación de Diabetes Valladolid.</p>
       </details>
@@ -2212,6 +2213,9 @@ function pintar(){
   $("cu-don").textContent = CONFIG.DONADO.toLocaleString("es-ES");
   $("cu-dp").textContent = CONFIG.DONANTES+" "+(CONFIG.DONANTES===1?"persona":"personas");
   $("cu-imp").textContent = (inscritos.length*10).toLocaleString("es-ES");
+  { const cl = Math.min(10, inscritos.filter(p=>p.equipo===5).length);
+    $("cu-cl-n").textContent = cl;
+    $("cu-cl-txt").textContent = cl ? "De ellas, "+cl+(cl===1?" ya está cubierta":" ya están cubiertas")+" por Clarios ("+(cl*10)+" € confirmados en cuenta). Pagan en la piscina el resto de personas." : ""; }
   const ne = $("n-espera"); ne.hidden = !espera.length; ne.textContent = "· "+espera.length+" en lista de espera";
   const full = lleno();
   $("aviso-espera").hidden = !full;
@@ -2754,9 +2758,9 @@ R.creador = () => ({h:`<p>Me ha creado <b>Pablo Martín Castañeda</b> 💙</p><
 R.quien = () => ({h:`<p>Soy <b>Neo</b>, el asistente de esta web. Leo al momento la lista de inscritos y toda la información de la jornada para responderte.</p><p>No veo ni guardo emails ni teléfonos: solo lo que ya es público en la web (nombre de pila e inicial).</p>`});
 R.fecha = () => { const f = diasHasta(); return {h:`<p>La jornada es el <b>domingo 20 de diciembre de 2026</b> a las <b>10:00 h</b>, en la piscina cubierta municipal de Medina del Campo.</p>${f?`<p>Faltan <b>${f}</b>.</p>`:""}`, s:["¿Dónde es?","¿Cuánto cuesta?"]}; };
 R.lugar = () => { const l = linkLlegar(); return {h:`<p>Nadamos en la <b>piscina cubierta municipal de Medina del Campo</b> (piscina de 25 m). Domingo 20 de diciembre, 10:00 h.</p>`, a:[l?ir("Cómo llegar",l):null, ir("Ver el mapa","#mapa")].filter(Boolean), s:["¿A qué hora empieza?","¿Qué incluye?"]}; };
-R.precio = () => ({h:`<p>La inscripción cuesta <b>10 € por persona</b>.</p><p>Te apuntas en la web y <b>el día del evento se formaliza la inscripción y se pagan los 10 €</b>. No hay que pagar nada por adelantado.</p>`, a:[ir("Inscribirme","#inscripcion")], s:["¿Qué incluye?","¿A dónde va el dinero?"]});
+R.precio = () => ({h:`<p>La inscripción cuesta <b>10 € por persona</b>.</p><p>Te apuntas en la web y <b>el día del evento se formaliza la inscripción y se pagan los 10 €</b>. No hay que pagar nada por adelantado.</p><p>Excepción: el equipo <b>Clarios Memesa</b> no paga, porque Clarios cubre las inscripciones de sus 10 integrantes con su aportación.</p>`, a:[ir("Inscribirme","#inscripcion")], s:["¿Qué incluye?","¿A dónde va el dinero?"]});
 R.edad = () => ({h:`<p>Pueden participar <b>mayores de 16 años</b>. Los equipos son de <b>${CONFIG.MIN_EQUIPO} a ${CONFIG.MAX_EQUIPO} personas</b>, y si vienes solo o sola te unimos a uno.</p><p>Es una jornada solidaria, no una competición: cada uno nada a su ritmo y entre todos sumamos los 100 km.</p>`});
-R.inscribir = () => { const d = D(); return d.cerrado ? {h:`<p>Las inscripciones ya están <b>cerradas</b> (el plazo terminó el sábado 19 de diciembre a las 23:59 h). ¡Nos vemos en la piscina!</p>`} : {h:`<p>Apuntarte es muy fácil, en la sección <b>Inscríbete</b>:</p><ul><li><b>Rellena tus datos</b> (nombre, apellidos, email y teléfono; solo se publica tu nombre de pila y la inicial).</li><li><b>Elige cómo participar:</b> busco equipo, unirme a un equipo o crear el mío.</li><li>Pulsa <b>«Enviar inscripción»</b> y saldrás en la lista.</li><li><b>El día del evento</b> se formaliza y se pagan los 10 €.</li></ul><p>Quedan <b>${d.quedan} plazas</b>. Plazo: hasta el sábado 19 de diciembre a las 23:59 h.</p>`, a:[ir("Ir a inscribirme","#inscripcion")], s:["¿Qué equipos tienen sitio?","¿Cómo creo un equipo?"]}; };
+R.inscribir = () => { const d = D(); return d.cerrado ? {h:`<p>Las inscripciones ya están <b>cerradas</b> (el plazo terminó el sábado 19 de diciembre a las 23:59 h). ¡Nos vemos en la piscina!</p>`} : {h:`<p>Apuntarte es muy fácil, en la sección <b>Inscríbete</b>:</p><ul><li><b>Rellena tus datos</b> (nombre, apellidos, email y teléfono; solo se publica tu nombre de pila y la inicial).</li><li><b>Elige cómo participar:</b> busco equipo, unirme a un equipo o crear el mío.</li><li>Pulsa <b>«Enviar inscripción»</b> y saldrás en la lista.</li><li><b>El día del evento</b> se formaliza y se pagan los 10 € (el equipo Clarios Memesa no paga: lo cubre Clarios).</li></ul><p>Quedan <b>${d.quedan} plazas</b>. Plazo: hasta el sábado 19 de diciembre a las 23:59 h.</p>`, a:[ir("Ir a inscribirme","#inscripcion")], s:["¿Qué equipos tienen sitio?","¿Cómo creo un equipo?"]}; };
 R.plazo = () => { const d = D(); return {h: d.cerrado ? `<p>El plazo ya terminó: las inscripciones, cambios de equipo y bajas se cerraron el sábado 19 de diciembre a las 23:59 h.</p>` : `<p>Puedes inscribirte, cambiarte de equipo o darte de baja <b>hasta el sábado 19 de diciembre a las 23:59 h</b>. Desde las 00:00 del día del evento ya no se puede.</p><p>Quedan <b>${d.quedan} plazas</b>.</p>`}; };
 R.plazas = () => { const d = D(); const pc = Math.round(d.ins.length/d.plazas*100);
   let h = `<p>Hay <b>${d.ins.length} ${plural(d.ins.length,"persona inscrita","personas inscritas")}</b> de ${d.plazas} plazas (${pc} %).</p><span class="bar"><i style="width:${Math.min(100,pc)}%"></i></span>`;
