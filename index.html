@@ -2407,7 +2407,7 @@ function aplicarCierre(){
 /* ===== Piscina simulada: calles en vertical (6 · 5 · 4 · 3 · 2 · 1), una por equipo ===== */
 const NUM_CALLES = 6;                                   // la piscina tiene 6 calles físicas
 const NUM_EQUIPOS = 10;                                  // pero pueden apuntarse hasta 10 equipos
-const COMPARTE = {7:1, 8:2, 9:5, 10:6};                 // los equipos 7 a 10 comparten calle con la 1, 2, 5 y 6
+const COMPARTE = {7:1, 8:6, 9:5, 10:2};                 // los equipos 7 a 10 comparten calle: primero los extremos (7 con la 1, 8 con la 6), luego 9 con la 5 y 10 con la 2
 const calleFisica = n => n<=NUM_CALLES ? n : (COMPARTE[n]||null);
 const compañeraDe = c => Number(Object.keys(COMPARTE).find(k=>COMPARTE[k]===c))||null;
 const NADADORES_MOVILES = false;   // pon true para que los nadadores recorran cada calle (de momento desactivado)
@@ -2711,7 +2711,7 @@ function D(){
   const solos = ins.filter(p=>!p.equipo).map(p=>visible(p));
   return {ins, esp, lista, solos, max, min, plazas:CONFIG.PLAZAS, quedan:Math.max(0,CONFIG.PLAZAS-ins.length), cerrado:(typeof cerrado==="function"?cerrado():false)};
 }
-const calleTxt = c => !c ? "sin calle asignada todavía" : c<=6 ? "calle "+c : "subcalle "+c+" (de la calle "+({7:1,8:2,9:5,10:6}[c]||"?")+")";
+const calleTxt = c => !c ? "sin calle asignada todavía" : c<=6 ? "calle "+c : "subcalle "+c+" (de la calle "+({7:1,8:6,9:5,10:2}[c]||"?")+")";
 const chip = col => '<span class="eq" style="background:'+escN(col)+'"></span>';
 function diasHasta(){
   const ms = new Date(CONFIG.FECHA_EVENTO).getTime()-Date.now();
