@@ -1716,7 +1716,7 @@ main,footer{overflow-wrap:anywhere}
           <a class="btn" href="#inscripcion">Quiero inscribirme</a>
           <a class="vd-yt" href="https://youtube.com/sharing/invite/7lU6wRIXnLeb13Sc?w=NeS3OSSN9KM" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2C.5 9.1.5 12 .5 12s0 2.9.5 4.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-4.8.5-4.8s0-2.9-.5-4.8ZM9.8 15.3V8.7l5.7 3.3-5.7 3.3Z"/></svg>
-            Ver la presentación en YouTube</a>
+            Presentación del evento en TVC9 Medina del Campo</a>
         </div>
       </div>
       <div class="vd-marco">
@@ -2814,7 +2814,7 @@ R.apoyos = () => { const g = grupoLogos(); const L = a => (a&&a.length)?a.map(es
   return {h:`<ul><li><b>Organiza:</b> ${L(g.organiza)}</li><li><b>Con el apoyo de:</b> ${L(g.apoyo)}</li><li><b>Patrocinadores:</b> ${L(g.patro)}</li><li><b>Colaboradores con aportación económica:</b> ${L(g.colabDinero)}</li><li><b>Colaboradores con aportación en especie:</b> ${L(g.colabEspecie)}</li></ul><p>¡Gracias a todos!</p>`}; };
 R.contacto = () => { const m = correo(); return {h:`<p>Para cualquier duda puedes escribir a la organización${m?`: <a href="mailto:${escN(m)}">${escN(m)}</a>`:"."}</p>`}; };
 R.privacidad = () => ({h:`<p>En la web solo se publica tu <b>nombre de pila y la inicial de tu primer apellido</b>. El <b>email y el teléfono nunca se publican</b>: solo los ve la organización para gestionar la jornada.</p><p>Aparecer en fotos o vídeos es <b>opcional</b>: lo marcas (o no) al inscribirte.</p>`, a:[ir("Protección de datos","#privacidad")]});
-R.video = () => ({h:`<p>Tienes un vídeo de menos de un minuto que explica qué es Cien por Cien Solidarios, quién lo apoya y cómo apuntarte.</p>`, a:[ir("Ver el vídeo",".video-card")]});
+R.video = () => ({h:`<p>Tienes un vídeo de menos de un minuto que explica qué es Cien por Cien Solidarios, quién lo apoya y cómo apuntarte. Y también está la <b>presentación del evento en TVC9 Medina del Campo</b>, con un botón junto al vídeo.</p>`, a:[ir("Ver el vídeo",".video-card")]});
 R.gracias = () => ({h:`<p>¡A ti! 💙 Si tienes cualquier otra duda, aquí estoy. ¡Nos vemos en el agua!</p>`});
 R.sinNombre = () => ({h:`<p>No encuentro ese nombre en la lista de inscritos ahora mismo.</p><p>Ten en cuenta que en la web solo aparece el <b>nombre de pila y la inicial</b> del apellido. Si se apuntó hace un momento, prueba otra vez en unos segundos.</p>`, s:["¿Cuántos inscritos hay?","¿Quién busca equipo?"]});
 R.noSe = () => { const m = correo(); return {h:`<p>Mmm, eso no lo encuentro en la web 🤔. Puedo ayudarte con: fechas y lugar, precio, cómo apuntarte, equipos con sitio, inscritos, calles, cuentas, patrocinadores…</p>${m?`<p>Si es otra cosa, escribe a <a href="mailto:${escN(m)}">${escN(m)}</a>.</p>`:""}`, s:["¿Qué equipos tienen sitio?","¿Cuántos inscritos hay?","¿Cómo me apunto?"]}; };
