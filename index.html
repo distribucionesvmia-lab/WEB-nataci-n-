@@ -1858,12 +1858,13 @@ main,footer{overflow-wrap:anywhere}
             <tbody>
               <tr class="grupo"><td colspan="2">Inscripciones</td></tr>
               <tr><td>Inscripciones estimadas (100 × 10 €)</td><td>1.000</td></tr>
-              <tr class="realizadas"><td>↳ Inscripciones realizadas: <span id="cu-n">0</span> personas inscritas × 10 € <small>Personas ya apuntadas. Pendiente de pago: se formaliza y se paga el día del evento. <span id="cu-cl-txt"></span></small></td><td id="cu-imp">0</td></tr>
+              <tr class="realizadas"><td>↳ Inscripciones realizadas: <span id="cu-n">0</span> personas inscritas × 10 € <small>Personas ya apuntadas. Se formaliza la inscripción y se paga el día del evento, salvo las del equipo Clarios Memesa, que ya están pagadas.</small></td><td id="cu-imp">0</td></tr>
+              <tr class="realizadas confirmada"><td>↳ Ya pagadas: <span id="cu-cl-n">0</span> × 10 € <small>Inscripciones del equipo Clarios Memesa, que costea Clarios con su aportación en efectivo (130 €). Ingreso confirmado, ya en la cuenta.</small></td><td id="cu-cl-imp">0</td></tr>
+              <tr class="realizadas"><td>↳ Pendientes de pago: <span id="cu-pen-n">0</span> × 10 € <small>Pagarán en efectivo en la piscina el día del evento.</small></td><td id="cu-pen-imp">0</td></tr>
               <tr class="grupo"><td colspan="2">Patrocinadores</td></tr>
               <tr class="real"><td>Fundación Redexis</td><td>1.000</td></tr>
               <tr class="real"><td>Clarios · gorros <small>Paga directamente los 100 gorros</small></td><td>320,65</td></tr>
-              <tr class="realizadas confirmada"><td>↳ Clarios · inscripciones de su equipo (<span id="cu-cl-n">7</span> × 10 €) <small>Su aportación en efectivo (130 €) paga las inscripciones de los integrantes de Clarios Memesa apuntados: ellos no pagan los 10 € en la piscina. Ingreso confirmado de participantes; ya está dentro de las inscripciones estimadas, por eso no se suma otra vez.</small></td><td id="cu-cl-imp">70</td></tr>
-              <tr class="real"><td>Clarios · donación en efectivo <small>Lo que queda de sus 130 € en efectivo tras pagar las inscripciones de su equipo (450,65 € en total con los gorros). Aportación como patrocinador: no entra en la «Donación calle 0». Cada nuevo apuntado de Clarios Memesa pasa 10 € de donación a inscripción.</small></td><td id="cu-cl-don">60</td></tr>
+              <tr class="real"><td>Clarios · donación en efectivo <small>Lo que queda de sus 130 € en efectivo tras pagar las inscripciones de los apuntados de su equipo (450,65 € en total con los gorros). Aportación como patrocinador: no entra en la «Donación calle 0». Cada nuevo apuntado de Clarios Memesa pasa 10 € de donación a inscripción pagada.</small></td><td id="cu-cl-don">60</td></tr>
               <tr class="grupo"><td colspan="2">Colaboradores · aportación económica</td></tr>
               <tr class="real"><td>Verite Abogados</td><td>100</td></tr>
               <tr class="real"><td>Churrería Los Jardines de Versalles</td><td>50</td></tr>
@@ -2223,7 +2224,8 @@ function pintar(){
     $("cu-cl-n").textContent = cl; $("cu-cl-imp").textContent = cl*10; $("cu-cl-don").textContent = don;
     $("cu-ing").textContent = eur(ing); $("cu-ing2").textContent = eur(ing);
     $("cu-neta1").textContent = eur(neta)+" €"; $("cu-neta2").textContent = eur(neta)+" €";
-    $("cu-cl-txt").textContent = cl ? "De ellas, "+cl+(cl===1?" ya está cubierta":" ya están cubiertas")+" por Clarios ("+(cl*10)+" € confirmados en cuenta). Pagan en la piscina el resto de personas." : ""; }
+    const pen = Math.max(0, inscritos.length - cl);
+    $("cu-pen-n").textContent = pen; $("cu-pen-imp").textContent = (pen*10).toLocaleString("es-ES"); }
   const ne = $("n-espera"); ne.hidden = !espera.length; ne.textContent = "· "+espera.length+" en lista de espera";
   const full = lleno();
   $("aviso-espera").hidden = !full;
