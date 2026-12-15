@@ -1727,11 +1727,11 @@ main,footer{overflow-wrap:anywhere}
       </div>
     </section>
 
-    <!-- Presentación en TVC9 Medina del Campo (YouTube incrustado; no se carga hasta que se pulsa) -->
+    <!-- Presentación en TelemedinaCanal9 (YouTube incrustado; no se carga hasta que se pulsa) -->
     <section class="card tvc-card" aria-labelledby="tvc">
-      <h2 class="titulo deporte" id="tvc">Presentación del evento en TVC9 Medina del Campo</h2>
+      <h2 class="titulo deporte" id="tvc">Presentación del evento en TelemedinaCanal9</h2>
       <div class="tvc-marco" id="tvc-marco">
-        <button type="button" class="tvc-play" id="tvc-play" aria-label="Reproducir la presentación del evento en TVC9 Medina del Campo">
+        <button type="button" class="tvc-play" id="tvc-play" aria-label="Reproducir la presentación del evento en TelemedinaCanal9">
           <svg viewBox="0 0 24 24" width="64" height="64" fill="currentColor" aria-hidden="true"><path d="M12 1.5a10.5 10.5 0 1 0 0 21 10.5 10.5 0 0 0 0-21Zm-2.2 6.6 6.6 3.9-6.6 3.9V8.1Z"/></svg>
           <span>Ver el reportaje</span>
         </button>
@@ -2025,7 +2025,7 @@ const demo = !CONFIG.ENDPOINT;
 document.getElementById("tvc-play").addEventListener("click",()=>{
   const m = document.getElementById("tvc-marco"), f = document.createElement("iframe");
   f.src = "https://www.youtube-nocookie.com/embed/NeS3OSSN9KM?start=31&autoplay=1&rel=0";
-  f.title = "Presentación del evento en TVC9 Medina del Campo";
+  f.title = "Presentación del evento en TelemedinaCanal9";
   f.allow = "accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true; f.referrerPolicy = "strict-origin-when-cross-origin";
   m.textContent = ""; m.appendChild(f);
 });
@@ -2833,7 +2833,7 @@ R.apoyos = () => { const g = grupoLogos(); const L = a => (a&&a.length)?a.map(es
   return {h:`<ul><li><b>Organiza:</b> ${L(g.organiza)}</li><li><b>Con el apoyo de:</b> ${L(g.apoyo)}</li><li><b>Patrocinadores:</b> ${L(g.patro)}</li><li><b>Colaboradores con aportación económica:</b> ${L(g.colabDinero)}</li><li><b>Colaboradores con aportación en especie:</b> ${L(g.colabEspecie)}</li></ul><p>¡Gracias a todos!</p>`}; };
 R.contacto = () => { const m = correo(); return {h:`<p>Para cualquier duda puedes escribir a la organización${m?`: <a href="mailto:${escN(m)}">${escN(m)}</a>`:"."}</p>`}; };
 R.privacidad = () => ({h:`<p>En la web solo se publica tu <b>nombre de pila y la inicial de tu primer apellido</b>. El <b>email y el teléfono nunca se publican</b>: solo los ve la organización para gestionar la jornada.</p><p>Aparecer en fotos o vídeos es <b>opcional</b>: lo marcas (o no) al inscribirte.</p>`, a:[ir("Protección de datos","#privacidad")]});
-R.video = () => ({h:`<p>Tienes un vídeo de menos de un minuto que explica qué es Cien por Cien Solidarios, quién lo apoya y cómo apuntarte. Y también está la <b>presentación del evento en TVC9 Medina del Campo</b>, justo debajo, para reproducirla en la propia web.</p>`, a:[ir("Ver el vídeo",".video-card"),ir("Ver TVC9",".tvc-card")]});
+R.video = () => ({h:`<p>Tienes un vídeo de menos de un minuto que explica qué es Cien por Cien Solidarios, quién lo apoya y cómo apuntarte. Y también está la <b>presentación del evento en TelemedinaCanal9</b>, justo debajo, para reproducirla en la propia web.</p>`, a:[ir("Ver el vídeo",".video-card"),ir("Ver TelemedinaCanal9",".tvc-card")]});
 R.gracias = () => ({h:`<p>¡A ti! 💙 Si tienes cualquier otra duda, aquí estoy. ¡Nos vemos en el agua!</p>`});
 R.sinNombre = () => ({h:`<p>No encuentro ese nombre en la lista de inscritos ahora mismo.</p><p>Ten en cuenta que en la web solo aparece el <b>nombre de pila y la inicial</b> del apellido. Si se apuntó hace un momento, prueba otra vez en unos segundos.</p>`, s:["¿Cuántos inscritos hay?","¿Quién busca equipo?"]});
 R.noSe = () => { const m = correo(); return {h:`<p>Mmm, eso no lo encuentro en la web 🤔. Puedo ayudarte con: fechas y lugar, precio, cómo apuntarte, equipos con sitio, inscritos, calles, cuentas, patrocinadores…</p>${m?`<p>Si es otra cosa, escribe a <a href="mailto:${escN(m)}">${escN(m)}</a>.</p>`:""}`, s:["¿Qué equipos tienen sitio?","¿Cuántos inscritos hay?","¿Cómo me apunto?"]}; };
