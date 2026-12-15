@@ -805,16 +805,12 @@ footer{margin-top:60px;padding:40px 22px;background:#082646}
 .video-card{display:grid;grid-template-columns:1fr;gap:22px;justify-items:center;text-align:center}
 .vd-txt p{color:var(--suave);max-width:46ch;margin:0 auto 18px}
 .vd-txt .titulo{border-bottom:0;padding-bottom:0;margin-bottom:10px}
-/* Presentación en TVC9 (YouTube incrustado) */
+/* Presentación emitida por TelemedinaCanal9 (vídeo alojado en la web) */
 .tvc-card{text-align:center}
 .tvc-card .titulo{border-bottom:0;padding-bottom:0;margin-bottom:4px}
 .tvc-emite{margin:0 0 14px;color:var(--suave)}
 .tvc-marco{position:relative;width:100%;max-width:760px;margin:0 auto;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#0c3563;box-shadow:0 14px 36px rgba(8,38,70,.28)}
-.tvc-marco iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.tvc-play{position:absolute;inset:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;color:#fff;font:inherit;font-weight:700;background:linear-gradient(135deg,#0c3563,#1c5ea8)}
-.tvc-play:hover svg,.tvc-play:focus-visible svg{transform:scale(1.1)}
-.tvc-play svg{transition:transform .2s;color:#ff7a1a}
-.tvc-nota{margin:10px 0 0;font-size:.86rem;color:var(--suave)}
+.tvc-marco video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
 .vd-marco{width:min(320px,100%);border-radius:18px;overflow:hidden;background:#000;box-shadow:0 18px 44px rgba(8,38,70,.28);border:1px solid #1d2b3a;aspect-ratio:9/16}
 .vd-marco video{display:block;width:100%;height:100%;object-fit:cover;background:#000}
 @media (min-width:900px){
@@ -1728,17 +1724,16 @@ main,footer{overflow-wrap:anywhere}
       </div>
     </section>
 
-    <!-- Presentación emitida por TelemedinaCanal9 (YouTube incrustado; no se carga hasta que se pulsa) -->
+    <!-- Presentación emitida por TelemedinaCanal9 (vídeo alojado en la web) -->
     <section class="card tvc-card" aria-labelledby="tvc">
       <h2 class="titulo deporte" id="tvc">Presentación del evento</h2>
       <p class="tvc-emite">Emitida por <b>TelemedinaCanal9</b></p>
-      <div class="tvc-marco" id="tvc-marco">
-        <button type="button" class="tvc-play" id="tvc-play" aria-label="Reproducir la presentación del evento, emitida por TelemedinaCanal9">
-          <svg viewBox="0 0 24 24" width="64" height="64" fill="currentColor" aria-hidden="true"><path d="M12 1.5a10.5 10.5 0 1 0 0 21 10.5 10.5 0 0 0 0-21Zm-2.2 6.6 6.6 3.9-6.6 3.9V8.1Z"/></svg>
-          <span>Ver el reportaje</span>
-        </button>
+      <div class="tvc-marco">
+        <video controls playsinline preload="none" poster="video/telemedina-portada.jpg" aria-label="Presentación del evento, emitida por TelemedinaCanal9">
+          <source src="video/telemedina-presentacion.mp4#t=31" type="video/mp4">
+          Tu navegador no puede reproducir el vídeo.
+        </video>
       </div>
-      <p class="tvc-nota">Al pulsar se carga el vídeo desde YouTube. <a href="https://www.youtube.com/watch?v=NeS3OSSN9KM&amp;t=31s" target="_blank" rel="noopener">Abrir en YouTube</a></p>
     </section>
 
     <!-- Qué se hace -->
@@ -1901,7 +1896,7 @@ main,footer{overflow-wrap:anywhere}
               <tr class="real especie"><td>Frutas Amigo <small>Aporta fruta para el evento</small></td><td>En especie</td></tr>
               <tr class="real especie"><td>Tattoo Ganso <small>Aporta unos morenitos de Nava del Rey</small></td><td>En especie</td></tr>
               <tr class="real especie"><td>Laura de Castro <small>Aporta productos varios</small></td><td>En especie</td></tr>
-              <tr class="real especie"><td>Herederos del Marqués de Riscal <small>Aporta botellas de vino</small></td><td>En especie</td></tr>
+              <tr class="real especie"><td>Herederos del Marqués de Riscal <small>Aporta 10 botellas de vino y 4 buff</small></td><td>En especie</td></tr>
               <tr class="grupo"><td colspan="2">Donaciones</td></tr>
               <tr><td>Donaciones particulares</td><td>100</td></tr>
               <tr class="realizadas confirmada"><td>↳ Donación calle 0 · recaudación de personas que colaboran <small>Solo aportaciones en dinero de las personas que colaboran: las ya recogidas y las que se donen en la piscina el día del evento. Donantes: <span id="cu-dp">0 personas</span> · Incluye la colaboración del <b>Bar Yo Voy</b> (10 €, en metálico) y <b>dos donaciones anónimas</b> (55 € en total: 50 € y 5 €). Se irá actualizando.</small></td><td id="cu-don">0</td></tr>
@@ -2024,13 +2019,6 @@ const demo = !CONFIG.ENDPOINT;
     (function paso(t){ const k = Math.min(1,(t-t0)/dur), i = Math.ceil(pasos*k); n.textContent = fmt(k>=1 ? fin : Math.min(fin,i*salto)); if(k<1) requestAnimationFrame(paso); })(t0);
   },{threshold:.5}); io.observe(n);
 })();
-document.getElementById("tvc-play").addEventListener("click",()=>{
-  const m = document.getElementById("tvc-marco"), f = document.createElement("iframe");
-  f.src = "https://www.youtube-nocookie.com/embed/NeS3OSSN9KM?start=31&autoplay=1&rel=0";
-  f.title = "Presentación del evento, emitida por TelemedinaCanal9";
-  f.allow = "accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true; f.referrerPolicy = "strict-origin-when-cross-origin";
-  m.textContent = ""; m.appendChild(f);
-});
 document.getElementById("rc-ver").addEventListener("click",e=>{ e.preventDefault(); const sec = document.querySelector('section[aria-label="Cuentas del evento"]'); if(!sec) return; const d = sec.querySelector("details"); if(d) d.open = true; sec.scrollIntoView({behavior:"smooth",block:"start"}); });
 let inscritos = [], espera = [], todos = [];
 const lleno = () => inscritos.length >= CONFIG.PLAZAS;
