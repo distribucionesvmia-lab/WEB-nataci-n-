@@ -805,11 +805,15 @@ footer{margin-top:60px;padding:40px 22px;background:#082646}
 .video-card{display:grid;grid-template-columns:1fr;gap:22px;justify-items:center;text-align:center}
 .vd-txt p{color:var(--suave);max-width:46ch;margin:0 auto 18px}
 .vd-txt .titulo{border-bottom:0;padding-bottom:0;margin-bottom:10px}
+.vd-botones{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.vd-yt{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 20px;border-radius:8px;border:2px solid var(--marino);color:var(--marino);font-weight:700;text-decoration:none;background:transparent}
+.vd-yt:hover,.vd-yt:focus-visible{background:var(--marino);color:#fff}
 .vd-marco{width:min(320px,100%);border-radius:18px;overflow:hidden;background:#000;box-shadow:0 18px 44px rgba(8,38,70,.28);border:1px solid #1d2b3a;aspect-ratio:9/16}
 .vd-marco video{display:block;width:100%;height:100%;object-fit:cover;background:#000}
 @media (min-width:900px){
   .video-card{grid-template-columns:1fr auto;gap:56px;justify-items:stretch;text-align:left;align-items:center}
   .vd-txt p{margin:0 0 22px}
+  .vd-botones{justify-content:flex-start}
   .vd-marco{width:340px;justify-self:end}
 }
 
@@ -1708,7 +1712,12 @@ main,footer{overflow-wrap:anywhere}
       <div class="vd-txt">
         <h2 class="titulo deporte" id="vd">Mira el vídeo</h2>
         <p>En menos de un minuto: qué es <b>Cien por Cien Solidarios</b>, quién lo apoya y cómo te puedes apuntar.</p>
-        <a class="btn" href="#inscripcion">Quiero inscribirme</a>
+        <div class="vd-botones">
+          <a class="btn" href="#inscripcion">Quiero inscribirme</a>
+          <a class="vd-yt" href="https://youtube.com/sharing/invite/7lU6wRIXnLeb13Sc?w=NeS3OSSN9KM" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2C.5 9.1.5 12 .5 12s0 2.9.5 4.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-4.8.5-4.8s0-2.9-.5-4.8ZM9.8 15.3V8.7l5.7 3.3-5.7 3.3Z"/></svg>
+            Ver la presentación en YouTube</a>
+        </div>
       </div>
       <div class="vd-marco">
         <video controls playsinline preload="metadata" poster="video/portada.jpg?v=2" aria-label="Vídeo de presentación de Cien por Cien Solidarios">
