@@ -1979,7 +1979,8 @@ const CONFIG = {
   MIN_EQUIPO: 6,
   PLAZAS: 100,
   DONANTES: 3,                           // número de personas que han donado (se actualiza a mano)
-  DONADO: 65                              // € donados por personas que colaboran (se actualiza a mano; sale en el contador y en las cuentas)
+  DONADO: 65,                             // € donados por personas que colaboran (se actualiza a mano; sale en el contador y en las cuentas)
+  CLARIOS_PAGADAS: 7                      // inscripciones que Clarios ya ha pagado (a mano; máx. 10). Cada una pasa 10 € de «donación en efectivo» a «pago confirmado»
 };
 
 const $ = id => document.getElementById(id);
@@ -2216,7 +2217,7 @@ function pintar(){
   $("cu-don").textContent = CONFIG.DONADO.toLocaleString("es-ES");
   $("cu-dp").textContent = CONFIG.DONANTES+" "+(CONFIG.DONANTES===1?"persona":"personas");
   $("cu-imp").textContent = (inscritos.length*10).toLocaleString("es-ES");
-  { const cl = Math.min(10, inscritos.filter(p=>p.equipo===5).length);
+  { const cl = Math.min(10, Number(CONFIG.CLARIOS_PAGADAS)||0, inscritos.length);   /* manual: nº de inscripciones que Clarios ya ha pagado */
     /* Clarios aporta 130 € en efectivo: 10 € por cada integrante apuntado (inscripción, ya incluida en las 100 estimadas) y el resto es donación, que sí suma. */
     const INGRESOS_SIN_CLARIOS_EFECTIVO = 2750.65, EFECTIVO_CLARIOS = 130, GASTOS = 826.25;
     const eur = v => { const [e,d] = v.toFixed(2).split("."); return e.replace(/\B(?=(\d{3})+(?!\d))/g,".")+","+d; };
