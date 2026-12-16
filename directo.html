@@ -563,12 +563,6 @@ body.tv .tv-cab{padding-top:.6rem;padding-bottom:.2rem}
 .ca-nad.nada .f1,.ca-nad.nada .f2,.ca-nad.nada .f3,.ca-nad.nada .f4,.ca-nad.nada .fr img{animation-duration:var(--dur,1.6s)}
 @media (prefers-reduced-motion:reduce){.ca-nad.nada .ola{animation:none}}
 
-/* ===== Respiración: cada 3 brazadas la cabeza gira hacia un lado (imagen real) ===== */
-.ca-nad .resp{--m:url(img/respira-gorro.png);inset:auto;left:63.5%;top:38.9%;width:14%;height:auto;aspect-ratio:300/181;opacity:0;z-index:2}
-.ca-nad .resp img{filter:drop-shadow(0 .3cqw .3cqw rgba(0,30,60,.35))}
-.ca-nad.nada .resp{animation:ca-respira calc(var(--dur,1.6s)*3) ease-in-out infinite;animation-delay:calc(var(--ph,0)*-1s)}
-@keyframes ca-respira{0%,62%{opacity:0;transform:rotate(-8deg) scale(.92)}70%,84%{opacity:1;transform:none}92%,100%{opacity:0;transform:rotate(-8deg) scale(.92)}}
-@media (prefers-reduced-motion:reduce){.ca-nad.nada .resp{animation:none}}
 </style>
 </head>
 <body>
@@ -709,7 +703,7 @@ async function leer(){
 const GOTAS = [[-3.4,-4.2],[-1.8,-5.6],[0,-6.2],[1.6,-5.4],[3.2,-4],[-4.4,-1.8],[4.2,-2],[-.8,-3.2]];
 const nadadorSvg = () => '<span class="ola"></span><span class="estela"></span><span class="bur"><b></b><b></b><b></b></span><span class="spl"><i></i><i></i><i></i>'
   + GOTAS.map(([x,y])=>'<b style="--dx:'+x+'cqw;--dy:'+y+'cqw"></b>').join("") + '</span><span class="proa"></span><span class="pies"><i></i><i></i></span><span class="ondas"><i></i><i></i><i></i></span><span class="vee"></span>'
-  + [["1","nada-1"],["2","nada-2"],["3","nada-3"],["4","nada-4"],["s","salida-m"],["d","nadador-d"]].map(([c,k])=>'<div class="fr f'+c+'"><img src="img/'+k+(c==="s"?'.webp':'.png')+'" alt="">'+(/^[agb1-4]/.test(c)?'<span class="sumer"></span>':'')+(/^[1-4]$/.test(c)?'<span class="traje"></span>':'')+'<span class="gorro"></span></div>').join("") + '<div class="fr resp"><img src="img/respira.webp" alt=""><span class="gorro"></span></div>';
+  + [["1","nada-1"],["2","nada-2"],["3","nada-3"],["4","nada-4"],["s","salida-m"],["d","nadador-d"]].map(([c,k])=>'<div class="fr f'+c+'"><img src="img/'+k+(c==="s"?'.webp':'.png')+'" alt="">'+(/^[agb1-4]/.test(c)?'<span class="sumer"></span>':'')+(/^[1-4]$/.test(c)?'<span class="traje"></span>':'')+'<span class="gorro"></span></div>').join("");
 /* Geometría de la piscina dibujada. Anchos en % del ancho; altos en % del alto. */
 const AG = {L:5, R:91.5, T:5.5, B:94.5};      // el agua
 const BLOQUE = 94.15;                         // centro del trampolín (bloque de salida)
