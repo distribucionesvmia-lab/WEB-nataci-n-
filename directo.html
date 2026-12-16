@@ -538,7 +538,7 @@ body.tv .tv-cab{padding-top:.6rem;padding-bottom:.2rem}
 /* ===== Nadadoras: bañador entero (de mujer) del color del equipo, pintado sobre el cuerpo ===== */
 .ca-nad .traje{display:none;position:absolute;inset:0;pointer-events:none;background:var(--tc);mix-blend-mode:color;
   -webkit-mask:var(--t) center/100% 100% no-repeat;mask:var(--t) center/100% 100% no-repeat}
-.ca-nad.chica .traje{display:block}
+.ca-nad.chica .traje{display:none}
 .ca-nad .traje::after{content:"";position:absolute;inset:0;background:rgba(255,255,255,.18);mix-blend-mode:soft-light}
 .ca-nad .f1{--t:url(img/nada-1-traje.png)}.ca-nad .f2{--t:url(img/nada-2-traje.png)}.ca-nad .f3{--t:url(img/nada-3-traje.png)}.ca-nad .f4{--t:url(img/nada-4-traje.png)}
 </style>
@@ -972,6 +972,7 @@ function construir(){
     n.style.top = yCalle(i)+"%"; n.style.left = FIN(0)+"%";
     n.title = nombre(e); n.style.setProperty("--ph",((i*0.37)%1.4).toFixed(2)); n.style.setProperty("--i",i);
     n.innerHTML = nadadorSvg(); pool.appendChild(n);
+    if(i%2) [1,2,3,4].forEach(k=>{ const fr = n.querySelector(".f"+k); if(!fr) return; fr.querySelector("img").src = "img/nada-"+k+"-f.png"; fr.style.setProperty("--m","url(img/nada-"+k+"-f-gorro.png)"); });
     n._o = crearNadador(n, colorDeEq(e), i);
     const mt = el("div","ca-mt"); mt.dataset.id = e.id; mt.style.setProperty("--tc",colorDeEq(e)); mt.style.top = yCalle(i)+"%";
     mt.style.fontSize = Math.max(1.0, Math.min(2.1, G.lw*.2))+"cqw"; pool.appendChild(mt);
