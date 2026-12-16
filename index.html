@@ -2906,6 +2906,7 @@ R.persona = (hits) => { const d = D(), grupos = new Map();
   return {h:`<p>Sí, ${hits.length===1?"está en la lista":"he encontrado "+hits.length+" coincidencias"}:</p><ul>${lineas.join("")}</ul>${g.length>8?`<p>…y más.</p>`:""}<p><small>En la web solo aparece el nombre de pila y la inicial del apellido.</small></p>`}; };
 /* ---------- entender la pregunta ---------- */
 const INT = [
+  ["directo",  /\b(en directo|en vivo|directo|piscina virtual|seguir la carrera|ver la carrera|seguir el reto|ver el reto|resultados en vivo)\b/],
   ["gracias",  /\b(gracias|genial|perfecto|vale gracias|muchas gracias|ok gracias)\b/],
   ["creador",  /\b(quien te (ha |has )?(hizo|hecho|creo|creado|programo|programado|desarrollo|desarrollado|diseno|disenado|monto|invento|fabrico)\b|quien (esta )?detras|tu (creador|autor|dueno|programador|desarrollador)|quien es tu (creador|autor|dueno|padre|programador)|(creador|autor|programador|desarrollador) de (neo|la web|esta web|la pagina|esta pagina)|quien (ha |a )?(hecho|creado|programado|desarrollado|disenado) (neo|la web|esta web|la pagina|esta pagina|el chat))/],
   ["quien",    /\b(quien eres|que eres|eres una ia|eres un bot|como te llamas|neo)\b/],
@@ -2932,7 +2933,6 @@ const INT = [
   ["formato",  /\b(consiste|como funciona|que hay que hacer|que se hace|km|kilometros|largos|metros|distancia|cuanto (hay que )?nadar|relevos|reto|25)\b/],
   ["contacto", /\b(contacto|contactar|email|correo|telefono de la organizacion|escribir|dudas|preguntar a alguien)\b/],
   ["privacidad",/\b(datos|privacidad|fotos|publica|publicar|mi nombre|telefono|rgpd)\b/],
-  ["directo",  /\b(en directo|en vivo|directo|piscina virtual|seguir la carrera|ver la carrera|seguir el reto|ver el reto|resultados en vivo)\b/],
   ["video",    /\b(video|videos)\b/]
 ];
 
