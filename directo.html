@@ -524,6 +524,16 @@ body.tv .mc-frase,body.tv .mc-marcas{display:none}
 body.tv .tv-marc{padding:.5rem 1.2rem .3rem;margin-bottom:.4rem}
 body.tv .tv-tit small{display:none}
 body.tv .tv-cab{padding-top:.6rem;padding-bottom:.2rem}
+
+/* ===== Cuerpo bajo el agua: piernas y tronco teñidos de azul, con reflejos que pasan por encima; cabeza y brazo fuera ===== */
+.ca-nad .f1 .sumer,.ca-nad .f2 .sumer,.ca-nad .f3 .sumer,.ca-nad .f4 .sumer{opacity:1;
+  background:linear-gradient(90deg,rgba(70,190,240,.5) 0%,rgba(70,190,240,.4) 35%,rgba(80,195,240,.28) 55%,rgba(90,200,245,.1) 66%,rgba(90,200,245,0) 72%)}
+.ca-nad .sumer::after{content:"";position:absolute;inset:0;background:url(img/agua-luz.webp) 0 0/40% auto repeat;mix-blend-mode:screen;opacity:.3;
+  -webkit-mask:linear-gradient(90deg,#000 0,#000 60%,transparent 76%);mask:linear-gradient(90deg,#000 0,#000 60%,transparent 76%);animation:ca-luzc 6s linear infinite}
+@keyframes ca-luzc{to{background-position:100% 30%}}
+.ca-nad .f1 img,.ca-nad .f2 img,.ca-nad .f3 img,.ca-nad .f4 img{filter:drop-shadow(0 1.2cqw .7cqw rgba(0,35,80,.35)) saturate(.9)}
+.ca-nad .gorro{z-index:1}
+@media (prefers-reduced-motion:reduce){.ca-nad .sumer::after{animation:none}}
 </style>
 </head>
 <body>
