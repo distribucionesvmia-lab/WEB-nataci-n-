@@ -115,7 +115,12 @@ body.juez .ca-juez{margin:0;border:0;padding:0}
   .tv-vuelve .v-l{display:none}
   .tv-marc{position:sticky;top:0;z-index:20;grid-template-columns:1fr 1fr;gap:.2rem .9rem;margin:0 0 .6rem;padding:.55rem .8rem .5rem;border-radius:0 0 .9rem .9rem;background:rgba(9,36,72,.96);backdrop-filter:blur(6px);box-shadow:0 .4rem 1rem rgba(0,0,0,.35)}
   .mc-cab{display:block;line-height:1.1}
-  .mc-cab span{display:block;font-size:.6rem;letter-spacing:.08em}
+  .mc-cab span{display:block;font-size:.6rem;letter-spacing:.08em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mc-bloque{display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+}
+@media (max-width:400px){
+  .tv-tit b{font-size:1rem}
+  .mc-cab{white-space:nowrap}
   .mc-cab b{font-size:1.55rem;margin-right:.3rem}
   .mc-cab small{font-size:.72rem}
   .mc-pista{height:.55rem;margin:.35rem 0 .15rem}
@@ -392,7 +397,7 @@ body.juez .ca-juez{margin:0;border:0;padding:0}
 <p class="tv-aviso" id="tv-aviso" role="status"></p>
 <section class="tv-marc" id="tv-marc" aria-label="Progreso entre todos los equipos y dinero recaudado">
   <div class="mc-bloque">
-    <div class="mc-cab"><span>Entre todos los equipos llevamos</span><b id="mc-km">0 km</b><small>de 10 km</small></div>
+    <div class="mc-cab"><span>Entre todos llevamos</span><b id="mc-km">0 km</b><small>de 10 km</small></div>
     <div class="mc-pista" id="mc-pista-km" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" aria-label="Media de kilómetros de todos los equipos">
       <i id="mc-barra-km"></i><span class="mc-punto" id="mc-punto"></span>
       <div class="mc-marcas" aria-hidden="true"><em>0</em><em>1</em><em>2</em><em>3</em><em>4</em><em>5</em><em>6</em><em>7</em><em>8</em><em>9</em><em>10 km</em></div>
