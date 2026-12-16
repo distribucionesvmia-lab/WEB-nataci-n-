@@ -404,6 +404,33 @@ body.juez .ca-juez{margin:0;border:0;padding:0}
 /* Nombres largos sin espacios: se parten y no ensanchan la página */
 .ca-rank .nm,.ca-juez .fila span{min-width:0;overflow-wrap:anywhere}
 .ca-rank li{min-width:0}
+
+/* ===== Estética renovada de la piscina y del nadador (dic-2026) ===== */
+/* Agua más profunda y con azulejo, rebosadero oscuro y borde de piedra clara */
+.ca-base{background:
+  radial-gradient(120% 70% at 50% -10%,rgba(255,255,255,.28),rgba(255,255,255,0) 60%),
+  repeating-linear-gradient(0deg,rgba(255,255,255,.11) 0 .12cqw,transparent .12cqw 2.2cqw),
+  repeating-linear-gradient(90deg,rgba(255,255,255,.11) 0 .12cqw,transparent .12cqw 2.2cqw),
+  linear-gradient(180deg,#2ccaf2 0%,#139fdc 45%,#0b78c0 100%);
+  box-shadow:inset 0 0 0 .45cqw rgba(6,55,105,.55),inset 0 1.2cqw 2.2cqw rgba(0,40,90,.35),0 0 0 .6cqw #f2f7fa,0 0 0 .75cqw #c9d9e4,0 0 0 1.25cqw #e6eef3,0 1.2cqw 2.4cqw rgba(0,20,50,.35)}
+/* Líneas del fondo, como las negras reglamentarias */
+.ca-linea{background:rgba(6,28,62,.62)}
+/* El nombre pintado al fondo de la calle, más discreto (el nombre va ya con cada nadador) */
+.ca-nom{opacity:.22}
+/* Corcheras con flotadores redondos y brillo */
+.ca-cuerda{height:max(6px,1.15cqw);
+  background:radial-gradient(circle at 50% 30%,rgba(255,255,255,.95) 0 14%,rgba(255,255,255,.25) 30%,rgba(255,255,255,0) 55%) 0 0/1.15cqw 100%,
+    radial-gradient(circle at 50% 50%,#1f56d6 0 46%,transparent 48%) 0 0/2.3cqw 100%,
+    radial-gradient(circle at 50% 50%,#f4f7fb 0 46%,transparent 48%) 1.15cqw 0/2.3cqw 100%,linear-gradient(rgba(10,40,90,.35),rgba(10,40,90,.35)) 0 50%/100% 22% no-repeat;
+  box-shadow:0 .35cqw .4cqw rgba(0,35,75,.45)}
+.ca-cuerda::before,.ca-cuerda::after{background:
+  radial-gradient(circle at 50% 30%,rgba(255,255,255,.95) 0 14%,rgba(255,255,255,0) 55%) 0 0/1.15cqw 100%,
+  radial-gradient(circle at 50% 50%,#e0262e 0 46%,transparent 48%) 0 0/1.15cqw 100%}
+/* Nadador: contorno oscuro limpio en vez del halo de color, sombra en el agua y un aro de su color debajo */
+.ca-nad .sw{filter:drop-shadow(0 0 .1cqw rgba(6,28,62,.95)) drop-shadow(0 0 .05cqw rgba(6,28,62,.95)) drop-shadow(0 1.1cqw .5cqw rgba(0,35,80,.38))}
+.ca-nad::before{content:"";position:absolute;left:-2%;right:18%;top:8%;bottom:8%;border-radius:50%;
+  background:radial-gradient(ellipse at 70% 50%,color-mix(in srgb,var(--tc) 55%,transparent),transparent 70%);opacity:.75;filter:blur(.4cqw);pointer-events:none}
+.ca-nad .fa img,.ca-nad .fb img,.ca-nad .fa2 img,.ca-nad .fb2 img,.ca-nad .fg img,.ca-nad .fd img,.ca-nad .fs img{filter:drop-shadow(0 0 .1cqw rgba(6,28,62,.95)) drop-shadow(0 .5cqw .4cqw rgba(0,30,60,.35))}
 </style>
 </head>
 <body>
@@ -554,7 +581,7 @@ function geo(){
   const N = eqs.length || 6;                                          // una calle por equipo inscrito
   const A = pool && pool.clientHeight ? pool.clientWidth/pool.clientHeight : 1.6;
   const lane = (AG.B-AG.T)/N, lw = lane/A;                          // alto de una calle (en % del alto y en % del ancho)
-  const W = Math.min(26, Math.max(9, lw*.78*520/158));               // largo del nadador: que quepa entre las dos corcheras
+  const W = Math.min(28, Math.max(10, lw*.9*520/158));               // largo del nadador: que quepa entre las dos corcheras
   G = {N, A, lane, lw, W};
   if(!pool) return;
   const L0 = AG.R-W, bh = W*158/520;                                  // nadador en la salida; alto de su caja
