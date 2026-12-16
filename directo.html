@@ -445,6 +445,15 @@ body.juez .ca-juez{margin:0;border:0;padding:0}
 .ca-nad.nada .f1{animation-name:ca-p0}.ca-nad.nada .f2{animation-name:ca-p1}.ca-nad.nada .f3{animation-name:ca-p2}.ca-nad.nada .f4{animation-name:ca-p3}
 .ca-nad .sumer{opacity:.5}
 @media (prefers-reduced-motion:reduce){.ca-nad.nada .f2,.ca-nad.nada .f3,.ca-nad.nada .f4{animation:none;opacity:0}.ca-nad.nada .f1{animation:none;opacity:1}}
+
+/* ===== Agua realista: fondo de azulejo con reflejos animados + capa de luz en movimiento ===== */
+.ca-base{background:
+  linear-gradient(180deg,#9fe3ff,#6cc9f5 60%,#4fb3ea),
+  url(img/agua-fondo.webp) 0 0/auto 34% repeat;background-blend-mode:multiply,normal}
+.ca-tinte{opacity:.35}
+.ca-agua .prof{opacity:.6}
+.ca-agua .c1{background:url(img/agua-luz.webp) 0 0/auto 46cqw repeat;opacity:.5;mix-blend-mode:screen;animation:ca-c1 120s linear infinite}
+.ca-agua .c2{display:none}
 </style>
 </head>
 <body>
