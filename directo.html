@@ -431,6 +431,20 @@ body.juez .ca-juez{margin:0;border:0;padding:0}
 .ca-nad::before{content:"";position:absolute;left:-2%;right:18%;top:8%;bottom:8%;border-radius:50%;
   background:radial-gradient(ellipse at 70% 50%,color-mix(in srgb,var(--tc) 55%,transparent),transparent 70%);opacity:.75;filter:blur(.4cqw);pointer-events:none}
 .ca-nad .fa img,.ca-nad .fb img,.ca-nad .fa2 img,.ca-nad .fb2 img,.ca-nad .fg img,.ca-nad .fd img,.ca-nad .fs img{filter:drop-shadow(0 0 .1cqw rgba(6,28,62,.95)) drop-shadow(0 .5cqw .4cqw rgba(0,30,60,.35))}
+
+/* ===== Nadador realista (fotogramas de crol con fondo transparente; gorro y bañador se tiñen del color del equipo) ===== */
+.ca-nad .sw{display:none!important}
+.ca-nad .f1{--m:url(img/nada-1-gorro.png)}.ca-nad .f2{--m:url(img/nada-2-gorro.png)}.ca-nad .f3{--m:url(img/nada-3-gorro.png)}.ca-nad .f4{--m:url(img/nada-4-gorro.png)}
+.ca-nad .f1 .sumer{--im:url(img/nada-1.png)}.ca-nad .f2 .sumer{--im:url(img/nada-2.png)}.ca-nad .f3 .sumer{--im:url(img/nada-3.png)}.ca-nad .f4 .sumer{--im:url(img/nada-4.png)}
+.ca-nad .f1,.ca-nad .f2,.ca-nad .f3,.ca-nad .f4{opacity:0}
+.ca-nad .f1 img,.ca-nad .f2 img,.ca-nad .f3 img,.ca-nad .f4 img{filter:drop-shadow(0 0 .08cqw rgba(6,28,62,.7)) drop-shadow(0 1cqw .5cqw rgba(0,35,80,.4))}
+.ca-nad .f1 .gorro,.ca-nad .f2 .gorro,.ca-nad .f3 .gorro,.ca-nad .f4 .gorro{mix-blend-mode:multiply;filter:saturate(1.3)}
+.ca-nad.f-glide .f1,.ca-nad.f-swim .f1{opacity:1}
+.ca-nad.f-glide .f1{animation:ca-planea 1s ease-out both}
+.ca-nad.nada .f1,.ca-nad.nada .f2,.ca-nad.nada .f3,.ca-nad.nada .f4{animation:1.6s linear infinite;animation-delay:calc(var(--ph,0)*-1s)}
+.ca-nad.nada .f1{animation-name:ca-p0}.ca-nad.nada .f2{animation-name:ca-p1}.ca-nad.nada .f3{animation-name:ca-p2}.ca-nad.nada .f4{animation-name:ca-p3}
+.ca-nad .sumer{opacity:.5}
+@media (prefers-reduced-motion:reduce){.ca-nad.nada .f2,.ca-nad.nada .f3,.ca-nad.nada .f4{animation:none;opacity:0}.ca-nad.nada .f1{animation:none;opacity:1}}
 </style>
 </head>
 <body>
@@ -571,7 +585,7 @@ async function leer(){
 const GOTAS = [[-3.4,-4.2],[-1.8,-5.6],[0,-6.2],[1.6,-5.4],[3.2,-4],[-4.4,-1.8],[4.2,-2],[-.8,-3.2]];
 const nadadorSvg = () => '<span class="estela"></span><span class="bur"><b></b><b></b><b></b></span><span class="spl"><i></i><i></i><i></i>'
   + GOTAS.map(([x,y])=>'<b style="--dx:'+x+'cqw;--dy:'+y+'cqw"></b>').join("") + '</span><span class="proa"></span><span class="pies"><i></i><i></i></span>'
-  + [["s","nadador-s"],["d","nadador-d"]].map(([c,k])=>'<div class="fr f'+c+'"><img src="img/'+k+'.png" alt="">'+(/^[agb]/.test(c)?'<span class="sumer"></span>':'')+'<span class="gorro"></span></div>').join("");
+  + [["1","nada-1"],["2","nada-2"],["3","nada-3"],["4","nada-4"],["s","nadador-s"],["d","nadador-d"]].map(([c,k])=>'<div class="fr f'+c+'"><img src="img/'+k+'.png" alt="">'+(/^[agb1-4]/.test(c)?'<span class="sumer"></span>':'')+'<span class="gorro"></span></div>').join("");
 /* Geometría de la piscina dibujada. Anchos en % del ancho; altos en % del alto. */
 const AG = {L:5, R:91.5, T:5.5, B:94.5};      // el agua
 const BLOQUE = 94.15;                         // centro del trampolín (bloque de salida)
