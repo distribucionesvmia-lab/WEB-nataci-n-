@@ -49,13 +49,31 @@ img{max-width:100%;display:block}
 .tv-full:hover{background:rgba(255,255,255,.2)}
 :fullscreen .tv-full{display:none}
 
+/* Marcadores de arriba: kilómetros entre todos y dinero recaudado */
+.tv-marc{display:grid;grid-template-columns:1fr 1fr;gap:.6rem 1.6rem;margin:.2rem 2rem .8rem;padding:.8rem 1.2rem .7rem;border-radius:1rem;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18)}
+.mc-cab{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap}
+.mc-cab span{font:700 .78rem var(--body);letter-spacing:.12em;text-transform:uppercase;color:#bcd3ea}
+.mc-cab b{font:900 2rem/1 var(--display);font-variant-numeric:tabular-nums}
+.mc-cab small{font:600 .9rem var(--body);color:#bcd3ea}
+.mc-pista{position:relative;height:.9rem;margin:.5rem 0 1.15rem;border-radius:99px;background:rgba(255,255,255,.16)}
+.mc-pista i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:99px;background:linear-gradient(90deg,#3fa1ef,#7fd1ff);transition:width .5s linear}
+.mc-eur .mc-pista{margin-bottom:.5rem}
+.mc-eur .mc-pista i{background:linear-gradient(90deg,#ec6219,#ffb347)}
+.mc-punto{position:absolute;top:50%;left:0;width:1.25rem;height:1.25rem;margin:-.625rem 0 0 -.625rem;border-radius:50%;background:#fff;border:.2rem solid #1a6fc0;box-shadow:0 .2rem .6rem rgba(0,0,0,.35);transition:left .5s linear}
+.mc-marcas{position:absolute;left:0;right:0;top:1.05rem;display:flex;justify-content:space-between;font:600 .68rem var(--body);color:#9fbada}
+.mc-marcas em{font-style:normal;width:0;display:flex;justify-content:center;white-space:nowrap}
+.mc-marcas em:last-child{justify-content:flex-end}
+.mc-frase{grid-column:1/-1;margin:0;font:600 .95rem var(--body);color:#e6f1fb;text-align:center}
+@media (max-width:900px){.tv-marc{grid-template-columns:1fr;margin:.2rem 1rem .8rem}.mc-cab b{font-size:1.6rem}.mc-marcas em:nth-child(even){visibility:hidden}}
+@media (prefers-reduced-motion:reduce){.mc-pista i,.mc-punto{transition:none}}
+
 /* Piscina + lateral */
 .tv-main{display:grid;grid-template-columns:minmax(0,1fr) 24rem;gap:1.6rem;padding:0 2rem 1rem;align-items:start}
 /* En la pantalla grande no hay nada que desplazar: todo cabe y nada se mueve de sitio */
 @media (min-width:901px){html,body{height:100%;overflow:hidden}body.juez{overflow:auto}html:has(body.juez){overflow:auto}}
 .carrera .ca-estado{min-height:5.6em}
 .tv-pis{min-width:0}
-.tv-pis .ca-pool{width:min(100%,calc((100vh - 11.5rem) * var(--ar)));margin-left:auto;margin-right:auto}
+.tv-pis .ca-pool{width:min(100%,calc((100vh - 18rem) * var(--ar)));margin-left:auto;margin-right:auto}
 .tv-lado{display:grid;gap:.8rem;align-content:start}
 .tv-lado h2{margin:.4rem 0 0;font:800 1.15rem/1 var(--display);text-transform:uppercase;letter-spacing:.14em;color:#bcd3ea}
 .carrera .ca-estado{margin:0;font-size:.95rem;box-shadow:0 .4rem 1.4rem rgba(0,0,0,.18)}
@@ -345,6 +363,20 @@ body.juez .ca-juez{margin:0;border:0;padding:0}
   <button class="tv-full" id="tv-full" type="button">Pantalla completa</button>
 </header>
 <p class="tv-aviso" id="tv-aviso" role="status"></p>
+<section class="tv-marc" id="tv-marc" aria-label="Progreso entre todos los equipos y dinero recaudado">
+  <div class="mc-bloque">
+    <div class="mc-cab"><span>Entre todos los equipos llevamos</span><b id="mc-km">0 km</b><small>de 10 km</small></div>
+    <div class="mc-pista" id="mc-pista-km" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" aria-label="Media de kilómetros de todos los equipos">
+      <i id="mc-barra-km"></i><span class="mc-punto" id="mc-punto"></span>
+      <div class="mc-marcas" aria-hidden="true"><em>0</em><em>1</em><em>2</em><em>3</em><em>4</em><em>5</em><em>6</em><em>7</em><em>8</em><em>9</em><em>10 km</em></div>
+    </div>
+  </div>
+  <div class="mc-bloque mc-eur">
+    <div class="mc-cab"><span>Recaudado para ADIVA</span><b id="mc-eur">0 €</b><small id="mc-eur-de"></small></div>
+    <div class="mc-pista" role="progressbar" aria-valuemin="0" aria-valuenow="0" aria-label="Dinero recaudado hasta el total previsto" id="mc-pista-eur"><i id="mc-barra-eur"></i></div>
+  </div>
+  <p class="mc-frase" id="mc-frase"></p>
+</section>
 <main class="tv-main carrera" id="carrera">
   <section class="tv-pis">
     <div class="ca-pool" id="ca-pool" role="img" aria-label="Piscina en horizontal con un nadador por equipo; cuanto más a la izquierda, más metros lleva"></div>
@@ -364,7 +396,9 @@ body.juez .ca-juez{margin:0;border:0;padding:0}
 </footer>
 
 <script>
-const CONFIG = { ENDPOINT: "https://script.google.com/macros/s/AKfycbwIngcReI23no4P-rYI46jW2lkSNd4eXkBCsS0ZKqQWyEYDrURtZ5yQvafPSqd7QzcjVg/exec" };
+const CONFIG = { ENDPOINT: "https://script.google.com/macros/s/AKfycbwIngcReI23no4P-rYI46jW2lkSNd4eXkBCsS0ZKqQWyEYDrURtZ5yQvafPSqd7QzcjVg/exec",
+  /* Donación estimada a ADIVA (la misma cuenta que «Cuentas claras» de la web): ingresos sin el efectivo de Clarios + ese efectivo menos 10 € por cada integrante de Clarios Memesa (que paga su inscripción) − gastos */
+  INGRESOS_SIN_CLARIOS_EFECTIVO: 2750.65, EFECTIVO_CLARIOS: 130, GASTOS: 826.25 };
 const demo = !CONFIG.ENDPOINT;
 if(/[?&]juez\b/.test(location.search)) document.body.classList.add("juez");
 function el(tag,cls,txt){ const e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
@@ -760,6 +794,31 @@ function ordenar(t){
   return eqs.map(e=>({e,m:metros(e.id,t),l:llegada(e.id)})).sort((a,b)=>b.m-a.m||a.l-b.l);
 }
 function hora(ms){ return new Date(ms).toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit"}); }
+/* Marcadores de arriba: media de km de todos los equipos y dinero que va "llegando" a la vez que ellos */
+const nfe = (v,d) => { const [e,f] = v.toFixed(d).split("."); return e.replace(/\B(?=(\d{3})+(?!\d))/g,".")+(f?","+f:""); };
+function totalADIVA(){
+  const cl = eqs.find(e=>calleDe(e.nombre)===5), n = Math.min(10, cl ? cl.miembros.length : 0);
+  return CONFIG.INGRESOS_SIN_CLARIOS_EFECTIVO + (CONFIG.EFECTIVO_CLARIOS - n*10) - CONFIG.GASTOS;
+}
+function marcadores(r){
+  if(!$c("mc-km")) return;
+  const media = r.length ? r.reduce((a,x)=>a+x.m,0)/r.length : 0, p = Math.max(0,Math.min(1,media/META)), total = totalADIVA();
+  const llegado = p>=.9995, eur = llegado ? total : Math.floor(total*p);
+  $c("mc-km").textContent = nfe(media/1000,1)+" km";
+  $c("mc-barra-km").style.width = (p*100)+"%"; $c("mc-punto").style.left = (p*100)+"%";
+  $c("mc-pista-km").setAttribute("aria-valuenow",nfe(media/1000,1));
+  $c("mc-eur").textContent = llegado ? nfe(total,2)+" €" : nfe(eur,0)+" €";
+  $c("mc-eur-de").textContent = "de "+nfe(total,2)+" €";
+  $c("mc-barra-eur").style.width = (p*100)+"%";
+  const pe = $c("mc-pista-eur"); pe.setAttribute("aria-valuemax",nfe(total,2)); pe.setAttribute("aria-valuenow",nfe(eur,0));
+  let f;
+  if(!r.length || S.estado==="esperando") f = "Cuando empecemos a nadar, cada kilómetro que consigamos entre todos los equipos sumará dinero para ADIVA.";
+  else if(llegado) f = "¡Reto cumplido! Entre todos hemos nadado los 10 km y recaudado "+nfe(total,2)+" € para ADIVA. ¡Gracias, equipos!";
+  else if(p>=.75) f = "¡Ya casi! Entre todos estamos a punto de completar el reto.";
+  else if(p>=.5) f = "¡Pasamos de la mitad! Seguimos nadando juntos y la recaudación sigue creciendo.";
+  else f = "Cada brazada de cada equipo suma: nadamos juntos para llegar a los 10 km y a la meta solidaria.";
+  $c("mc-frase").textContent = f;
+}
 function render(){
   const f = eqs.map(e=>e.id+":"+e.nombre).join("|");
   if(f!==firma){ firma = f; construir(); }
@@ -855,6 +914,7 @@ function render(){
   } else est.classList.remove("espera","marcha","gana","fin"), est.classList.add(cls);
   if(claseVista!==null && cls!==claseVista && (cls==="gana"||cls==="fin")) setTimeout(confeti,300);
   claseVista = cls;
+  marcadores(r);
   if(rapido && !render._t){ render._t = setTimeout(()=>{ render._t = null; render(); },150); }
 }
 const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
