@@ -64,7 +64,6 @@ img{max-width:100%;display:block}
 .mc-marcas em{font-style:normal;width:0;display:flex;justify-content:center;white-space:nowrap}
 .mc-marcas em:last-child{justify-content:flex-end}
 .mc-frase{grid-column:1/-1;margin:0;font:600 .95rem var(--body);color:#e6f1fb;text-align:center}
-@media (max-width:900px){.tv-marc{grid-template-columns:1fr;margin:.2rem 1rem .8rem}.mc-cab b{font-size:1.6rem}.mc-marcas em:nth-child(even){visibility:hidden}}
 @media (prefers-reduced-motion:reduce){.mc-pista i,.mc-punto{transition:none}}
 
 /* Piscina + lateral */
@@ -101,6 +100,26 @@ body.juez .ca-juez{margin:0;border:0;padding:0}
   .tv-pie{flex-direction:column;gap:.5rem;padding:0 1rem 1rem}
   .tv-juez{margin:0 1rem 1.5rem}
   .tv-aviso{margin:0 1rem .8rem}
+}
+/* Móvil: cabecera pequeña y marcadores compactos y fijos arriba, para que la piscina se vea enseguida */
+@media (max-width:900px){
+  .tv-cab{padding:.55rem .8rem .4rem;gap:.55rem;flex-wrap:nowrap}
+  .tv-logo{width:2.3rem;height:2.3rem;padding:.2rem;border-radius:.6rem}
+  .tv-tit b{font-size:1.15rem;line-height:1.05}
+  .tv-tit small{display:none}
+  .tv-hora{font-size:1.15rem}
+  .tv-vuelve{font-size:.8rem}
+  .tv-vuelve .v-l{display:none}
+  .tv-marc{position:sticky;top:0;z-index:20;grid-template-columns:1fr 1fr;gap:.2rem .9rem;margin:0 0 .6rem;padding:.55rem .8rem .5rem;border-radius:0 0 .9rem .9rem;background:rgba(9,36,72,.96);backdrop-filter:blur(6px);box-shadow:0 .4rem 1rem rgba(0,0,0,.35)}
+  .mc-cab{display:block;line-height:1.1}
+  .mc-cab span{display:block;font-size:.6rem;letter-spacing:.08em}
+  .mc-cab b{font-size:1.55rem;margin-right:.3rem}
+  .mc-cab small{font-size:.72rem}
+  .mc-pista{height:.55rem;margin:.35rem 0 .15rem}
+  .mc-eur .mc-pista{margin-bottom:.15rem}
+  .mc-punto{width:.95rem;height:.95rem;margin:-.475rem 0 0 -.475rem;border-width:.15rem}
+  .mc-marcas{display:none}
+  .mc-frase{font-size:.78rem;line-height:1.25;margin-top:.15rem}
 }
 
 /* ===== La carrera en directo ===== */
@@ -359,7 +378,7 @@ body.juez .ca-juez{margin:0;border:0;padding:0}
     <small>Club Triatlón Bomberos Valladolid · Piscina cubierta de Medina del Campo · <i>a beneficio de ADIVA</i></small>
   </div>
   <div class="tv-hora" id="tv-hora" aria-label="Hora actual"></div>
-  <a class="tv-vuelve" href="index.html">← Volver a la web</a>
+  <a class="tv-vuelve" href="index.html">← <span class="v-l">Volver a la </span>web</a>
   <button class="tv-full" id="tv-full" type="button">Pantalla completa</button>
 </header>
 <p class="tv-aviso" id="tv-aviso" role="status"></p>

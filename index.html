@@ -802,15 +802,33 @@ footer{margin-top:60px;padding:40px 22px;background:#082646}
 #inscripcion .tabla-busca .btn.soy,#inscripcion .buscan-card .btn{border-radius:99px}
 
 /* Botón de arriba del todo: carrera en directo (piscina virtual) */
-.directo-btn{display:flex;align-items:center;gap:12px;margin:10px 0 4px;padding:12px 16px;border-radius:14px;background:linear-gradient(135deg,#d62828,#ec6219);color:#fff;text-decoration:none;box-shadow:0 8px 22px rgba(214,40,40,.32)}
-.directo-btn:hover,.directo-btn:focus-visible{filter:brightness(1.06)}
-.dv-punto{flex:none;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 0 rgba(255,255,255,.8);animation:dv-late 1.6s infinite}
-@keyframes dv-late{0%{box-shadow:0 0 0 0 rgba(255,255,255,.75)}70%{box-shadow:0 0 0 12px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
-.dv-txt{display:flex;flex-direction:column;flex:1;min-width:0;line-height:1.25}
-.dv-txt b{font:800 1.05rem var(--body)}
-.dv-txt small{font:500 .82rem var(--body);opacity:.92}
-.dv-flecha{flex:none;font:700 1.9rem/1 var(--body)}
-@media (prefers-reduced-motion:reduce){.dv-punto{animation:none}}
+.directo-btn{position:relative;display:grid;gap:6px;margin:10px 0 6px;padding:16px 18px 14px;border-radius:18px;overflow:hidden;isolation:isolate;color:#fff;text-decoration:none;
+  background:radial-gradient(120% 140% at 100% 0%,#2f8fe0 0%,rgba(47,143,224,0) 55%),linear-gradient(135deg,#082a52,#0f4a8a);
+  border:1px solid rgba(255,255,255,.18);box-shadow:0 14px 34px rgba(8,42,82,.38),inset 0 1px 0 rgba(255,255,255,.2);
+  transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+.directo-btn:hover,.directo-btn:focus-visible{transform:translateY(-2px);box-shadow:0 18px 40px rgba(8,42,82,.46),inset 0 1px 0 rgba(255,255,255,.25)}
+.directo-btn:active{transform:translateY(0) scale(.99)}
+.dv-fila{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px}
+.dv-pill{display:inline-flex;align-items:center;gap:7px;padding:4px 11px 4px 9px;border-radius:99px;background:#e11d2e;font:800 .72rem var(--body);letter-spacing:.14em;box-shadow:0 0 0 0 rgba(225,29,46,.6);animation:dv-aro 2s infinite}
+.dv-punto{width:9px;height:9px;border-radius:50%;background:#fff;animation:dv-parp 1s steps(2,jump-none) infinite}
+.dv-tag{font:600 .74rem var(--body);color:#cfe3f7;letter-spacing:.02em}
+.dv-tit{font:900 clamp(1.7rem,6.6vw,2.4rem)/1 var(--display);font-style:italic;text-transform:uppercase;letter-spacing:.01em}
+.dv-sub{font:500 .9rem/1.3 var(--body);color:#dbeafa;max-width:34ch}
+.dv-cta{display:inline-flex;align-items:center;justify-self:start;gap:8px;margin-top:6px;padding:10px 18px;border-radius:99px;background:#fff;color:#0c3563;font:800 .95rem var(--body);box-shadow:0 6px 16px rgba(0,0,0,.25);transition:gap .2s var(--ease),background .2s}
+.directo-btn:hover .dv-cta,.directo-btn:focus-visible .dv-cta{gap:13px;background:#fff3e6}
+/* Mini piscina con nadadores de colores (decoración) */
+.dv-piscina{display:grid;gap:5px;margin-top:10px;padding:7px 0;border-radius:8px;background:rgba(255,255,255,.1);position:relative;overflow:hidden;z-index:-1}
+.dv-piscina i{position:relative;display:block;height:5px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.35) 0 6px,transparent 6px 12px)}
+.dv-piscina i::after{content:"";position:absolute;top:-2px;left:0;width:22px;height:9px;border-radius:99px 6px 6px 99px;background:var(--c);box-shadow:0 0 10px var(--c),-12px 0 10px -4px rgba(255,255,255,.55);animation:dv-nada var(--d) linear var(--r) infinite}
+@keyframes dv-nada{from{left:-24px}to{left:100%}}
+@keyframes dv-parp{50%{opacity:.25}}
+@keyframes dv-aro{0%{box-shadow:0 0 0 0 rgba(225,29,46,.55)}70%{box-shadow:0 0 0 10px rgba(225,29,46,0)}100%{box-shadow:0 0 0 0 rgba(225,29,46,0)}}
+@media (min-width:700px){
+  .directo-btn{grid-template-columns:1fr minmax(200px,38%);grid-template-areas:"fila piscina" "tit piscina" "sub piscina" "cta piscina";align-items:center;column-gap:26px;padding:20px 24px}
+  .dv-fila{grid-area:fila}.dv-tit{grid-area:tit}.dv-sub{grid-area:sub}.dv-cta{grid-area:cta}
+  .dv-piscina{grid-area:piscina;margin:0;align-self:stretch;align-content:center;gap:9px;padding:14px 0}
+}
+@media (prefers-reduced-motion:reduce){.dv-pill,.dv-punto,.dv-piscina i::after{animation:none}.dv-piscina i::after{left:40%}}
 
 /* Vídeo */
 .video-card{display:grid;grid-template-columns:1fr;gap:22px;justify-items:center;text-align:center}
@@ -1626,9 +1644,17 @@ main,footer{overflow-wrap:anywhere}
 <div class="wrap">
 
   <a class="directo-btn" href="directo.html">
-    <span class="dv-punto" aria-hidden="true"></span>
-    <span class="dv-txt"><b>Ver la carrera en directo</b><small>Sigue a los equipos nadando en la piscina virtual · no es un vídeo</small></span>
-    <span class="dv-flecha" aria-hidden="true">›</span>
+    <span class="dv-fila">
+      <span class="dv-pill"><i class="dv-punto" aria-hidden="true"></i>EN DIRECTO</span>
+      <span class="dv-tag">Piscina virtual · no es un vídeo</span>
+    </span>
+    <b class="dv-tit">Ver la carrera en directo</b>
+    <span class="dv-sub">Mira a los equipos nadando y cómo sube lo recaudado para ADIVA</span>
+    <span class="dv-cta">Entrar en la piscina <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    <span class="dv-piscina" aria-hidden="true">
+      <i style="--c:#fdf403;--d:9s;--r:-1s"></i><i style="--c:#3b5bff;--d:7.5s;--r:-4s"></i><i style="--c:#54fc02;--d:10s;--r:-6s"></i>
+      <i style="--c:#ca03fc;--d:8.5s;--r:-2s"></i><i style="--c:#fcb305;--d:7s;--r:-5s"></i><i style="--c:#ee0f12;--d:9.5s;--r:-3s"></i>
+    </span>
   </a>
 
   <div class="top">
