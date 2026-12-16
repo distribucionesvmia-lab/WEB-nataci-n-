@@ -801,6 +801,17 @@ footer{margin-top:60px;padding:40px 22px;background:#082646}
 #inscripcion .tabla-busca .tag{border-radius:99px;background:#fff0e5}
 #inscripcion .tabla-busca .btn.soy,#inscripcion .buscan-card .btn{border-radius:99px}
 
+/* Botón de arriba del todo: carrera en directo (piscina virtual) */
+.directo-btn{display:flex;align-items:center;gap:12px;margin:10px 0 4px;padding:12px 16px;border-radius:14px;background:linear-gradient(135deg,#d62828,#ec6219);color:#fff;text-decoration:none;box-shadow:0 8px 22px rgba(214,40,40,.32)}
+.directo-btn:hover,.directo-btn:focus-visible{filter:brightness(1.06)}
+.dv-punto{flex:none;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 0 rgba(255,255,255,.8);animation:dv-late 1.6s infinite}
+@keyframes dv-late{0%{box-shadow:0 0 0 0 rgba(255,255,255,.75)}70%{box-shadow:0 0 0 12px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+.dv-txt{display:flex;flex-direction:column;flex:1;min-width:0;line-height:1.25}
+.dv-txt b{font:800 1.05rem var(--body)}
+.dv-txt small{font:500 .82rem var(--body);opacity:.92}
+.dv-flecha{flex:none;font:700 1.9rem/1 var(--body)}
+@media (prefers-reduced-motion:reduce){.dv-punto{animation:none}}
+
 /* Vídeo */
 .video-card{display:grid;grid-template-columns:1fr;gap:22px;justify-items:center;text-align:center}
 .vd-txt p{color:var(--suave);max-width:46ch;margin:0 auto 18px}
@@ -1613,6 +1624,12 @@ main,footer{overflow-wrap:anywhere}
 <body>
 <div class="progreso" aria-hidden="true"><i id="progreso"></i></div>
 <div class="wrap">
+
+  <a class="directo-btn" href="directo.html">
+    <span class="dv-punto" aria-hidden="true"></span>
+    <span class="dv-txt"><b>Ver la carrera en directo</b><small>Sigue a los equipos nadando en la piscina virtual · no es un vídeo</small></span>
+    <span class="dv-flecha" aria-hidden="true">›</span>
+  </a>
 
   <div class="top">
     <img src="img/triatlon.jpg" alt="Club Triatlón Bomberos Valladolid">
@@ -2823,6 +2840,7 @@ R.apoyos = () => { const g = grupoLogos(); const L = a => (a&&a.length)?a.map(es
   return {h:`<ul><li><b>Organiza:</b> ${L(g.organiza)}</li><li><b>Con el apoyo de:</b> ${L(g.apoyo)}</li><li><b>Patrocinadores:</b> ${L(g.patro)}</li><li><b>Colaboradores con aportación económica:</b> ${L(g.colabDinero)}</li><li><b>Colaboradores con aportación en especie:</b> ${L(g.colabEspecie)}</li></ul><p>¡Gracias a todos!</p>`}; };
 R.contacto = () => { const m = correo(); return {h:`<p>Para cualquier duda puedes escribir a la organización${m?`: <a href="mailto:${escN(m)}">${escN(m)}</a>`:"."}</p>`}; };
 R.privacidad = () => ({h:`<p>En la web solo se publica tu <b>nombre de pila y la inicial de tu primer apellido</b>. El <b>email y el teléfono nunca se publican</b>: solo los ve la organización para gestionar la jornada.</p><p>Aparecer en fotos o vídeos es <b>opcional</b>: lo marcas (o no) al inscribirte.</p>`, a:[ir("Protección de datos","#privacidad")]});
+R.directo = () => ({h:`<p>El día del evento puedes <b>seguir la carrera en directo</b> desde tu móvil u ordenador: es una <b>piscina virtual</b> en la que ves a los equipos nadando y el ranking al momento. No es un vídeo.</p>`, a:[ir("Ver la carrera en directo","directo.html")]});
 R.video = () => ({h:`<p>Tienes un vídeo de menos de un minuto que explica qué es Cien por Cien Solidarios, quién lo apoya y cómo apuntarte. Y también está la <b>presentación del evento emitida por TelemedinaCanal9</b>, justo debajo, para reproducirla en la propia web.</p>`, a:[ir("Ver el vídeo",".video-card"),ir("Ver TelemedinaCanal9",".tvc-card")]});
 R.gracias = () => ({h:`<p>¡A ti! 💙 Si tienes cualquier otra duda, aquí estoy. ¡Nos vemos en el agua!</p>`});
 R.sinNombre = () => ({h:`<p>No encuentro ese nombre en la lista de inscritos ahora mismo.</p><p>Ten en cuenta que en la web solo aparece el <b>nombre de pila y la inicial</b> del apellido. Si se apuntó hace un momento, prueba otra vez en unos segundos.</p>`, s:["¿Cuántos inscritos hay?","¿Quién busca equipo?"]});
@@ -2887,6 +2905,7 @@ const INT = [
   ["formato",  /\b(consiste|como funciona|que hay que hacer|que se hace|km|kilometros|largos|metros|distancia|cuanto (hay que )?nadar|relevos|reto|25)\b/],
   ["contacto", /\b(contacto|contactar|email|correo|telefono de la organizacion|escribir|dudas|preguntar a alguien)\b/],
   ["privacidad",/\b(datos|privacidad|fotos|publica|publicar|mi nombre|telefono|rgpd)\b/],
+  ["directo",  /\b(en directo|en vivo|directo|piscina virtual|seguir la carrera|ver la carrera|resultados en vivo)\b/],
   ["video",    /\b(video|videos)\b/]
 ];
 
