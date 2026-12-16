@@ -81,6 +81,9 @@ img{max-width:100%;display:block}
 .tv-pie{display:flex;justify-content:space-between;gap:2rem;padding:0 2rem 1.2rem;color:#9fbada;font-size:.82rem}
 .tv-pie p{margin:0}
 .pi-nota{margin:0}
+.pi-juez{color:#fff;font:700 .85rem var(--body);text-decoration:none;border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:.45em 1em;white-space:nowrap;align-self:center}
+.pi-juez:hover{background:rgba(255,255,255,.12)}
+body.juez .pi-juez{display:none}
 .tv-aviso{margin:0 2rem .8rem;padding:.7rem 1rem;border-radius:.8rem;background:#fff3e6;color:#8a3a00;font-weight:600}
 .tv-aviso:empty{display:none}
 
@@ -378,6 +381,7 @@ body.juez .ca-juez{margin:0;border:0;padding:0}
     <small>Club Triatlón Bomberos Valladolid · Piscina cubierta de Medina del Campo · <i>a beneficio de ADIVA</i></small>
   </div>
   <div class="tv-hora" id="tv-hora" aria-label="Hora actual"></div>
+  <a class="pi-juez" href="directo.html?juez&v=2">Juez</a>
   <a class="tv-vuelve" href="index.html">← <span class="v-l">Volver a la </span>web</a>
   <button class="tv-full" id="tv-full" type="button">Pantalla completa</button>
 </header>
