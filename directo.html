@@ -286,6 +286,11 @@ body.juez .ca-juez{margin:0;border:0;padding:0}
   box-shadow:0 0 0 .22cqw var(--tc),0 .3cqw .9cqw rgba(0,30,60,.3);
   transition:left 1s linear,opacity .4s ease,transform .4s cubic-bezier(.3,1.4,.5,1)}
 .ca-mt.ver{opacity:1;transform:translate(-100%,-50%) scale(1)}
+.ca-mt{display:flex;align-items:center;gap:.55em;padding:.35em .8em .35em .55em}
+.ca-mt .eq{display:inline-flex;align-items:center;gap:.35em;font-weight:800;color:#0c3563;text-transform:uppercase;letter-spacing:.02em;font-size:.85em}
+.ca-mt .eq i{width:.85em;height:.85em;border-radius:50%;background:var(--tc);box-shadow:0 0 0 .12em rgba(12,53,99,.25)}
+.ca-mt .m{color:#1a6fc0;font-weight:900}
+.nm-sub{display:block;font-weight:600;font-size:.8em;color:#5d7189;margin-top:.15em}
 .ca-mt.detras{transform:translate(0,-50%) scale(.6)}.ca-mt.detras.ver{transform:translate(0,-50%) scale(1)}
 .ca-mt.ajuste{transition:left 2.4s cubic-bezier(.22,.9,.24,1),opacity .4s ease,transform .4s ease}
 @media (prefers-reduced-motion:reduce){.ca-mt{transition:none}}
@@ -471,6 +476,9 @@ function metros(id,t){
 }
 const llegada = id => { if(S.estado==="cerrada") return (S.llegada||{})[id]||Infinity; const b=S.base[id]; return b ? b.t+(META-b.m)/RITMO : Infinity; };
 const nombre = e => e.nombre || ("Equipo "+e.id);
+/* Nombre corto del equipo para la etiqueta que acompaña a cada nadador */
+const CORTOS = {1:"Bob Esponja",2:"Las Orcas",3:"Los Peces",4:"Atómico",5:"Clarios Memesa",6:"La Rebe",7:"Espesit@s"};
+const corto = e => { const c = calleDe(e.nombre); if(c && CORTOS[c]) return CORTOS[c]; const n = nombre(e); return n.length>16 ? n.slice(0,15)+"…" : n; };
 
 /* ---- comunicación (con la hoja de Google, o en este navegador en modo demostración) ---- */
 function demoServidor(d){
@@ -799,7 +807,7 @@ function construir(){
     n.innerHTML = nadadorSvg(); pool.appendChild(n);
     n._o = crearNadador(n, colorDeEq(e), i);
     const mt = el("div","ca-mt"); mt.dataset.id = e.id; mt.style.setProperty("--tc",colorDeEq(e)); mt.style.top = yCalle(i)+"%";
-    mt.style.fontSize = Math.max(1.05, Math.min(1.75, G.lw*.17))+"cqw"; pool.appendChild(mt);
+    mt.style.fontSize = Math.max(1.25, Math.min(2.1, G.lw*.2))+"cqw"; pool.appendChild(mt);
   });
   { const sa = el("div","ca-salida"); sa.setAttribute("aria-hidden","true"); sa.appendChild(el("span","","¡Salida!")); pool.appendChild(sa); }
   { const rj = el("div","ca-reloj"); rj.id = "ca-reloj"; rj.append(el("i","pto"), el("span","tx"), el("span","tm")); pool.appendChild(rj); }
@@ -886,8 +894,8 @@ function render(){
       const detras = ps.x < 13;
       mt.classList.toggle("detras", detras);
       mt.style.left = (detras ? ps.x+G.W+.4 : ps.x-.4)+"%";
-      const txt = (en && !fin ? "≈ " : "")+fm(x.m);
-      if(mt.textContent!==txt) mt.textContent = txt;
+      const txt = corto(x.e)+"|"+(en && !fin ? "≈ " : "")+fm(x.m);
+      if(mt.dataset.t!==txt){ mt.dataset.t = txt; const [a,b] = txt.split("|"); mt.innerHTML = '<span class="eq"><i></i>'+esc(a)+'</span><span class="m">'+b+'</span>'; }
       mt.classList.toggle("ver", fase==="swim" && (x.m>0 || cerr));
     }
   });
@@ -907,7 +915,7 @@ function render(){
     if(!li){ li = el("li"); li.dataset.id = x.e.id; li.append(el("span","pos"), el("i","ch"), el("span","nm"), el("span","mt"), el("span","bar")); }
     li.style.setProperty("--tc",colorDeEq(x.e)); li.style.setProperty("--p",(x.m/META).toFixed(4));
     li.querySelector(".pos").textContent = String(i+1);
-    li.querySelector(".nm").textContent = nombre(x.e)+" · carril "+(eqs.indexOf(x.e)+1);
+    { const sub = "Calle "+(eqs.indexOf(x.e)+1)+(x.m>=META ? " · ¡en meta!" : " · faltan "+(Math.max(0,META-x.m)/1000).toFixed(1).replace(".",",")+" km"), nm = li.querySelector(".nm"), k = nombre(x.e)+"|"+sub; if(nm.dataset.k!==k){ nm.dataset.k = k; nm.innerHTML = esc(nombre(x.e))+'<small class="nm-sub">'+sub+"</small>"; } }
     ponMetros(li, x.m, en?"≈ ":"");
     li._pos = i; if(rk.children[i]!==li) rk.insertBefore(li, rk.children[i]||null);
   });
