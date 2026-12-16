@@ -575,7 +575,7 @@ body.tv .tv-cab{padding-top:.6rem;padding-bottom:.2rem}
 }
 @media (max-width:900px){
   .tv-main{padding:0 .35rem 1rem}
-  .ca-pool{--ar:.95!important}
+  .ca-pool{--ar:.78!important}
   .tv-pis .ca-pool{margin-top:30px}
 }
 
@@ -599,6 +599,7 @@ body.tv .tv-cab{padding-top:.6rem;padding-bottom:.2rem}
 .ca-nad.nada .f3::after{-webkit-mask:url(img/nada-3.png) center/100% 100% no-repeat;mask:url(img/nada-3.png) center/100% 100% no-repeat}
 .ca-nad.nada .f4::after{-webkit-mask:url(img/nada-4.png) center/100% 100% no-repeat;mask:url(img/nada-4.png) center/100% 100% no-repeat}
 .ca-nad.nada .fs::after,.ca-nad.nada .fd::after{display:none}
+.ca-mt.arriba{transform:translate(-50%,-150%) scale(.6)}.ca-mt.arriba.ver{transform:translate(-50%,-150%) scale(1)}
 </style>
 </head>
 <body>
@@ -749,7 +750,7 @@ function geo(){
   const N = eqs.length || 6;                                          // una calle por equipo inscrito
   const A = pool && pool.clientHeight ? pool.clientWidth/pool.clientHeight : 1.6;
   const lane = (AG.B-AG.T)/N, lw = lane/A;                          // alto de una calle (en % del alto y en % del ancho)
-  const W = Math.min(30, Math.max(10, lw*1.2*520/158));               // largo del nadador: que quepa entre las dos corcheras
+  const W = Math.min(40, Math.max(10, lw*1.2*520/158));               // largo del nadador: que quepa entre las dos corcheras
   G = {N, A, lane, lw, W};
   if(!pool) return;
   const L0 = AG.R-W, bh = W*158/520;                                  // nadador en la salida; alto de su caja
@@ -1158,9 +1159,10 @@ function render(){
     const mt = pool.querySelector('.ca-mt[data-id="'+x.e.id+'"]');
     if(mt){
       if(nuevoAct){ mt.classList.add("ajuste"); clearTimeout(mt._aj); mt._aj = setTimeout(()=>mt.classList.remove("ajuste"),2500); }
-      const detras = ps.x < 13;
+      const movil = pool.clientWidth < 600, detras = !movil && ps.x < 13;
+      mt.classList.toggle("arriba", movil);
       mt.classList.toggle("detras", detras);
-      mt.style.left = (detras ? ps.x+G.W+.4 : ps.x-.4)+"%";
+      mt.style.left = (movil ? Math.min(80, Math.max(20, ps.x+G.W*.5)) : detras ? ps.x+G.W+.4 : ps.x-.4)+"%";   /* en móvil, centrada encima del nadador */
       const txt = corto(x.e)+"|"+(en && !fin ? "≈ " : "")+fm(x.m);
       if(mt.dataset.t!==txt){ mt.dataset.t = txt; const [a,b] = txt.split("|"); mt.innerHTML = '<span class="eq"><i></i>'+esc(a)+'</span><span class="m">'+b+'</span>'; }
       mt.classList.toggle("ver", fase==="swim" && (x.m>0 || cerr));
@@ -1310,7 +1312,7 @@ function ajustaAR(){
   if(innerWidth<=900){ pool.style.removeProperty("--ar"); pool.style.removeProperty("--k"); return; }
   const top = pool.getBoundingClientRect().top + scrollY, extra = document.body.classList.contains("tv") ? 150 : 20;
   const alto = Math.max(320, innerHeight - top - extra);
-  const tv = document.body.classList.contains("tv"), ar = tv ? Math.min(3.4, Math.max(1.6, pool.clientWidth/alto)) : Math.min(2.0, Math.max(1.6, pool.clientWidth/alto));   /* calles altas para que se lea bien cada una */
+  const tv = document.body.classList.contains("tv"), ar = tv ? Math.min(3.4, Math.max(1.6, pool.clientWidth/alto)) : 1.45;   /* calles altas para que se lea bien cada una */
   pool.style.setProperty("--ar", ar.toFixed(3)); pool.style.setProperty("--k", (Math.sqrt(1.6/ar)).toFixed(3));
 }
 ajustaAR(); addEventListener("resize", ajustaAR); setTimeout(ajustaAR, 900);   // si se apunta o cambia un equipo, la piscina se redibuja sola
