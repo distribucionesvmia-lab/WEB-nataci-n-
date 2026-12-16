@@ -49,6 +49,31 @@ img{max-width:100%;display:block}
 .tv-full:hover{background:rgba(255,255,255,.2)}
 :fullscreen .tv-full{display:none}
 
+/* ===== Toques de videojuego: avisos sobre la piscina, foco de calle y modo retransmisión ===== */
+.ca-aviso{position:absolute;left:50%;top:46%;z-index:9;transform:translate(-50%,-50%);pointer-events:none;text-align:center;white-space:nowrap}
+.ca-aviso b{display:block;font:900 5.4cqw/1 var(--display);font-style:italic;text-transform:uppercase;color:#fff;letter-spacing:.02em;
+  -webkit-text-stroke:.35cqw #0c3563;paint-order:stroke fill;text-shadow:0 .5cqw 0 #0c3563,0 .9cqw 1.8cqw rgba(0,0,0,.45)}
+.ca-aviso small{display:inline-block;margin-top:.8cqw;padding:.5cqw 1.6cqw;border-radius:99px;background:var(--tc,#ec6219);color:#fff;font:800 1.9cqw var(--body);box-shadow:0 .5cqw 1.2cqw rgba(0,0,0,.35)}
+.ca-aviso.claro small{color:#0c3563}
+.ca-foco{position:absolute;left:4.6%;right:8%;z-index:4;pointer-events:none;border-radius:.6cqw;border:.4cqw solid var(--tc);transform:translateY(-50%);
+  box-shadow:0 0 1.6cqw var(--tc),inset 0 0 1.6cqw var(--tc);opacity:0;transition:top .7s cubic-bezier(.2,.8,.2,1),opacity .5s ease}
+.ca-foco.ver{opacity:1;animation:ca-foco 1.6s ease-in-out infinite}
+@keyframes ca-foco{50%{box-shadow:0 0 2.6cqw var(--tc),inset 0 0 2.2cqw var(--tc)}}
+.tv-rotulo{display:none}
+body.tv .tv-lado,body.tv .tv-vuelve,body.tv .tv-aviso,body.tv .tv-pie{display:none}
+body.tv .tv-main{grid-template-columns:1fr;padding-bottom:0}
+body.tv .tv-pis .ca-pool{width:min(100%,calc((100vh - 25.5rem) * var(--ar)))}
+body.tv .tv-rotulo{display:flex;align-items:stretch;margin:.6rem auto 0;width:min(100%,calc((100vh - 25.5rem) * 1.6));border-radius:1rem;overflow:hidden;box-shadow:0 .6rem 1.6rem rgba(0,0,0,.35);min-height:4.6rem}
+.tv-rotulo .n{display:grid;place-items:center;min-width:5.2rem;background:var(--tc,#ec6219);color:#fff;font:900 3rem/1 var(--display);font-style:italic}
+.tv-rotulo .n.claro{color:#0c3563}
+.tv-rotulo .t{flex:1;display:flex;flex-direction:column;justify-content:center;padding:.4rem 1.4rem;background:#fff;color:#0c3563}
+.tv-rotulo .t b{font:900 2.1rem/1 var(--display);font-style:italic;text-transform:uppercase}
+.tv-rotulo .t small{font:700 1.05rem var(--body);color:#5d7189;margin-top:.25rem}
+.tv-rotulo .m{display:grid;place-items:center;padding:0 1.6rem;background:#0c3563;color:#fff;font:900 2.4rem/1 var(--display);font-variant-numeric:tabular-nums}
+.tv-rotulo.cambia{animation:tv-rot .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes tv-rot{0%{transform:translateY(40%);opacity:0}100%{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.ca-foco.ver,.tv-rotulo.cambia{animation:none}}
+
 /* Marcadores de arriba: kilómetros entre todos y dinero recaudado */
 .tv-marc{display:grid;grid-template-columns:1fr 1fr;gap:.6rem 1.6rem;margin:.2rem 2rem .8rem;padding:.8rem 1.2rem .7rem;border-radius:1rem;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18)}
 .mc-cab{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap}
@@ -410,6 +435,7 @@ body.juez .ca-juez{margin:0;border:0;padding:0}
 <main class="tv-main carrera" id="carrera">
   <section class="tv-pis">
     <div class="ca-pool" id="ca-pool" role="img" aria-label="Piscina en horizontal con un nadador por equipo; cuanto más a la izquierda, más metros lleva"></div>
+    <div class="tv-rotulo" id="tv-rotulo" aria-live="polite"></div>
   </section>
   <aside class="tv-lado">
     <div class="ca-estado espera" id="ca-estado" role="status" aria-live="polite"></div>
@@ -432,6 +458,7 @@ const CONFIG = { ENDPOINT: "https://script.google.com/macros/s/AKfycbwIngcReI23n
   CLARIOS_PAGADAS: 7 };   /* inscripciones pagadas por Clarios: el mismo dato que en index.html (a mano) */
 const demo = !CONFIG.ENDPOINT;
 if(/[?&]juez\b/.test(location.search)) document.body.classList.add("juez");
+if(/[?&]tv\b/.test(location.search)) document.body.classList.add("tv");
 function el(tag,cls,txt){ const e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
 /* Colores muy claros (amarillo, verde lima, naranja dorado): el texto va en tono oscuro para que se lea */
 const esClaro = hex => { const n=parseInt(hex.slice(1),16), lin=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)}; return .2126*lin(n>>16&255)+.7152*lin(n>>8&255)+.0722*lin(n&255) > .38; };
@@ -853,6 +880,44 @@ function marcadores(r){
   else f = "Cada brazada de cada equipo suma: nadamos juntos para llegar a los 10 km y a la meta solidaria.";
   $c("mc-frase").textContent = f;
 }
+/* ---- Toques de videojuego ---- */
+let kmVisto = null, metaVista = null, avisoT = null;
+function aviso(txt, sub, color){
+  const pool = $c("ca-pool"); if(!pool) return;
+  pool.querySelectorAll(".ca-aviso").forEach(a=>a.remove());
+  const a = el("div","ca-aviso"+(color && esClaro(color)?" claro":"")); a.setAttribute("aria-hidden","true");
+  if(color) a.style.setProperty("--tc",color);
+  a.append(el("b","",txt)); if(sub) a.append(el("small","",sub)); pool.appendChild(a);
+  if(!calma) a.animate([{transform:"translate(-50%,-50%) scale(.3) rotate(-6deg)",opacity:0},{transform:"translate(-50%,-50%) scale(1.12) rotate(2deg)",opacity:1,offset:.12},{transform:"translate(-50%,-50%) scale(1)",opacity:1,offset:.2},{transform:"translate(-50%,-50%) scale(1)",opacity:1,offset:.85},{transform:"translate(-50%,-60%) scale(.9)",opacity:0}],{duration:3200,easing:"ease-out",fill:"both"});
+  clearTimeout(avisoT); avisoT = setTimeout(()=>a.remove(),3300);
+}
+function juego(r){
+  const en = S.estado==="en_curso";
+  const media = r.length ? r.reduce((a,x)=>a+x.m,0)/r.length : 0, km = Math.floor(media/1000);
+  const enMeta = new Set(r.filter(x=>x.m>=META).map(x=>String(x.e.id)));
+  if(!en || metaVista===null || kmVisto===null){ kmVisto = km; metaVista = enMeta; }
+  else{
+    const nuevo = [...enMeta].find(id=>!metaVista.has(id));
+    if(nuevo){ const x = r.find(y=>String(y.e.id)===nuevo), n = eqs.indexOf(x.e)+1; aviso("¡Calle "+n+" en meta!", nombre(x.e)+" completa los 10 km", colorDeEq(x.e)); confeti(); }
+    else if(km>kmVisto && km>=1 && km<10) aviso("¡"+km+" km entre todos!", "Seguimos nadando juntos", "#ec6219");
+    kmVisto = km; metaVista = enMeta;
+  }
+  /* modo retransmisión (?tv): rótulo tipo tele y foco en una calle distinta cada 7 s */
+  if(!document.body.classList.contains("tv") || !eqs.length) return;
+  const pool = $c("ca-pool"); let fc = pool.querySelector(".ca-foco");
+  if(!fc){ fc = el("div","ca-foco"); pool.appendChild(fc); }
+  const k = Math.floor(ahora()/7000) % eqs.length, e = eqs[k], x = r.find(y=>y.e===e) || {m:0}, col = colorDeEq(e);
+  fc.style.top = yCalle(k)+"%"; fc.style.height = (G.lane*.92)+"%"; fc.style.setProperty("--tc",col); fc.classList.toggle("ver", S.estado!=="esperando");
+  const ro = $c("tv-rotulo");
+  const falta = x.m>=META ? "¡En meta! 10 km completados" : "Faltan "+(Math.max(0,META-x.m)/1000).toFixed(1).replace(".",",")+" km para la meta";
+  const clave = k+"|"+Math.round(x.m/10)+"|"+S.estado;
+  if(ro.dataset.k!==clave){
+    const nuevoEq = (ro.dataset.k||"").split("|")[0]!==String(k);
+    ro.dataset.k = clave; ro.style.setProperty("--tc",col);
+    ro.innerHTML = '<span class="n'+(esClaro(col)?" claro":"")+'">'+(k+1)+'</span><span class="t"><b>'+esc(nombre(e))+'</b><small>Calle '+(k+1)+' · '+falta+'</small></span><span class="m">'+(S.estado==="en_curso"?"≈ ":"")+fm(x.m)+'</span>';
+    if(nuevoEq){ ro.classList.remove("cambia"); void ro.offsetWidth; ro.classList.add("cambia"); }
+  }
+}
 function render(){
   const f = eqs.map(e=>e.id+":"+e.nombre).join("|");
   if(f!==firma){ firma = f; construir(); }
@@ -948,7 +1013,7 @@ function render(){
   } else est.classList.remove("espera","marcha","gana","fin"), est.classList.add(cls);
   if(claseVista!==null && cls!==claseVista && (cls==="gana"||cls==="fin")) setTimeout(confeti,300);
   claseVista = cls;
-  marcadores(r);
+  marcadores(r); juego(r);
   if(rapido && !render._t){ render._t = setTimeout(()=>{ render._t = null; render(); },150); }
 }
 const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
