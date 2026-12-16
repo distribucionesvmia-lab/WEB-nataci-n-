@@ -1643,7 +1643,7 @@ main,footer{overflow-wrap:anywhere}
 <div class="progreso" aria-hidden="true"><i id="progreso"></i></div>
 <div class="wrap">
 
-  <a class="directo-btn" href="directo.html">
+  <a class="directo-btn" href="directo.html?v=2">
     <span class="dv-fila">
       <span class="dv-pill"><i class="dv-punto" aria-hidden="true"></i>EN DIRECTO</span>
       <span class="dv-tag">Piscina virtual · no es un vídeo</span>
@@ -2866,7 +2866,7 @@ R.apoyos = () => { const g = grupoLogos(); const L = a => (a&&a.length)?a.map(es
   return {h:`<ul><li><b>Organiza:</b> ${L(g.organiza)}</li><li><b>Con el apoyo de:</b> ${L(g.apoyo)}</li><li><b>Patrocinadores:</b> ${L(g.patro)}</li><li><b>Colaboradores con aportación económica:</b> ${L(g.colabDinero)}</li><li><b>Colaboradores con aportación en especie:</b> ${L(g.colabEspecie)}</li></ul><p>¡Gracias a todos!</p>`}; };
 R.contacto = () => { const m = correo(); return {h:`<p>Para cualquier duda puedes escribir a la organización${m?`: <a href="mailto:${escN(m)}">${escN(m)}</a>`:"."}</p>`}; };
 R.privacidad = () => ({h:`<p>En la web solo se publica tu <b>nombre de pila y la inicial de tu primer apellido</b>. El <b>email y el teléfono nunca se publican</b>: solo los ve la organización para gestionar la jornada.</p><p>Aparecer en fotos o vídeos es <b>opcional</b>: lo marcas (o no) al inscribirte.</p>`, a:[ir("Protección de datos","#privacidad")]});
-R.directo = () => ({h:`<p>El día del evento puedes <b>seguir la carrera en directo</b> desde tu móvil u ordenador: es una <b>piscina virtual</b> en la que ves a los equipos nadando y el ranking al momento. No es un vídeo.</p>`, a:[ir("Ver la carrera en directo","directo.html")]});
+R.directo = () => ({h:`<p>El día del evento puedes <b>seguir la carrera en directo</b> desde tu móvil u ordenador: es una <b>piscina virtual</b> en la que ves a los equipos nadando y el ranking al momento. No es un vídeo.</p>`, a:[ir("Ver la carrera en directo","directo.html?v=2")]});
 R.video = () => ({h:`<p>Tienes un vídeo de menos de un minuto que explica qué es Cien por Cien Solidarios, quién lo apoya y cómo apuntarte. Y también está la <b>presentación del evento emitida por TelemedinaCanal9</b>, justo debajo, para reproducirla en la propia web.</p>`, a:[ir("Ver el vídeo",".video-card"),ir("Ver TelemedinaCanal9",".tvc-card")]});
 R.gracias = () => ({h:`<p>¡A ti! 💙 Si tienes cualquier otra duda, aquí estoy. ¡Nos vemos en el agua!</p>`});
 R.sinNombre = () => ({h:`<p>No encuentro ese nombre en la lista de inscritos ahora mismo.</p><p>Ten en cuenta que en la web solo aparece el <b>nombre de pila y la inicial</b> del apellido. Si se apuntó hace un momento, prueba otra vez en unos segundos.</p>`, s:["¿Cuántos inscritos hay?","¿Quién busca equipo?"]});
