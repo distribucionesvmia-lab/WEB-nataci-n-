@@ -563,6 +563,21 @@ body.tv .tv-cab{padding-top:.6rem;padding-bottom:.2rem}
 .ca-nad.nada .f1,.ca-nad.nada .f2,.ca-nad.nada .f3,.ca-nad.nada .f4,.ca-nad.nada .fr img{animation-duration:var(--dur,1.6s)}
 @media (prefers-reduced-motion:reduce){.ca-nad.nada .ola{animation:none}}
 
+
+/* ===== Piscina más amplia: menos márgenes alrededor y cabecera/marcadores más compactos ===== */
+@media (min-width:901px){
+  .tv-cab{padding:.7rem 1rem .3rem}
+  .tv-marc{margin:.2rem 1rem .5rem;padding:.55rem 1rem .45rem}
+  .mc-cab b{font-size:1.7rem}
+  .mc-pista{margin:.35rem 0 1rem}
+  .tv-main{padding:0 1rem 1rem!important}
+  .tv-pis .ca-pool{margin-top:2.2rem}
+}
+@media (max-width:900px){
+  .tv-main{padding:0 .35rem 1rem}
+  .ca-pool{--ar:.95!important}
+  .tv-pis .ca-pool{margin-top:30px}
+}
 </style>
 </head>
 <body>
