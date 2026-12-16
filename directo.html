@@ -534,6 +534,13 @@ body.tv .tv-cab{padding-top:.6rem;padding-bottom:.2rem}
 .ca-nad .f1 img,.ca-nad .f2 img,.ca-nad .f3 img,.ca-nad .f4 img{filter:drop-shadow(0 1.2cqw .7cqw rgba(0,35,80,.35)) saturate(.9)}
 .ca-nad .gorro{z-index:1}
 @media (prefers-reduced-motion:reduce){.ca-nad .sumer::after{animation:none}}
+
+/* ===== Nadadoras: bañador entero (de mujer) del color del equipo, pintado sobre el cuerpo ===== */
+.ca-nad .traje{display:none;position:absolute;inset:0;pointer-events:none;background:var(--tc);mix-blend-mode:color;
+  -webkit-mask:var(--t) center/100% 100% no-repeat;mask:var(--t) center/100% 100% no-repeat}
+.ca-nad.chica .traje{display:block}
+.ca-nad .traje::after{content:"";position:absolute;inset:0;background:rgba(255,255,255,.18);mix-blend-mode:soft-light}
+.ca-nad .f1{--t:url(img/nada-1-traje.png)}.ca-nad .f2{--t:url(img/nada-2-traje.png)}.ca-nad .f3{--t:url(img/nada-3-traje.png)}.ca-nad .f4{--t:url(img/nada-4-traje.png)}
 </style>
 </head>
 <body>
@@ -674,7 +681,7 @@ async function leer(){
 const GOTAS = [[-3.4,-4.2],[-1.8,-5.6],[0,-6.2],[1.6,-5.4],[3.2,-4],[-4.4,-1.8],[4.2,-2],[-.8,-3.2]];
 const nadadorSvg = () => '<span class="estela"></span><span class="bur"><b></b><b></b><b></b></span><span class="spl"><i></i><i></i><i></i>'
   + GOTAS.map(([x,y])=>'<b style="--dx:'+x+'cqw;--dy:'+y+'cqw"></b>').join("") + '</span><span class="proa"></span><span class="pies"><i></i><i></i></span><span class="ondas"><i></i><i></i><i></i></span><span class="vee"></span>'
-  + [["1","nada-1"],["2","nada-2"],["3","nada-3"],["4","nada-4"],["s","nadador-s"],["d","nadador-d"]].map(([c,k])=>'<div class="fr f'+c+'"><img src="img/'+k+'.png" alt="">'+(/^[agb1-4]/.test(c)?'<span class="sumer"></span>':'')+'<span class="gorro"></span></div>').join("");
+  + [["1","nada-1"],["2","nada-2"],["3","nada-3"],["4","nada-4"],["s","nadador-s"],["d","nadador-d"]].map(([c,k])=>'<div class="fr f'+c+'"><img src="img/'+k+'.png" alt="">'+(/^[agb1-4]/.test(c)?'<span class="sumer"></span>':'')+(/^[1-4]$/.test(c)?'<span class="traje"></span>':'')+'<span class="gorro"></span></div>').join("");
 /* Geometría de la piscina dibujada. Anchos en % del ancho; altos en % del alto. */
 const AG = {L:5, R:91.5, T:5.5, B:94.5};      // el agua
 const BLOQUE = 94.15;                         // centro del trampolín (bloque de salida)
@@ -961,7 +968,7 @@ function construir(){
     const tz = el("div","ca-traza"); tz.dataset.id = e.id; tz.style.top = y; tz.style.height = (G.lane*.3)+"%"; tz.style.setProperty("--tc",col); pool.appendChild(tz);
   }
   eqs.forEach((e,i)=>{
-    const n = el("div","ca-nad"); n.dataset.id = e.id; n.style.setProperty("--tc",colorDeEq(e));
+    const n = el("div","ca-nad"+(i%2 ? " chica" : "")); n.dataset.id = e.id;   /* una calle sí y otra no, nadadora con bañador de mujer */ n.style.setProperty("--tc",colorDeEq(e));
     n.style.top = yCalle(i)+"%"; n.style.left = FIN(0)+"%";
     n.title = nombre(e); n.style.setProperty("--ph",((i*0.37)%1.4).toFixed(2)); n.style.setProperty("--i",i);
     n.innerHTML = nadadorSvg(); pool.appendChild(n);
