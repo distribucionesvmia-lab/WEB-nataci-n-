@@ -578,6 +578,27 @@ body.tv .tv-cab{padding-top:.6rem;padding-bottom:.2rem}
   .ca-pool{--ar:.95!important}
   .tv-pis .ca-pool{margin-top:30px}
 }
+
+/* ===== Más realismo ===== */
+/* Sombra del nadador proyectada en el fondo: desplazada y desenfocada (la luz entra en diagonal) */
+.ca-nad .f1 img,.ca-nad .f2 img,.ca-nad .f3 img,.ca-nad .f4 img{filter:drop-shadow(0 0 .06cqw rgba(6,28,62,.6)) drop-shadow(1.4cqw 2.4cqw .9cqw rgba(0,40,90,.32)) saturate(.92)}
+/* Luz del agua por encima de todo (también sobre los nadadores), muy suave */
+.ca-agua2{position:absolute;left:5%;right:8.5%;top:5.5%;bottom:5.5%;z-index:4;pointer-events:none;overflow:hidden;border-radius:2px}
+.ca-agua2::before{content:"";position:absolute;inset:-30%;background:url(img/agua-luz.webp) 0 0/auto 40cqw repeat;opacity:.16;mix-blend-mode:screen;animation:ca-c1 90s linear infinite reverse}
+/* Líneas del fondo ondulando por la refracción */
+.ca-linea{animation:ca-refr 5s ease-in-out infinite alternate;animation-delay:calc(var(--i,0)*-.7s)}
+@keyframes ca-refr{0%{transform:translateY(-50%) skewX(0)}50%{transform:translateY(-46%) skewX(.6deg)}100%{transform:translateY(-54%) skewX(-.6deg)}}
+/* Brillo mojado que recorre el cuerpo */
+.ca-nad.nada .fr::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.22) 45%,transparent 55%) 0 0/250% 100%;
+  -webkit-mask:var(--im2,none) center/100% 100% no-repeat;animation:ca-brillo 3s linear infinite}
+@keyframes ca-brillo{from{background-position:120% 0}to{background-position:-120% 0}}
+@media (prefers-reduced-motion:reduce){.ca-agua2::before,.ca-linea,.ca-nad.nada .fr::after{animation:none}}
+.ca-nad.nada .f1::after{-webkit-mask:url(img/nada-1.png) center/100% 100% no-repeat;mask:url(img/nada-1.png) center/100% 100% no-repeat}
+.ca-nad.nada .f2::after{-webkit-mask:url(img/nada-2.png) center/100% 100% no-repeat;mask:url(img/nada-2.png) center/100% 100% no-repeat}
+.ca-nad.nada .f3::after{-webkit-mask:url(img/nada-3.png) center/100% 100% no-repeat;mask:url(img/nada-3.png) center/100% 100% no-repeat}
+.ca-nad.nada .f4::after{-webkit-mask:url(img/nada-4.png) center/100% 100% no-repeat;mask:url(img/nada-4.png) center/100% 100% no-repeat}
+.ca-nad.nada .fs::after,.ca-nad.nada .fd::after{display:none}
 </style>
 </head>
 <body>
@@ -992,6 +1013,7 @@ function construir(){
     const tn = el("div","ca-tinte"); tn.style.top = yCalle(i)+"%"; tn.style.height = G.lane+"%"; tn.style.setProperty("--tc",colorDeEq(e)); pool.insertBefore(tn, ln);
     const nom = el("div","ca-nom",nombre(e)); nom.style.top = yCalle(i)+"%"; nom.style.fontSize = Math.max(1.8, Math.min(4.6, G.lw*.4))+"cqw"; nom.style.setProperty("--i",i); pool.appendChild(nom);
   }
+  pool.appendChild(Object.assign(el("div","ca-agua2"),{ariaHidden:"true"}));
   { const ag = el("div","ca-agua"); ag.setAttribute("aria-hidden","true"); ag.innerHTML = '<i class="c1"></i><i class="c2"></i><i class="rayos"></i><i class="sol"></i><i class="oleaje"></i><i class="prof"></i>'; pool.appendChild(ag); }
   for(let i=0;i<=N;i++){ const c = el("div","ca-cuerda"+(i===0||i===N?" borde":"")); c.style.top = (AG.T+i*G.lane)+"%"; c.style.setProperty("--i",i); pool.appendChild(c); }
   { const km = el("div","ca-km"); km.setAttribute("aria-hidden","true");
