@@ -416,8 +416,9 @@ body.juez .ca-juez{margin:0;border:0;padding:0}
 
 <script>
 const CONFIG = { ENDPOINT: "https://script.google.com/macros/s/AKfycbwIngcReI23no4P-rYI46jW2lkSNd4eXkBCsS0ZKqQWyEYDrURtZ5yQvafPSqd7QzcjVg/exec",
-  /* Donación estimada a ADIVA (la misma cuenta que «Cuentas claras» de la web): ingresos sin el efectivo de Clarios + ese efectivo menos 10 € por cada integrante de Clarios Memesa (que paga su inscripción) − gastos */
-  INGRESOS_SIN_CLARIOS_EFECTIVO: 2750.65, EFECTIVO_CLARIOS: 130, GASTOS: 826.25 };
+  /* Donación estimada a ADIVA (la misma cuenta que «Cuentas claras» de la web): ingresos sin el efectivo de Clarios + ese efectivo menos 10 € por cada inscripción que paga Clarios − gastos */
+  INGRESOS_SIN_CLARIOS_EFECTIVO: 2750.65, EFECTIVO_CLARIOS: 130, GASTOS: 826.25,
+  CLARIOS_PAGADAS: 7 };   /* inscripciones pagadas por Clarios: el mismo dato que en index.html (a mano) */
 const demo = !CONFIG.ENDPOINT;
 if(/[?&]juez\b/.test(location.search)) document.body.classList.add("juez");
 function el(tag,cls,txt){ const e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
@@ -816,7 +817,7 @@ function hora(ms){ return new Date(ms).toLocaleTimeString("es-ES",{hour:"2-digit
 /* Marcadores de arriba: media de km de todos los equipos y dinero que va "llegando" a la vez que ellos */
 const nfe = (v,d) => { const [e,f] = v.toFixed(d).split("."); return e.replace(/\B(?=(\d{3})+(?!\d))/g,".")+(f?","+f:""); };
 function totalADIVA(){
-  const cl = eqs.find(e=>calleDe(e.nombre)===5), n = Math.min(10, cl ? cl.miembros.length : 0);
+  const n = Math.min(10, Number(CONFIG.CLARIOS_PAGADAS)||0);
   return CONFIG.INGRESOS_SIN_CLARIOS_EFECTIVO + (CONFIG.EFECTIVO_CLARIOS - n*10) - CONFIG.GASTOS;
 }
 function marcadores(r){
