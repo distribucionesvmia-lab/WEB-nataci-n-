@@ -518,6 +518,12 @@ body.juez .ca-juez{margin:0;border:0;padding:0}
 .ca-cuerda::before,.ca-cuerda::after{background-size:calc(1.15cqw*var(--k,1)) 100%!important}
 .ca-km b{font-size:max(9px,calc(1.45cqw*var(--k,1)))!important}
 .ca-reloj{font-size:max(10px,calc(1.55cqw*var(--k,1)))!important}
+
+/* Pantalla de la piscina: marcadores más compactos para dar más altura a las calles */
+body.tv .mc-frase,body.tv .mc-marcas{display:none}
+body.tv .tv-marc{padding:.5rem 1.2rem .3rem;margin-bottom:.4rem}
+body.tv .tv-tit small{display:none}
+body.tv .tv-cab{padding-top:.6rem;padding-bottom:.2rem}
 </style>
 </head>
 <body>
@@ -1225,7 +1231,7 @@ function ajustaAR(){
   if(innerWidth<=900){ pool.style.removeProperty("--ar"); pool.style.removeProperty("--k"); return; }
   const top = pool.getBoundingClientRect().top + scrollY, extra = document.body.classList.contains("tv") ? 150 : 20;
   const alto = Math.max(320, innerHeight - top - extra);
-  const ar = Math.min(3.4, Math.max(1.6, pool.clientWidth/alto));
+  const tv = document.body.classList.contains("tv"), ar = tv ? Math.min(3.4, Math.max(1.6, pool.clientWidth/alto)) : Math.min(2.0, Math.max(1.6, pool.clientWidth/alto));   /* calles altas para que se lea bien cada una */
   pool.style.setProperty("--ar", ar.toFixed(3)); pool.style.setProperty("--k", (Math.sqrt(1.6/ar)).toFixed(3));
 }
 ajustaAR(); addEventListener("resize", ajustaAR); setTimeout(ajustaAR, 900);   // si se apunta o cambia un equipo, la piscina se redibuja sola
