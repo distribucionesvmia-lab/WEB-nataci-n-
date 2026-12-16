@@ -1648,8 +1648,8 @@ main,footer{overflow-wrap:anywhere}
       <span class="dv-pill"><i class="dv-punto" aria-hidden="true"></i>EN DIRECTO</span>
       <span class="dv-tag">Piscina virtual · no es un vídeo</span>
     </span>
-    <b class="dv-tit">Ver la carrera en directo</b>
-    <span class="dv-sub">Mira a los equipos nadando y cómo sube lo recaudado para ADIVA</span>
+    <b class="dv-tit">Ver el reto en directo</b>
+    <span class="dv-sub">Mira nadar a los equipos y cómo sube lo recaudado para ADIVA</span>
     <span class="dv-cta">Entrar en la piscina <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
     <span class="dv-piscina" aria-hidden="true">
       <i style="--c:#fdf403;--d:9s;--r:-1s"></i><i style="--c:#3b5bff;--d:7.5s;--r:-4s"></i><i style="--c:#54fc02;--d:10s;--r:-6s"></i>
@@ -2867,7 +2867,7 @@ R.apoyos = () => { const g = grupoLogos(); const L = a => (a&&a.length)?a.map(es
   return {h:`<ul><li><b>Organiza:</b> ${L(g.organiza)}</li><li><b>Con el apoyo de:</b> ${L(g.apoyo)}</li><li><b>Patrocinadores:</b> ${L(g.patro)}</li><li><b>Colaboradores con aportación económica:</b> ${L(g.colabDinero)}</li><li><b>Colaboradores con aportación en especie:</b> ${L(g.colabEspecie)}</li></ul><p>¡Gracias a todos!</p>`}; };
 R.contacto = () => { const m = correo(); return {h:`<p>Para cualquier duda puedes escribir a la organización${m?`: <a href="mailto:${escN(m)}">${escN(m)}</a>`:"."}</p>`}; };
 R.privacidad = () => ({h:`<p>En la web solo se publica tu <b>nombre de pila y la inicial de tu primer apellido</b>. El <b>email y el teléfono nunca se publican</b>: solo los ve la organización para gestionar la jornada.</p><p>Aparecer en fotos o vídeos es <b>opcional</b>: lo marcas (o no) al inscribirte.</p>`, a:[ir("Protección de datos","#privacidad")]});
-R.directo = () => ({h:`<p>El día del evento puedes <b>seguir la carrera en directo</b> desde tu móvil u ordenador: es una <b>piscina virtual</b> en la que ves a los equipos nadando y el ranking al momento. No es un vídeo.</p>`, a:[ir("Ver la carrera en directo","directo.html?v=2")]});
+R.directo = () => ({h:`<p>El día del evento puedes <b>seguir el reto en directo</b> desde tu móvil u ordenador: es una <b>piscina virtual</b> en la que ves a los equipos nadando y cómo van sumando kilómetros y dinero para ADIVA entre todos. No es un vídeo ni una competición.</p>`, a:[ir("Ver el reto en directo","directo.html?v=2")]});
 R.video = () => ({h:`<p>Tienes un vídeo de menos de un minuto que explica qué es Cien por Cien Solidarios, quién lo apoya y cómo apuntarte. Y también está la <b>presentación del evento emitida por TelemedinaCanal9</b>, justo debajo, para reproducirla en la propia web.</p>`, a:[ir("Ver el vídeo",".video-card"),ir("Ver TelemedinaCanal9",".tvc-card")]});
 R.gracias = () => ({h:`<p>¡A ti! 💙 Si tienes cualquier otra duda, aquí estoy. ¡Nos vemos en el agua!</p>`});
 R.sinNombre = () => ({h:`<p>No encuentro ese nombre en la lista de inscritos ahora mismo.</p><p>Ten en cuenta que en la web solo aparece el <b>nombre de pila y la inicial</b> del apellido. Si se apuntó hace un momento, prueba otra vez en unos segundos.</p>`, s:["¿Cuántos inscritos hay?","¿Quién busca equipo?"]});
@@ -2932,7 +2932,7 @@ const INT = [
   ["formato",  /\b(consiste|como funciona|que hay que hacer|que se hace|km|kilometros|largos|metros|distancia|cuanto (hay que )?nadar|relevos|reto|25)\b/],
   ["contacto", /\b(contacto|contactar|email|correo|telefono de la organizacion|escribir|dudas|preguntar a alguien)\b/],
   ["privacidad",/\b(datos|privacidad|fotos|publica|publicar|mi nombre|telefono|rgpd)\b/],
-  ["directo",  /\b(en directo|en vivo|directo|piscina virtual|seguir la carrera|ver la carrera|resultados en vivo)\b/],
+  ["directo",  /\b(en directo|en vivo|directo|piscina virtual|seguir la carrera|ver la carrera|seguir el reto|ver el reto|resultados en vivo)\b/],
   ["video",    /\b(video|videos)\b/]
 ];
 

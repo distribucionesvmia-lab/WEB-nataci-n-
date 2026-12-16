@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0a2547">
-<title>Carrera en directo · Cien por Cien Solidarios</title>
+<title>El reto en directo · Cien por Cien Solidarios</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -524,7 +524,7 @@ function geo(){
   pool.style.setProperty("--fs-l", fsL+"%"); pool.style.setProperty("--fs-h", fsH+"%"); pool.style.setProperty("--fs-t", (50-fsH*.6)+"%");
   pool.style.setProperty("--fd-l", fdL+"%");
 }
-const yCalle = i => AG.T+(i+.5)*G.lane;                                // centro de la calle (% del alto)
+const yCalle = i => AG.T+((G.N-1-i)+.5)*G.lane;                          // centro de la calle (% del alto): la calle 1 va ABAJO y la última arriba
 /* Posición según los metros (solo ida, 10 km): la mano llega a la pared de la meta a los 10 km */
 function posLargo(m){
   const p = Math.min(1, Math.max(0, m/META)), x0 = SAL-G.W, x1 = MET;
@@ -896,10 +896,10 @@ function render(){
     rj.querySelector(".tx").textContent = en ? "EN DIRECTO" : cerr ? "FINAL" : "PREPARADOS";
     rj.querySelector(".tm").textContent = en ? dur(t-(S.inicio||t)) : cerr ? dur((S.fin||S.act||t)-(S.inicio||t)) : "10 km";
   }
-  /* Ranking: cada fila se desliza a su nuevo puesto */
-  const rk = $c("ca-rank"), antes = new Map();
+  /* Lista de equipos: siempre en el orden de las calles (1, 2, 3…), sin puestos: es un reto entre todos, no una carrera */
+  const rk = $c("ca-rank"), antes = new Map(), rl = eqs.map(e=>r.find(x=>x.e===e)).filter(Boolean);
   [...rk.children].forEach(li=>antes.set(li.dataset.id,{y:li.getBoundingClientRect().top,p:li._pos}));
-  r.forEach((x,i)=>{
+  rl.forEach((x,i)=>{
     let li = rk.querySelector('li[data-id="'+x.e.id+'"]');
     if(!li){ li = el("li"); li.dataset.id = x.e.id; li.append(el("span","pos"), el("i","ch"), el("span","nm"), el("span","mt"), el("span","bar")); }
     li.style.setProperty("--tc",colorDeEq(x.e)); li.style.setProperty("--p",(x.m/META).toFixed(4));
@@ -916,16 +916,16 @@ function render(){
   });
   const est = $c("ca-estado"); let cls = "espera", html;
   const gan = r[0];
-  if(!eqs.length || S.estado==="esperando"){ html = "<b>La carrera todavía no ha empezado</b>Saldrá cuando el juez dé el pistoletazo."; }
-  else if(cerr){ cls = "fin"; html = "<b>Resultado final · ganador: "+esc(nombre(gan.e))+"</b>Ranking oficial confirmado por el juez."; }
-  else if(gan && gan.m>=META){ cls = "gana"; html = "<b>GANADOR ESTIMADO: "+esc(nombre(gan.e))+"</b>Resultado provisional según el ritmo. Cuando el juez actualice el ranking, se confirmará el final real."; }
-  else{ cls = "marcha"; html = "<b>Carrera en marcha</b>Última actualización del juez: "+(S.act?hora(S.act):"—")+". Los metros con ≈ son estimados al ritmo de 100 m cada 2 minutos."; }
+  if(!eqs.length || S.estado==="esperando"){ html = "<b>El reto todavía no ha empezado</b>Empezará cuando el juez dé la salida."; }
+  else if(cerr){ cls = "fin"; const md = r.reduce((a,x)=>a+x.m,0)/r.length; html = md>=META-1 ? "<b>¡Reto cumplido!</b>Entre todos los equipos hemos completado los 10 km. ¡Gracias por nadar juntos!" : "<b>Reto terminado</b>Entre todos los equipos hemos nadado una media de "+nfe(md/1000,1)+" km. ¡Gracias por nadar juntos!"; }
+  else if(gan && gan.m>=META){ cls = "gana"; html = "<b>¡"+esc(nombre(gan.e))+" ha llegado a la meta!</b>Seguimos nadando juntos hasta que lleguen todos los equipos."; }
+  else{ cls = "marcha"; html = "<b>Reto en marcha</b>Última actualización del juez: "+(S.act?hora(S.act):"—")+". Los metros con ≈ son estimados al ritmo de 100 m cada 2 minutos."; }
   const ed = document.getElementById("en-directo");
   if(ed){
     const en2 = S.estado==="en_curso", fin2 = S.estado==="cerrada";
     ed.classList.toggle("pausa", !en2);
-    document.getElementById("ed-b").textContent = en2 ? "EN DIRECTO: la carrera está en marcha" : fin2 ? "Carrera terminada: ranking final" : "Sigue la carrera en directo";
-    document.getElementById("ed-s").textContent = en2 ? "Mira quién va ganando ahora mismo" : fin2 ? "Ver el resultado y el podio" : "Mira quién va ganando, equipo a equipo";
+    document.getElementById("ed-b").textContent = en2 ? "EN DIRECTO: el reto está en marcha" : fin2 ? "Reto terminado" : "Sigue el reto en directo";
+    document.getElementById("ed-s").textContent = en2 ? "Mira cómo avanzan los equipos ahora mismo" : fin2 ? "Ver el resultado final" : "Mira cómo nadan los equipos, calle a calle";
   }
   if(est.dataset.h!==html){
     const habia = est.dataset.h!==undefined;
@@ -952,18 +952,18 @@ function panel(){
     const b = el("button","btn sec","Entrar"); b.type="button";
     const ir = async()=>{ b.disabled=true; msg("Comprobando…"); try{ const j = await pedir({accion:"carreraLogin",codigo:i.value.trim()}); if(!j.ok){ msg(j.error||"No se pudo entrar.","err"); } else { codigo = i.value.trim(); aplicar(j); } }catch(e){ msg("No se pudo conectar. Inténtalo de nuevo.","err"); } b.disabled=false; };
     b.onclick = ir; i.onkeydown = e=>{ if(e.key==="Enter"){ e.preventDefault(); ir(); } };
-    const rr = el("button","btn peli","Reiniciar carrera (pide el código del juez)"); rr.type="button";
+    const rr = el("button","btn peli","Reiniciar reto (pide el código del juez)"); rr.type="button";
     rr.onclick = async()=>{ const cod = (i.value.trim() || prompt("Código del juez para reiniciar:") || "").trim(); if(!cod) return msg("Hace falta el código del juez.","err");
-      if(!confirm("Esto borra la carrera y todos los metros. ¿Seguro?") || !confirm("Última confirmación: ¿reiniciar de verdad?")) return;
-      msg("Enviando…"); try{ const j = await pedir({accion:"carreraReiniciar",codigo:cod,ids:[]}); if(!j.ok) msg(j.error||"No se pudo.","err"); else { aplicar(j); msg("Carrera reiniciada.","ok"); } }catch(e){ msg("No se pudo conectar. Inténtalo de nuevo.","err"); } };
+      if(!confirm("Esto borra el reto y todos los metros. ¿Seguro?") || !confirm("Última confirmación: ¿reiniciar de verdad?")) return;
+      msg("Enviando…"); try{ const j = await pedir({accion:"carreraReiniciar",codigo:cod,ids:[]}); if(!j.ok) msg(j.error||"No se pudo.","err"); else { aplicar(j); msg("Reto reiniciado.","ok"); } }catch(e){ msg("No se pudo conectar. Inténtalo de nuevo.","err"); } };
     const mm = el("p","ms"); mm.id = "ca-ms"; c.append(i,b,rr,mm); return;
   }
   const ids = eqs.map(e=>e.id);
   const llamar = async(accion,extra,ok)=>{ msg("Enviando…"); try{ const j = await pedir(Object.assign({accion,codigo,ids},extra||{})); if(!j.ok){ msg(j.error||"No se pudo.","err"); return; } aplicar(j); msg(ok,"ok"); }catch(e){ msg("No se pudo conectar. Inténtalo de nuevo.","err"); } };
   const leerMetros = ()=>{ const m={}; let mal=false; c.querySelectorAll("input[data-id]").forEach(i=>{ const v=Number(String(i.value).replace(",",".")); if(i.value===""||!isFinite(v)||v<0||v>META) mal=true; m[i.dataset.id]=v; }); return mal?null:m; };
   if(S.estado==="esperando"){
-    const b = el("button","btn","¡Empezar carrera! (pistoletazo)"); b.type="button";
-    b.onclick = ()=>{ if(!eqs.length) return msg("No hay equipos.","err"); if(confirm("¿Dar la salida a los "+eqs.length+" equipos?")) llamar("carreraEmpezar",null,"¡Carrera en marcha!"); };
+    const b = el("button","btn","¡Empezar el reto! (salida)"); b.type="button";
+    b.onclick = ()=>{ if(!eqs.length) return msg("No hay equipos.","err"); if(confirm("¿Dar la salida a los "+eqs.length+" equipos?")) llamar("carreraEmpezar",null,"¡Reto en marcha!"); };
     c.append(el("p","ms","Cuando des la salida, todos los equipos avanzan a 100 m cada 2 minutos."),b);
   } else if(S.estado==="en_curso"){
     c.appendChild(el("p","ms","Escribe los metros TOTALES reales de cada equipo (entre 0 y 10.000). La estimación actual aparece como pista."));
@@ -975,17 +975,17 @@ function panel(){
     });
     const a = el("button","btn","Actualizar metros"); a.type="button";
     a.onclick = ()=>{ const m = leerMetros(); if(!m) return msg("Rellena los metros de todos los equipos (0 a 10.000).","err"); llamar("carreraActualizar",{metros:m},"Metros actualizados."); };
-    const z = el("button","btn peli","Cerrar carrera (ranking final)"); z.type="button";
-    z.onclick = ()=>{ const m = leerMetros(); if(!m) return msg("Para cerrar, rellena los metros finales de todos los equipos.","err"); if(confirm("Se publicará el ranking FINAL con estos metros y la carrera quedará cerrada. ¿Continuar?")) llamar("carreraCerrar",{metros:m},"Carrera cerrada. Ranking final publicado."); };
+    const z = el("button","btn peli","Cerrar el reto (resultado final)"); z.type="button";
+    z.onclick = ()=>{ const m = leerMetros(); if(!m) return msg("Para cerrar, rellena los metros finales de todos los equipos.","err"); if(confirm("Se publicará el resultado FINAL con estos metros y el reto quedará cerrada. ¿Continuar?")) llamar("carreraCerrar",{metros:m},"Reto cerrado. Resultado final publicado."); };
     c.append(a,z);
   } else {
-    const z = el("button","btn peli","Reiniciar carrera (borra todo)"); z.type="button";
-    z.onclick = ()=>{ if(confirm("Esto borra la carrera y el ranking final. ¿Seguro?") && confirm("Última confirmación: ¿reiniciar de verdad?")) llamar("carreraReiniciar",null,"Carrera reiniciada."); };
-    c.append(el("p","ms","La carrera está cerrada y el ranking final es público."),z);
+    const z = el("button","btn peli","Reiniciar reto (borra todo)"); z.type="button";
+    z.onclick = ()=>{ if(confirm("Esto borra el reto y el resultado final. ¿Seguro?") && confirm("Última confirmación: ¿reiniciar de verdad?")) llamar("carreraReiniciar",null,"Reto reiniciado."); };
+    c.append(el("p","ms","El reto está cerrado y el resultado final es público."),z);
   }
   if(true){
-    const r = el("button","btn peli","Reiniciar carrera (borra todo)"); r.type="button";
-    r.onclick = ()=>{ if(confirm("Esto borra la carrera en marcha y todos los metros. ¿Seguro?") && confirm("Última confirmación: ¿reiniciar de verdad?")) llamar("carreraReiniciar",null,"Carrera reiniciada."); };
+    const r = el("button","btn peli","Reiniciar reto (borra todo)"); r.type="button";
+    r.onclick = ()=>{ if(confirm("Esto borra el reto en marcha y todos los metros. ¿Seguro?") && confirm("Última confirmación: ¿reiniciar de verdad?")) llamar("carreraReiniciar",null,"Reto reiniciado."); };
     c.appendChild(r);
   }
   const m = el("p","ms"); m.id = "ca-ms"; c.appendChild(m);
