@@ -541,6 +541,19 @@ body.tv .tv-cab{padding-top:.6rem;padding-bottom:.2rem}
 .ca-nad.chica .traje{display:none}
 .ca-nad .traje::after{content:"";position:absolute;inset:0;background:rgba(255,255,255,.18);mix-blend-mode:soft-light}
 .ca-nad .f1{--t:url(img/nada-1-traje.png)}.ca-nad .f2{--t:url(img/nada-2-traje.png)}.ca-nad .f3{--t:url(img/nada-3-traje.png)}.ca-nad .f4{--t:url(img/nada-4-traje.png)}
+
+/* ===== Imágenes reales: salpicadura de la mano, espuma de los pies y salida agachados en el poyete ===== */
+.ca-nad .mano{width:7cqw;height:7cqw;margin:-3.5cqw -3.5cqw 0 0;border-radius:0;box-shadow:none;
+  background:url(img/salpicadura.webp) center/contain no-repeat;mix-blend-mode:screen}
+.ca-nad .pies{left:-34%;top:22%;width:38%;height:56%;opacity:0;background:url(img/espuma.webp) center/100% 100% no-repeat;mix-blend-mode:screen;transform:scaleX(-1)}
+.ca-nad.nada .pies{opacity:.85;animation:ca-espuma .5s ease-in-out infinite alternate}
+.ca-nad .pies i{display:none}
+@keyframes ca-espuma{from{opacity:.65;transform:scaleX(-1) scaleY(.92)}to{opacity:.95;transform:scaleX(-1) scaleY(1.06)}}
+.ca-nad .fs{--m:url(img/salida-m-gorro.png);inset:auto;left:var(--fs2-l);top:50%;width:46%;height:auto;aspect-ratio:900/470;margin-top:-12%}
+.ca-nad .fs img{filter:drop-shadow(0 .6cqw .5cqw rgba(0,30,60,.35))!important}
+.ca-nad.f-pre .fs{animation:ca-resp2 2.2s ease-in-out infinite}
+@keyframes ca-resp2{0%,100%{scale:1}50%{scale:1.015}}
+@media (prefers-reduced-motion:reduce){.ca-nad.nada .pies,.ca-nad.f-pre .fs{animation:none}}
 </style>
 </head>
 <body>
@@ -681,7 +694,7 @@ async function leer(){
 const GOTAS = [[-3.4,-4.2],[-1.8,-5.6],[0,-6.2],[1.6,-5.4],[3.2,-4],[-4.4,-1.8],[4.2,-2],[-.8,-3.2]];
 const nadadorSvg = () => '<span class="estela"></span><span class="bur"><b></b><b></b><b></b></span><span class="spl"><i></i><i></i><i></i>'
   + GOTAS.map(([x,y])=>'<b style="--dx:'+x+'cqw;--dy:'+y+'cqw"></b>').join("") + '</span><span class="proa"></span><span class="pies"><i></i><i></i></span><span class="ondas"><i></i><i></i><i></i></span><span class="vee"></span>'
-  + [["1","nada-1"],["2","nada-2"],["3","nada-3"],["4","nada-4"],["s","nadador-s"],["d","nadador-d"]].map(([c,k])=>'<div class="fr f'+c+'"><img src="img/'+k+'.png" alt="">'+(/^[agb1-4]/.test(c)?'<span class="sumer"></span>':'')+(/^[1-4]$/.test(c)?'<span class="traje"></span>':'')+'<span class="gorro"></span></div>').join("");
+  + [["1","nada-1"],["2","nada-2"],["3","nada-3"],["4","nada-4"],["s","salida-m"],["d","nadador-d"]].map(([c,k])=>'<div class="fr f'+c+'"><img src="img/'+k+(c==="s"?'.webp':'.png')+'" alt="">'+(/^[agb1-4]/.test(c)?'<span class="sumer"></span>':'')+(/^[1-4]$/.test(c)?'<span class="traje"></span>':'')+'<span class="gorro"></span></div>').join("");
 /* Geometría de la piscina dibujada. Anchos en % del ancho; altos en % del alto. */
 const AG = {L:5, R:91.5, T:5.5, B:94.5};      // el agua
 const BLOQUE = 94.15;                         // centro del trampolín (bloque de salida)
@@ -701,6 +714,7 @@ function geo(){
   pool.style.setProperty("--sw", W+"%");
   pool.style.setProperty("--fs-l", fsL+"%"); pool.style.setProperty("--fs-h", fsH+"%"); pool.style.setProperty("--fs-t", (50-fsH*.6)+"%");
   pool.style.setProperty("--fd-l", fdL+"%");
+  pool.style.setProperty("--fs2-l", ((AG.R-BLOQUE)/W*100 - .2*46)+"%");
 }
 const yCalle = i => AG.T+((G.N-1-i)+.5)*G.lane;                          // centro de la calle (% del alto): la calle 1 va ABAJO y la última arriba
 /* Posición según los metros (solo ida, 10 km): la mano llega a la pared de la meta a los 10 km */
@@ -972,6 +986,7 @@ function construir(){
     n.style.top = yCalle(i)+"%"; n.style.left = FIN(0)+"%";
     n.title = nombre(e); n.style.setProperty("--ph",((i*0.37)%1.4).toFixed(2)); n.style.setProperty("--i",i);
     n.innerHTML = nadadorSvg(); pool.appendChild(n);
+    if(i%2){ const fs = n.querySelector(".fs"); if(fs){ fs.querySelector("img").src = "img/salida-f.webp"; fs.style.setProperty("--m","url(img/salida-f-gorro.png)"); } }
     if(i%2) [1,2,3,4].forEach(k=>{ const fr = n.querySelector(".f"+k); if(!fr) return; fr.querySelector("img").src = "img/nada-"+k+"-f.png"; fr.style.setProperty("--m","url(img/nada-"+k+"-f-gorro.png)"); });
     n._o = crearNadador(n, colorDeEq(e), i);
     const mt = el("div","ca-mt"); mt.dataset.id = e.id; mt.style.setProperty("--tc",colorDeEq(e)); mt.style.top = yCalle(i)+"%";
