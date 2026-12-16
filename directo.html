@@ -544,8 +544,8 @@ body.tv .tv-cab{padding-top:.6rem;padding-bottom:.2rem}
 
 /* ===== Imágenes reales: salpicadura de la mano, espuma de los pies y salida agachados en el poyete ===== */
 .ca-nad .mano{width:7cqw;height:7cqw;margin:-3.5cqw -3.5cqw 0 0;border-radius:0;box-shadow:none;
-  background:url(img/salpicadura.webp) center/contain no-repeat;mix-blend-mode:screen}
-.ca-nad .pies{left:-34%;top:22%;width:38%;height:56%;opacity:0;background:url(img/espuma.webp) center/100% 100% no-repeat;mix-blend-mode:screen;transform:scaleX(-1)}
+  background:url(img/salpicadura.webp) center/contain no-repeat}
+.ca-nad .pies{left:-34%;top:22%;width:38%;height:56%;opacity:0;background:url(img/espuma.webp) center/100% 100% no-repeat;transform:scaleX(-1)}
 .ca-nad.nada .pies{opacity:.85;animation:ca-espuma .5s ease-in-out infinite alternate}
 .ca-nad .pies i{display:none}
 @keyframes ca-espuma{from{opacity:.65;transform:scaleX(-1) scaleY(.92)}to{opacity:.95;transform:scaleX(-1) scaleY(1.06)}}
@@ -554,6 +554,14 @@ body.tv .tv-cab{padding-top:.6rem;padding-bottom:.2rem}
 .ca-nad.f-pre .fs{animation:ca-resp2 2.2s ease-in-out infinite}
 @keyframes ca-resp2{0%,100%{scale:1}50%{scale:1.015}}
 @media (prefers-reduced-motion:reduce){.ca-nad.nada .pies,.ca-nad.f-pre .fs{animation:none}}
+
+/* ===== Ola de proa en V (imagen real) y ritmo de brazada propio de cada equipo ===== */
+.ca-nad .ola{position:absolute;left:-14%;width:100%;top:-55%;height:210%;pointer-events:none;opacity:0;
+  background:url(img/ola.webp) center/100% 100% no-repeat;transition:opacity .6s}
+.ca-nad.nada .ola{opacity:.75;animation:ca-ola 1.2s ease-in-out infinite alternate}
+@keyframes ca-ola{from{opacity:.6;transform:scaleY(.94)}to{opacity:.85;transform:scaleY(1.04)}}
+.ca-nad.nada .f1,.ca-nad.nada .f2,.ca-nad.nada .f3,.ca-nad.nada .f4,.ca-nad.nada .fr img{animation-duration:var(--dur,1.6s)}
+@media (prefers-reduced-motion:reduce){.ca-nad.nada .ola{animation:none}}
 </style>
 </head>
 <body>
@@ -692,7 +700,7 @@ async function leer(){
 /* ---- dibujo ---- */
 /* Nadador: dos poses (chico y chica) que se alternan en cada brazada; el gorro es del color del equipo */
 const GOTAS = [[-3.4,-4.2],[-1.8,-5.6],[0,-6.2],[1.6,-5.4],[3.2,-4],[-4.4,-1.8],[4.2,-2],[-.8,-3.2]];
-const nadadorSvg = () => '<span class="estela"></span><span class="bur"><b></b><b></b><b></b></span><span class="spl"><i></i><i></i><i></i>'
+const nadadorSvg = () => '<span class="ola"></span><span class="estela"></span><span class="bur"><b></b><b></b><b></b></span><span class="spl"><i></i><i></i><i></i>'
   + GOTAS.map(([x,y])=>'<b style="--dx:'+x+'cqw;--dy:'+y+'cqw"></b>').join("") + '</span><span class="proa"></span><span class="pies"><i></i><i></i></span><span class="ondas"><i></i><i></i><i></i></span><span class="vee"></span>'
   + [["1","nada-1"],["2","nada-2"],["3","nada-3"],["4","nada-4"],["s","salida-m"],["d","nadador-d"]].map(([c,k])=>'<div class="fr f'+c+'"><img src="img/'+k+(c==="s"?'.webp':'.png')+'" alt="">'+(/^[agb1-4]/.test(c)?'<span class="sumer"></span>':'')+(/^[1-4]$/.test(c)?'<span class="traje"></span>':'')+'<span class="gorro"></span></div>').join("");
 /* Geometría de la piscina dibujada. Anchos en % del ancho; altos en % del alto. */
@@ -982,7 +990,7 @@ function construir(){
     const tz = el("div","ca-traza"); tz.dataset.id = e.id; tz.style.top = y; tz.style.height = (G.lane*.3)+"%"; tz.style.setProperty("--tc",col); pool.appendChild(tz);
   }
   eqs.forEach((e,i)=>{
-    const n = el("div","ca-nad"+(i%2 ? " chica" : "")); n.dataset.id = e.id;   /* una calle sí y otra no, nadadora con bañador de mujer */ n.style.setProperty("--tc",colorDeEq(e));
+    const n = el("div","ca-nad"+(i%2 ? " chica" : "")); n.dataset.id = e.id; n.style.setProperty("--dur",(1.45+((i*0.137)%0.35)).toFixed(2)+"s");   /* cada equipo bracea a su ritmo */   /* una calle sí y otra no, nadadora con bañador de mujer */ n.style.setProperty("--tc",colorDeEq(e));
     n.style.top = yCalle(i)+"%"; n.style.left = FIN(0)+"%";
     n.title = nombre(e); n.style.setProperty("--ph",((i*0.37)%1.4).toFixed(2)); n.style.setProperty("--i",i);
     n.innerHTML = nadadorSvg(); pool.appendChild(n);
