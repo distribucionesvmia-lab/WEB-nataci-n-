@@ -454,6 +454,28 @@ body.juez .ca-juez{margin:0;border:0;padding:0}
 .ca-agua .prof{opacity:.6}
 .ca-agua .c1{background:url(img/agua-luz.webp) 0 0/auto 46cqw repeat;opacity:.5;mix-blend-mode:screen;animation:ca-c1 120s linear infinite}
 .ca-agua .c2{display:none}
+
+/* ===== Transiciones más suaves ===== */
+/* Brazada: cada postura se funde con la siguiente (sin saltos) */
+.ca-nad.nada .f1{animation-name:ca-q0}.ca-nad.nada .f2{animation-name:ca-q1}.ca-nad.nada .f3{animation-name:ca-q2}.ca-nad.nada .f4{animation-name:ca-q3}
+@keyframes ca-q0{0%,17%{opacity:1}29%,88%{opacity:0}100%{opacity:1}}
+@keyframes ca-q1{0%,13%{opacity:0}25%,42%{opacity:1}54%,100%{opacity:0}}
+@keyframes ca-q2{0%,38%{opacity:0}50%,67%{opacity:1}79%,100%{opacity:0}}
+@keyframes ca-q3{0%,63%{opacity:0}75%,92%{opacity:1}100%{opacity:0}}
+/* Avance del nadador y de su etiqueta: suave con cada actualización */
+.ca-nad{transition:left 1s cubic-bezier(.45,.05,.55,.95),opacity .6s ease,translate .8s cubic-bezier(.2,.8,.2,1),filter .6s ease}
+/* Entrada de la página: cabecera, marcadores y piscina aparecen escalonados */
+@keyframes tv-entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.tv-cab{animation:tv-entra .6s cubic-bezier(.2,.8,.2,1) both}
+.tv-marc{animation:tv-entra .7s cubic-bezier(.2,.8,.2,1) .12s both}
+.tv-pis{animation:tv-entra .8s cubic-bezier(.2,.8,.2,1) .24s both}
+.tv-lado{animation:tv-entra .8s cubic-bezier(.2,.8,.2,1) .36s both}
+/* Barras de marcadores y de la lista: crecen con suavidad */
+.mc-pista i,.mc-punto{transition-duration:1.2s!important;transition-timing-function:cubic-bezier(.2,.8,.2,1)!important}
+.ca-rank li .bar{transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+/* Cambio de estado (empieza, en marcha, en meta): fundido */
+.carrera .ca-estado{transition:background-color .6s ease,border-color .6s ease}
+@media (prefers-reduced-motion:reduce){.tv-cab,.tv-marc,.tv-pis,.tv-lado{animation:none}}
 </style>
 </head>
 <body>
