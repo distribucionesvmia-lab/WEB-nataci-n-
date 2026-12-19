@@ -2081,6 +2081,13 @@ const demo = !CONFIG.ENDPOINT;
     (function paso(t){ const k = Math.min(1,(t-t0)/dur), i = Math.ceil(pasos*k); n.textContent = fmt(k>=1 ? fin : Math.min(fin,i*salto)); if(k<1) requestAnimationFrame(paso); })(t0);
   },{threshold:.5}); io.observe(n);
 })();
+/* Al abrir/cerrar un desplegable, el navegador (anclaje de scroll) podía mover la página y "subir" la caja.
+   Se mantiene el resumen pulsado en el mismo sitio de la pantalla mientras se despliega. */
+document.querySelectorAll("details > summary").forEach(sm=>sm.addEventListener("click",()=>{
+  const y0 = sm.getBoundingClientRect().top, html = document.documentElement, prev = html.style.overflowAnchor;
+  html.style.overflowAnchor = "none"; const t0 = performance.now();
+  (function fija(){ const dy = sm.getBoundingClientRect().top - y0; if(Math.abs(dy)>1) window.scrollBy(0, dy); if(performance.now()-t0 < 700) requestAnimationFrame(fija); else html.style.overflowAnchor = prev; })();
+}));
 document.getElementById("rc-ver").addEventListener("click",e=>{ e.preventDefault(); const sec = document.querySelector('section[aria-label="Cuentas del evento"]'); if(!sec) return; const d = sec.querySelector("details"); if(d) d.open = true; sec.scrollIntoView({behavior:"smooth",block:"start"}); });
 let inscritos = [], espera = [], todos = [];
 const lleno = () => inscritos.length >= CONFIG.PLAZAS;
