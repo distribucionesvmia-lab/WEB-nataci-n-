@@ -1941,8 +1941,8 @@ table.t-gastos td:last-child,table.t-gastos th:last-child,table.t-ingresos td:la
               <tr><td>Regalos dentro de la bolsa</td><td>100</td></tr>
               <tr><td>Almuerzo asistentes <small>Presupuesto estimado</small></td><td>200</td></tr>
               <tr class="realizadas confirmada"><td>↳ Gastado y confirmado <small>Empanadas 55 € + supermercado 15 €. Ya incluido en el estimado, no se suma otra vez.</small></td><td>70</td></tr>
-              <tr><td>Gestión web <small>Pablo Martín · importe estimado</small></td><td>40</td></tr>
-              <tr class="total"><td>Total</td><td>825,65</td></tr>
+              <tr><td>Gestión web <small>Pablo Martín · importe estimado</small></td><td>50</td></tr>
+              <tr class="total"><td>Total</td><td>835,65</td></tr>
             </tbody>
           </table>
           <table class="t-ingresos">
@@ -1979,7 +1979,7 @@ table.t-gastos td:last-child,table.t-gastos th:last-child,table.t-ingresos td:la
             </tbody>
           </table>
         </div>
-        <div class="resultado"><span>Donación estimada a ADIVA (Asociación de Diabetes Valladolid) <small>(ingresos <span id="cu-ing2">2.810,65</span> − gastos 825,65)</small></span><b id="cu-neta2">1.984,40 €</b></div>
+        <div class="resultado"><span>Donación estimada a ADIVA (Asociación de Diabetes Valladolid) <small>(ingresos <span id="cu-ing2">2.810,65</span> − gastos 835,65)</small></span><b id="cu-neta2">1.984,40 €</b></div>
         <p class="leyenda"><b>En negrita</b>: importes ya confirmados. El resto son estimaciones. <i>En especie</i>: aportación en mercancía, sin importe en euros, que no suma en las cuentas. Las inscripciones realizadas se actualizan solas con la lista de inscritos. Las filas «realizadas» (↳) son informativas y no se suman al total, porque ya están dentro de las estimadas.</p>
         <p class="compromiso">Publicaremos el resultado final y la memoria de la actividad, y entregaremos la recaudación a ADIVA, la Asociación de Diabetes Valladolid.</p>
         <p class="compromiso">Documentación del evento: <a class="ver-ppto" href="docs/autorizacion-piscina.pdf" target="_blank" rel="noopener">autorización de la piscina</a></p>
@@ -2322,7 +2322,7 @@ function pintar(){
   { /* Inscripciones que Clarios ya ha pagado: dato manual, porque en el equipo Clarios Memesa también hay gente que no es de Clarios y paga el día del evento */
     const cl = Math.min(10, Number(CONFIG.CLARIOS_PAGADAS)||0, inscritos.length);
     /* Clarios aporta 130 € en efectivo: 10 € por cada integrante apuntado (inscripción, ya incluida en las 100 estimadas) y el resto es donación, que sí suma. */
-    const INGRESOS_SIN_CLARIOS_EFECTIVO = 2750.65, EFECTIVO_CLARIOS = 130, GASTOS = 825.65;
+    const INGRESOS_SIN_CLARIOS_EFECTIVO = 2750.65, EFECTIVO_CLARIOS = 130, GASTOS = 835.65;
     const eur = v => { const [e,d] = v.toFixed(2).split("."); return e.replace(/\B(?=(\d{3})+(?!\d))/g,".")+","+d; };
     const don = EFECTIVO_CLARIOS - cl*10, ing = INGRESOS_SIN_CLARIOS_EFECTIVO + don, neta = ing - GASTOS;
     $("cu-cl-n").textContent = cl; $("cu-cl-imp").textContent = cl*10; $("cu-cl-don").textContent = don;
