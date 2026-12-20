@@ -140,6 +140,13 @@ dialog#lb::backdrop{background:transparent}
 .gate button{width:100%;padding:14px;border:0;border-radius:10px;background:#ff8a00;color:#06182c;font-weight:700;font-size:1rem;cursor:pointer}
 .gate button:disabled{opacity:.6}
 .gate .gate-m{min-height:1.4em;margin:12px 0 0;color:#ffb4a8;font-size:.9rem}
+.gate-ok{display:flex;gap:10px;align-items:flex-start;text-align:left;font-size:.85rem;margin:2px 0 8px;opacity:.95;cursor:pointer}
+.gate-ok input{width:auto;margin:3px 0 0;flex:none;accent-color:#ff8a00}
+.gate-lg{text-align:left;font-size:.78rem;margin:0 0 14px;opacity:.9}
+.gate-lg summary{cursor:pointer;color:#ffb58c;font-weight:600}
+.gate-lg p{margin:8px 0 0;font-size:.78rem;line-height:1.4}
+.gate-lg a{color:#ffb58c}
+.gate form{max-height:100vh;overflow:auto;padding:4px}
 body.cerrada .wrap{display:none}
 body:not(.cerrada) .gate{display:none}
 </style>
@@ -150,6 +157,15 @@ body:not(.cerrada) .gate{display:none}
     <h1 id="gate-t">Galería del evento</h1>
     <p>Acceso solo para quienes participaron. Escribe el correo con el que te inscribiste o el código de acceso de familiares.</p>
     <input id="gate-e" type="text" autocapitalize="off" autocomplete="email" placeholder="Correo de inscripción o código" required>
+    <label class="gate-ok"><input type="checkbox" id="gate-c"><span>Al entrar confirmo que he leído y acepto el aviso de protección de datos y de publicación de fotos.</span></label>
+    <details class="gate-lg"><summary>Ver aviso legal</summary>
+      <p><b>Responsable:</b> organización del evento solidario «Cien por Cien Solidarios» (Club Triatlón Bomberos Valladolid, en colaboración con ADIVA).</p>
+      <p><b>Finalidad:</b> comprobar que tienes derecho de acceso a esta galería (por tu correo de inscripción o por el código de familiares) y mostrar las fotos y el vídeo del evento celebrado el 20 de diciembre de 2026 en Medina del Campo.</p>
+      <p><b>Base legal:</b> tu consentimiento (art. 6.1.a RGPD), que das marcando la casilla y entrando, y que puedes retirar en cualquier momento.</p>
+      <p><b>Tu correo</b> no se guarda ni se envía a ningún servidor: la comprobación se hace en tu propio navegador.</p>
+      <p><b>Imágenes:</b> las fotos y el vídeo muestran a participantes del evento. Al entrar aceptas que se publiquen las imágenes en las que apareces. Las imágenes de menores solo se publican con la autorización de sus madres, padres o tutores. Esta galería es solo para ver; no copies ni difundas las imágenes de otras personas sin su permiso.</p>
+      <p><b>Derechos:</b> puedes pedir acceso, rectificación, supresión (por ejemplo, que retiremos una foto en la que sales) u oposición escribiendo al contacto que figura en la <a href="index.html">web del evento</a>. También puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
+    </details>
     <button type="submit" id="gate-b">Entrar</button>
     <p class="gate-m" id="gate-m" role="alert"></p>
   </form>
@@ -411,6 +427,7 @@ document.getElementById("gate-f").addEventListener("submit", async ev=>{
   ev.preventDefault();
   const email = document.getElementById("gate-e").value.trim(), m = document.getElementById("gate-m"), b = document.getElementById("gate-b");
   if(!email){ m.textContent = "Escribe tu correo o el código."; return; }
+  if(!document.getElementById("gate-c").checked){ m.textContent = "Marca la casilla para aceptar la protección de datos y la publicación de fotos."; return; }
   b.disabled = true;
   let ok = false;
   try{ ok = PERMITIDOS.has(await huella(email.toLowerCase())); }catch(err){ m.textContent = "Abre la web desde su dirección https para poder comprobar el correo."; b.disabled = false; return; }
