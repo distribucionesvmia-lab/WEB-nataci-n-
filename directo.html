@@ -1299,7 +1299,7 @@ function panel(){
 function aplicar(j){ if(j && j.estado){ S = j; off = (j.ahora||Date.now())-Date.now(); } render(); panel(); }
 
 window.carreraRender = function(eq){
-  eqs = (eq||[]).filter(e=>e.miembros && e.miembros.length).slice(0,10);
+  eqs = (eq||[]).filter(e=>e.miembros && e.miembros.length && !/bailar/i.test(e.nombre||"")).slice(0,10);
   render(); panel();
 };
 if(typeof equipos==="function") try{ window.carreraRender(equipos()); }catch(e){}
