@@ -732,8 +732,21 @@ async function leer(){
   let j;
   if(demo) j = demoServidor({accion:"leer"});
   else{ try{ j = JSON.parse(await (await fetch(CONFIG.ENDPOINT+"?carrera=1")).text()); }catch(e){ return; } }
-  if(j && j.estado){ S = j; off = (j.ahora||Date.now())-Date.now(); }
+  if(j && j.estado){
+    const sg = JSON.stringify(Object.assign({},j,{ahora:0}));
+    if(window._sg && window._sg!==sg && !/[?&](tv|juez)/.test(location.search)) avisoMetros();
+    window._sg = sg;
+    S = j; off = (j.ahora||Date.now())-Date.now();
+  }
   render(); panel();
+}
+function avisoMetros(){
+  if(document.getElementById('av-met')) return;
+  const d=document.createElement('div'); d.id='av-met';
+  d.style.cssText='position:fixed;inset:0;z-index:999;background:#0008;display:flex;align-items:center;justify-content:center;padding:16px';
+  d.innerHTML='<div style="background:#fff;color:#123;border-radius:16px;padding:22px;max-width:320px;text-align:center;font:600 18px system-ui;box-shadow:0 4px 24px #0006">Pablo ha actualizado los metros<br><button type="button" style="margin-top:16px;padding:12px 20px;border:0;border-radius:24px;background:#0b5fa5;color:#fff;font:700 16px system-ui">Actualizar página</button></div>';
+  d.querySelector('button').onclick=()=>{ location.reload(); };
+  document.body.appendChild(d);
 }
 
 /* ---- dibujo ---- */
