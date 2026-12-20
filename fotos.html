@@ -10,7 +10,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* BORRADOR PRIVADO: página sin enlazar desde index.html. */
 :root{--fondo:#eef6fc;--azul:#1a6fc0;--marino:#0c3563;--llama:#ec6219;--texto:#18324d;--suave:#5d7189;--linea:#d5e4f1;
   --display:"Barlow Condensed",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif;--ease:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box}
@@ -97,6 +96,42 @@ dialog#lb::backdrop{background:transparent}
 @media (max-width:640px){.lb-p,.lb-nx{top:auto;bottom:14px;margin:0}.lb-p{left:12px}.lb-nx{right:12px}.lb-cap{bottom:70px;padding:0 20px;font-size:.95rem}.lb-fig{padding:56px 8px 120px}.lb-fig img{max-height:calc(100vh - 190px)}}
 @media (max-width:640px){.cifras{grid-template-columns:repeat(2,1fr)}.portada{aspect-ratio:4/3}}
 @media (prefers-reduced-motion:reduce){.rv{transition:opacity .4s;transform:none}.tile{opacity:1;clip-path:none;transform:none;transition:none}.tile .px{top:0;height:100%}}
+
+/* ===== Pistoletazo de salida: vídeo dentro de un móvil en horizontal ===== */
+.salida{position:relative;margin:clamp(14px,3vw,24px) 0;padding:clamp(18px,4vw,32px) clamp(12px,3vw,28px) clamp(20px,4vw,34px);border-radius:20px;text-align:center;color:#fff;overflow:hidden;
+  background:radial-gradient(120% 90% at 50% 0%,#14497f 0%,#0c3563 45%,#06182c 100%)}
+.salida::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:repeating-linear-gradient(90deg,var(--llama) 0 18px,#fff 18px 36px);opacity:.9}
+.salida h2{font:800 clamp(1.8rem,7vw,3rem)/1 var(--display);text-transform:uppercase;font-style:italic;letter-spacing:.03em;margin-top:6px}
+.salida h2 span{color:#ffb58c}
+.salida .t{max-width:46ch;margin:10px auto clamp(16px,4vw,24px);opacity:.88;font-weight:600;font-size:.98rem}
+.movil{position:relative;width:min(100%,640px);margin:0 auto;padding:12px 26px;border-radius:34px;background:linear-gradient(145deg,#2b3646,#0b1018);
+  box-shadow:0 0 0 2px #4a5668,0 22px 50px rgba(0,0,0,.55),inset 0 0 0 2px #000}
+.movil::before{content:"";position:absolute;left:9px;top:50%;width:6px;height:44px;margin-top:-22px;border-radius:4px;background:#05080d}
+.movil::after{content:"";position:absolute;right:11px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:#0a0f17;box-shadow:inset 0 0 0 2px #2a3340}
+.pantalla{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000}
+.pantalla video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+.rec{position:absolute;left:10px;top:9px;z-index:2;display:flex;align-items:center;gap:6px;font:800 .72rem var(--body);letter-spacing:.12em;color:#fff;text-shadow:0 1px 3px #000}
+.rec i{width:9px;height:9px;border-radius:50%;background:#f33;animation:pp 1.1s infinite}
+@keyframes pp{50%{opacity:.25}}
+.marco{position:absolute;inset:8px;z-index:1;pointer-events:none;
+  background:
+   linear-gradient(#fff,#fff) 0 0/16px 2px no-repeat,linear-gradient(#fff,#fff) 0 0/2px 16px no-repeat,
+   linear-gradient(#fff,#fff) 100% 0/16px 2px no-repeat,linear-gradient(#fff,#fff) 100% 0/2px 16px no-repeat,
+   linear-gradient(#fff,#fff) 0 100%/16px 2px no-repeat,linear-gradient(#fff,#fff) 0 100%/2px 16px no-repeat,
+   linear-gradient(#fff,#fff) 100% 100%/16px 2px no-repeat,linear-gradient(#fff,#fff) 100% 100%/2px 16px no-repeat;opacity:.75}
+.cuenta{position:absolute;inset:0;z-index:3;display:grid;place-items:center;width:100%;border:0;padding:0;cursor:pointer;
+  background:linear-gradient(rgba(6,24,44,.15),rgba(6,24,44,.55))}
+.cuenta .ini{display:inline-flex;align-items:center;gap:10px;background:var(--llama);color:#fff;font:800 clamp(1rem,4.4vw,1.3rem) var(--body);padding:14px 24px;border-radius:99px;box-shadow:0 8px 24px rgba(0,0,0,.45);transition:transform .2s}
+.cuenta:hover .ini{transform:scale(1.05)}
+.cuenta .play{width:0;height:0;border-left:15px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent}
+.cuenta:disabled{cursor:default}
+.cuenta .num{display:block;font:800 clamp(4.5rem,26vw,9rem)/1 var(--display);font-style:italic;color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.7)}
+.cuenta.va .num{animation:cn .8s var(--ease)}
+@keyframes cn{from{transform:scale(2.2);opacity:0}to{transform:none;opacity:1}}
+.cuenta.gun{background:rgba(236,98,25,.55)}
+.cuenta.gun .num{color:#fff;font-size:clamp(3.4rem,20vw,7rem)}
+@media (max-width:520px){.movil{padding:9px 18px;border-radius:26px}.movil::before{left:6px;height:32px;margin-top:-16px}.movil::after{right:7px}.pantalla{border-radius:10px}}
+@media (prefers-reduced-motion:reduce){.rec i{animation:none}.cuenta.va .num{animation:none}}
 .gate{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:#06182c}
 .gate form{width:100%;max-width:380px;text-align:center;color:#fff;font-family:inherit}
 .gate h1{font-size:1.6rem;margin:0 0 8px}
