@@ -740,6 +740,7 @@ async function leer(){
   }
   render(); panel();
 }
+if(!/[?&]juez/.test(location.search)) setTimeout(()=>location.reload(),600000);
 function avisoMetros(){
   if(document.getElementById('av-met')) return;
   const d=document.createElement('div'); d.id='av-met';
