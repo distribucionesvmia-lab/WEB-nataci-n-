@@ -113,8 +113,8 @@ body:not(.cerrada) .gate{display:none}
 <div class="gate" id="gate" role="dialog" aria-labelledby="gate-t">
   <form id="gate-f" novalidate>
     <h1 id="gate-t">Galería del evento</h1>
-    <p>Acceso solo para quienes participaron. Escribe el correo con el que te inscribiste.</p>
-    <input id="gate-e" type="email" inputmode="email" autocomplete="email" placeholder="tucorreo@ejemplo.com" required>
+    <p>Acceso solo para quienes participaron. Escribe el correo con el que te inscribiste o el código de acceso de familiares.</p>
+    <input id="gate-e" type="text" autocapitalize="off" autocomplete="email" placeholder="Correo de inscripción o código" required>
     <button type="submit" id="gate-b">Entrar</button>
     <p class="gate-m" id="gate-m" role="alert"></p>
   </form>
@@ -288,6 +288,7 @@ function abrirGaleria(){
 /* Puerta: solo entra quien esté en la lista de participantes. Se guardan huellas SHA-256, no los correos. Es una barrera de cortesía, no seguridad real. */
 const SAL = "cpc-galeria-2026:";
 const PERMITIDOS = new Set([
+  "d7588236bbafb808f68e550d78c46f8ea1e8e3a6b9c952b623450794068c66ed", /* código de acceso para familiares */
   "019ed367bd92efb655c24718af118ee26ac65eac33878244387e8cb00c717ff5",
   "0305c6b89b91e0948f36cd78b9e8ccddfab48b6afa3ae353a542ae68bb44fdfc",
   "0754088c23ca6ef6b3c2474f529c8eecc631f74d0436bcbf53588cfb926efc13",
@@ -374,12 +375,12 @@ if(sessionStorage.getItem("galeriaOk")==="1") abrirGaleria();
 document.getElementById("gate-f").addEventListener("submit", async ev=>{
   ev.preventDefault();
   const email = document.getElementById("gate-e").value.trim(), m = document.getElementById("gate-m"), b = document.getElementById("gate-b");
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ m.textContent = "Escribe un correo válido."; return; }
+  if(!email){ m.textContent = "Escribe tu correo o el código."; return; }
   b.disabled = true;
   let ok = false;
   try{ ok = PERMITIDOS.has(await huella(email.toLowerCase())); }catch(err){ m.textContent = "Abre la web desde su dirección https para poder comprobar el correo."; b.disabled = false; return; }
   if(ok){ sessionStorage.setItem("galeriaOk","1"); abrirGaleria(); }
-  else m.textContent = "Ese correo no está en la lista de participantes.";
+  else m.textContent = "No reconocemos ese correo ni ese código.";
   b.disabled = false;
 });
 
