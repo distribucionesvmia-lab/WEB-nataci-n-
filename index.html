@@ -1949,7 +1949,6 @@ table.t-gastos td:last-child,table.t-gastos th:last-child,table.t-ingresos td:la
             <thead><tr><th>Ingresos previstos</th><th>€</th></tr></thead>
             <tbody>
               <tr class="grupo"><td colspan="2">Inscripciones</td></tr>
-              <tr><td>Inscripciones estimadas (100 × 10 €)</td><td>1.000</td></tr>
               <tr class="realizadas"><td>↳ Inscripciones realizadas: <span id="cu-n">0</span> personas inscritas × 10 € <small>Inscripción confirmada en todos los casos. El pago se hace en efectivo el día del evento, salvo las del equipo Clarios Memesa, que ya están pagadas.</small></td><td id="cu-imp">0</td></tr>
               <tr class="realizadas confirmada"><td>↳ Pago confirmado: <span id="cu-cl-n">0</span> × 10 € <small>Inscripciones del equipo Clarios Memesa, ya pagadas y en la cuenta.</small></td><td id="cu-cl-imp">0</td></tr>
               <tr class="realizadas"><td>↳ Pago pendiente de confirmar: <span id="cu-pen-n">0</span> × 10 € <small>Su inscripción está confirmada, pero aún no su pago: lo harán en efectivo en la piscina el día del evento.</small></td><td id="cu-pen-imp">0</td></tr>
@@ -2324,7 +2323,7 @@ function pintar(){
   { /* Inscripciones que Clarios ya ha pagado: dato manual, porque en el equipo Clarios Memesa también hay gente que no es de Clarios y paga el día del evento */
     const cl = Math.min(10, Number(CONFIG.CLARIOS_PAGADAS)||0, NI);
     /* Clarios aporta 130 € en efectivo: 10 € por cada integrante apuntado (inscripción, ya incluida en las 100 estimadas) y el resto es donación, que sí suma. */
-    const INGRESOS_SIN_CLARIOS_EFECTIVO = 2750.65, EFECTIVO_CLARIOS = 130, GASTOS = 696.84;
+    const INGRESOS_SIN_CLARIOS_EFECTIVO = 2550.65, EFECTIVO_CLARIOS = 130, GASTOS = 696.84;
     const eur = v => { const [e,d] = v.toFixed(2).split("."); return e.replace(/\B(?=(\d{3})+(?!\d))/g,".")+","+d; };
     const don = EFECTIVO_CLARIOS - cl*10, ing = INGRESOS_SIN_CLARIOS_EFECTIVO + don, neta = ing - GASTOS;
     $("cu-cl-n").textContent = cl; $("cu-cl-imp").textContent = cl*10; $("cu-cl-don").textContent = don;
