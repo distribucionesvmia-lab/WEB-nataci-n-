@@ -1972,7 +1972,6 @@ table.t-gastos td:last-child,table.t-gastos th:last-child,table.t-ingresos td:la
               <tr class="real especie"><td>Federación de Triatlón de Castilla y León <small>Aporta 100 bidones para la bolsa del nadador</small></td><td>En especie</td></tr>
               <tr class="real especie"><td>Herederos del Marqués de Riscal <small>Aporta 10 botellas de vino y 4 buff</small></td><td>En especie</td></tr>
               <tr class="grupo"><td colspan="2">Donaciones</td></tr>
-              <tr><td>Donaciones particulares</td><td>100</td></tr>
               <tr class="realizadas confirmada"><td>↳ Donación calle 0 · recaudación de personas que colaboran <small>Solo aportaciones en dinero de las personas que colaboran: las ya recogidas y las que se donen en la piscina el día del evento. Donantes: <span id="cu-dp">0 personas</span> · Incluye la colaboración del <b>Bar Yo Voy</b> (10 €, en metálico) y <b>dos donaciones anónimas</b> (55 € en total: 50 € y 5 €) y <b>dos personas de la radio</b> (20 €: 10 € cada una). Se irá actualizando.</small></td><td id="cu-don">0</td></tr>
               <tr class="total"><td>Total</td><td id="cu-ing">2.810,65</td></tr>
             </tbody>
@@ -2323,7 +2322,7 @@ function pintar(){
   { /* Inscripciones que Clarios ya ha pagado: dato manual, porque en el equipo Clarios Memesa también hay gente que no es de Clarios y paga el día del evento */
     const cl = Math.min(10, Number(CONFIG.CLARIOS_PAGADAS)||0, NI);
     /* Clarios aporta 130 € en efectivo: 10 € por cada integrante apuntado (inscripción, ya incluida en las 100 estimadas) y el resto es donación, que sí suma. */
-    const INGRESOS_SIN_CLARIOS_EFECTIVO = 2550.65, EFECTIVO_CLARIOS = 130, GASTOS = 696.84;
+    const INGRESOS_SIN_CLARIOS_EFECTIVO = 2450.65, EFECTIVO_CLARIOS = 130, GASTOS = 696.84;
     const eur = v => { const [e,d] = v.toFixed(2).split("."); return e.replace(/\B(?=(\d{3})+(?!\d))/g,".")+","+d; };
     const don = EFECTIVO_CLARIOS - cl*10, ing = INGRESOS_SIN_CLARIOS_EFECTIVO + don, neta = ing - GASTOS;
     $("cu-cl-n").textContent = NI; $("cu-cl-imp").textContent = NI*10; $("cu-cl-don").textContent = don;
