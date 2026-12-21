@@ -1950,8 +1950,8 @@ table.t-gastos td:last-child,table.t-gastos th:last-child,table.t-ingresos td:la
             <tbody>
               <tr class="grupo"><td colspan="2">Inscripciones</td></tr>
               <tr class="realizadas"><td>↳ Inscripciones realizadas: <span id="cu-n">0</span> personas inscritas × 10 € <small>Inscripción confirmada en todos los casos. El pago se hace en efectivo el día del evento, salvo las del equipo Clarios Memesa, que ya están pagadas.</small></td><td id="cu-imp">0</td></tr>
-              <tr class="realizadas confirmada"><td>↳ Pago confirmado: <span id="cu-cl-n">0</span> × 10 € <small>Inscripciones del equipo Clarios Memesa, ya pagadas y en la cuenta.</small></td><td id="cu-cl-imp">0</td></tr>
-              <tr class="realizadas"><td>↳ Pago pendiente de confirmar: <span id="cu-pen-n">0</span> × 10 € <small>Su inscripción está confirmada, pero aún no su pago: lo harán en efectivo en la piscina el día del evento.</small></td><td id="cu-pen-imp">0</td></tr>
+              <tr class="realizadas confirmada"><td>↳ Pago confirmado: <span id="cu-cl-n">0</span> × 10 € <small>Todas las inscripciones, ya cobradas (6 de ellas pagadas por Clarios).</small></td><td id="cu-cl-imp">0</td></tr>
+              <tr class="realizadas" hidden><td>↳ Pago pendiente de confirmar: <span id="cu-pen-n">0</span> × 10 € <small>Su inscripción está confirmada, pero aún no su pago: lo harán en efectivo en la piscina el día del evento.</small></td><td id="cu-pen-imp">0</td></tr>
               <tr class="grupo"><td colspan="2">Patrocinadores</td></tr>
               <tr class="real"><td>Fundación Redexis</td><td>1.000</td></tr>
               <tr class="real"><td>Clarios · gorros <small>Paga directamente los 100 gorros</small></td><td>320,65</td></tr>
@@ -2326,7 +2326,7 @@ function pintar(){
     const INGRESOS_SIN_CLARIOS_EFECTIVO = 2550.65, EFECTIVO_CLARIOS = 130, GASTOS = 696.84;
     const eur = v => { const [e,d] = v.toFixed(2).split("."); return e.replace(/\B(?=(\d{3})+(?!\d))/g,".")+","+d; };
     const don = EFECTIVO_CLARIOS - cl*10, ing = INGRESOS_SIN_CLARIOS_EFECTIVO + don, neta = ing - GASTOS;
-    $("cu-cl-n").textContent = cl; $("cu-cl-imp").textContent = cl*10; $("cu-cl-don").textContent = don;
+    $("cu-cl-n").textContent = NI; $("cu-cl-imp").textContent = NI*10; $("cu-cl-don").textContent = don;
     $("cu-ing").textContent = eur(ing); $("cu-ing2").textContent = eur(ing);
     $("cu-neta1").textContent = eur(neta)+" €"; $("cu-neta2").textContent = eur(neta)+" €";
     const pen = Math.max(0, NI - cl);
