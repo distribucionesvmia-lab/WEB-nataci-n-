@@ -224,7 +224,7 @@ body:not(.cerrada) .gate{display:none}
       </div>
     </section>
 
-    <div class="muro" id="muro" aria-label="Galería de fotos del evento. Pulsa una foto para verla grande."><div class="mosaico" id="cols"></div><div class="vistas" id="vistas" aria-hidden="true"><span id="vistas-t">0 / 13</span><i><b id="vistas-b"></b></i></div></div>
+    <div class="muro" id="muro" aria-label="Galería de fotos del evento. Pulsa una foto para verla grande."><div class="mosaico" id="cols"></div><div class="vistas" id="vistas" aria-hidden="true"><span id="vistas-t">0 / 58</span><i><b id="vistas-b"></b></i></div></div>
 
     <p class="pie rv">Gracias a nadadores, voluntarios, colaboradores y familias. Lo recaudado va a ADIVA.</p>
   </main>
@@ -259,6 +259,51 @@ const FOTOS = [
   {k:"selfie-a",a:"Selfi de grupo con gorros azules del reto en la piscina",p:"Selfi con los gorros del reto"},
   {k:"selfie-b",a:"Selfi de nadadoras y nadadores con gorros azules, pulgares arriba",p:"¡Pulgares arriba!"},
   {k:"selfie-c",a:"Selfi de un grupo de nadadores sonrientes con gorros azules y gafas",p:"Todos sumamos"}
+  ,{k:"montaje",a:"Montaje del cartel Cien por Cien Solidarios con fotos del evento, la piscina y los participantes",p:"Cien por Cien Solidarios, en imágenes"}
+  ,{k:"salida-a",a:"Participantes de pie junto a la piscina, esperando su turno con los gorros azules",p:"Todos listos junto a la piscina"}
+  ,{k:"salto-a",a:"Un nadador se lanza al agua desde el poyete mientras otro nada en la calle de al lado",p:"¡Al agua!"}
+  ,{k:"salida-b",a:"Nadadores con gorros azules esperando en los poyetes y una nadadora en el agua",p:"Esperando la salida"}
+  ,{k:"salida-c",a:"Nadadores en los poyetes de salida, uno inclinado a punto de tirarse",p:"A punto de saltar"}
+  ,{k:"salto-b",a:"Una nadadora con bañador de Triatlón Bomberos se lanza a la piscina",p:"Salto con el bañador del club"}
+  ,{k:"piscina-ancha",a:"Vista general de la piscina cubierta con las calles, los banderines y el público en la grada",p:"La piscina, de punta a punta"}
+  ,{k:"banderines",a:"Piscina cubierta con banderines rojos y azules y nadadores esperando en el borde",p:"Banderines y ganas"}
+  ,{k:"nadando",a:"Dos nadadores nadando en calles contiguas, separadas por una corchera roja",p:"Cada calle, un equipo"}
+  ,{k:"premio-a",a:"Un joven con una caja verde de regalo posa junto a un nadador del Triatlón Bomberos con el micrófono",p:"Regalo en mano"}
+  ,{k:"premio-b",a:"El joven sonríe con la caja de regalo mientras el presentador habla por el micrófono",p:"Un premio para el sorteo"}
+  ,{k:"regalo-a",a:"Dos nadadores sonríen durante la entrega de regalos",p:"Sonrisas en la entrega"}
+  ,{k:"regalo-b",a:"Dos nadadores con gorros azules intercambian un regalo",p:"Un regalo para ti"}
+  ,{k:"premio-c",a:"Dos nadadores abrazados con gorros azules y una caja verde de regalo",p:"Con el regalo del sorteo"}
+  ,{k:"retrato-a",a:"Dos nadadores con gorros azules y gafas posan abrazados junto a la piscina",p:"Dos compañeros, una sonrisa"}
+  ,{k:"salida-d",a:"Participantes en el borde de la piscina bajo los banderines mientras un nadador cruza la calle",p:"Animando desde el borde"}
+  ,{k:"piscina-c",a:"Vista de la piscina cubierta con los participantes al fondo esperando su turno",p:"Toda la piscina en marcha"}
+  ,{k:"piscina-d",a:"La piscina cubierta desde un lateral, con nadadores en las calles y público en la grada",p:"Con público en la grada"}
+  ,{k:"crol",a:"Una nadadora con gorro azul nada a crol con el brazo fuera del agua",p:"Brazada a brazada"}
+  ,{k:"calles",a:"Nadadores en calles contiguas con las cercanías de la piscina al fondo",p:"Cada brazada suma"}
+  ,{k:"piscina-e",a:"Piscina cubierta con las calles, banderines y nadadores al fondo",p:"Un reto de 10 km entre todos"}
+  ,{k:"crol-b",a:"Un nadador con gorro azul avanza entre salpicaduras junto a una corchera roja",p:"Sin parar"}
+  ,{k:"retrato-b",a:"Dos nadadores abrazados junto al cartel del evento, uno con el micrófono",p:"Los dos con el micrófono"}
+  ,{k:"premio-d",a:"Un participante sonriente muestra una caja verde de regalo junto al presentador",p:"Su premio del sorteo"}
+  ,{k:"retrato-c",a:"Dos nadadores riendo abrazados junto a los carteles de la piscina",p:"Risas junto a la piscina"}
+  ,{k:"abrazo",a:"Un participante abraza al presentador mientras recoge una caja de regalo",p:"Un abrazo de agradecimiento"}
+  ,{k:"salto-c",a:"Un nadador se lanza desde el poyete mientras el resto espera bajo los banderines",p:"Saltando al agua"}
+  ,{k:"retrato-d",a:"El presentador con el micrófono posa abrazado a una participante sonriente",p:"Con la mejor sonrisa"}
+  ,{k:"premio-e",a:"Un participante con gorro morado sostiene una caja de vino Rueda junto al presentador",p:"Con el vino del sorteo"}
+  ,{k:"entrega",a:"El presentador entrega una caja de regalo a un participante junto a una cesta",p:"Entrega de regalos"}
+  ,{k:"piscina-f",a:"La piscina cubierta con los banderines y nadadores en las calles",p:"Entre banderines"}
+  ,{k:"piscina-g",a:"Vista de la piscina con los participantes esperando su turno al fondo",p:"A la espera de la salida"}
+  ,{k:"piscina-h",a:"Piscina cubierta con luz natural, nadadores esperando al fondo y banner del Triatlón Bomberos",p:"La piscina, con mucha luz"}
+  ,{k:"premio-f",a:"Un joven sonríe con una caja de vino Rueda junto al presentador con el micrófono",p:"Ganador del sorteo"}
+  ,{k:"premio-g",a:"El presentador entrega una caja de regalo a un joven nadador",p:"Entregando el regalo"}
+  ,{k:"premio-h",a:"Un participante recibe una caja de vino Rueda del presentador",p:"Un buen vino para celebrarlo"}
+  ,{k:"nadadores-a",a:"Varios nadadores en las calles de la piscina cubierta",p:"Cada brazada suma"}
+  ,{k:"grada",a:"Nadadores esperando en el borde de la piscina y público en la grada",p:"Con la grada animando"}
+  ,{k:"selfie-d",a:"Selfi de grupo con gorros azules junto a la piscina",p:"Selfi con los gorros del reto"}
+  ,{k:"selfie-e",a:"Selfi de grupo en la piscina con gorros azules y pulgares arriba",p:"Pulgares arriba en la piscina"}
+  ,{k:"selfie-f",a:"Selfi de un gran grupo sonriente junto a la piscina",p:"¡Todos juntos!"}
+  ,{k:"selfie-g",a:"Selfi de nadadores con los bañadores del club riendo",p:"Risas antes de empezar"}
+  ,{k:"redexis-adiva",a:"Cuatro personas posan abrazadas junto a los carteles de Fundación Redexis y ADIVA",p:"Con Fundación Redexis y ADIVA"}
+  ,{k:"cartel-club",a:"Tres personas posan junto a los carteles del Triatlón Bomberos, Fundación Redexis y ADIVA",p:"Los carteles del evento"}
+  ,{k:"cartel-adiva",a:"Cartel de ADIVA, Asociación Diabetes Valladolid: Juntos, somos más fuertes",p:"Juntos, somos más fuertes"}
 ];
 FOTOS.forEach((f,i)=>{ f.u = "fotos/"+f.k+".webp"; f.i = i; });
 const IDX = Object.fromEntries(FOTOS.map(f=>[f.k,f.i]));
@@ -269,7 +314,23 @@ const DISPOSICION = {
     ["club",1,6,1,4,"50% 45%"],["cesta-tres",7,3,1,4,"50% 40%"],["cuatro",10,3,1,2,"50% 35%"],["clarios",10,3,3,2,"66% 50%"],
     ["grupo-f",1,4,5,3,"55% 40%"],["papa-noel",5,4,5,3,"50% 45%"],["cesta",9,4,5,3,"45% 50%"],
     ["grupo-a",1,4,8,3,"50% 45%"],["grupo-d",5,4,8,3,"35% 45%"],["grupo-e",9,4,8,3,"50% 45%"],
-    ["selfie-a",1,4,11,3,"50% 50%"],["selfie-b",5,4,11,3,"50% 45%"],["selfie-c",9,4,11,3,"50% 50%"]
+    ["selfie-a",1,4,11,3,"50% 50%"],["selfie-b",5,4,11,3,"50% 45%"],["selfie-c",9,4,11,3,"50% 50%"],
+    ["montaje",1,12,14,8,"50% 50%"],["salida-a",1,6,22,4,"50% 45%"],["salto-a",7,6,22,4,"50% 50%"],
+    ["salida-b",1,6,26,4,"50% 45%"],["salida-c",7,6,26,4,"50% 45%"],["salto-b",1,6,30,4,"50% 50%"],
+    ["piscina-ancha",7,6,30,4,"50% 50%"],["banderines",1,6,34,4,"50% 45%"],["nadando",7,6,34,4,"50% 50%"],
+    ["premio-a",1,6,38,4,"50% 40%"],["premio-b",7,6,38,4,"50% 50%"],["regalo-a",1,6,42,4,"50% 40%"],
+    ["regalo-b",7,6,42,4,"50% 45%"],["premio-c",1,12,46,8,"50% 40%"],
+    ["retrato-a",1,6,54,4,"50% 40%"],["salida-d",7,6,54,4,"50% 45%"],["piscina-c",1,6,58,4,"50% 50%"],
+    ["piscina-d",7,6,58,4,"50% 50%"],["crol",1,6,62,4,"50% 50%"],["calles",7,6,62,4,"50% 50%"],
+    ["piscina-e",1,6,66,4,"50% 50%"],["crol-b",7,6,66,4,"50% 50%"],["retrato-b",1,6,70,4,"50% 40%"],
+    ["premio-d",7,6,70,4,"50% 40%"],["retrato-c",1,6,74,4,"50% 40%"],["abrazo",7,6,74,4,"50% 40%"],
+    ["salto-c",1,6,78,4,"50% 45%"],["retrato-d",7,6,78,4,"50% 40%"],["premio-e",1,6,82,4,"50% 40%"],
+    ["entrega",7,6,82,4,"50% 45%"],
+    ["piscina-f",1,6,86,4,"50% 50%"],["piscina-g",7,6,86,4,"50% 50%"],["piscina-h",1,6,90,4,"50% 50%"],
+    ["premio-f",7,6,90,4,"50% 35%"],["premio-g",1,6,94,4,"50% 45%"],["premio-h",7,6,94,4,"50% 35%"],
+    ["nadadores-a",1,6,98,4,"50% 50%"],["grada",7,6,98,4,"50% 50%"],["selfie-d",1,4,102,3,"50% 40%"],
+    ["selfie-e",5,4,102,3,"50% 40%"],["selfie-f",9,4,102,3,"50% 40%"],["selfie-g",1,12,105,9,"50% 40%"],
+    ["redexis-adiva",1,4,114,7,"50% 30%"],["cartel-club",5,4,114,7,"50% 40%"],["cartel-adiva",9,4,114,7,"50% 30%"]
   ],
   movil: [
     ["club",1,12,1,8,"50% 45%"],
@@ -279,7 +340,23 @@ const DISPOSICION = {
     ["selfie-b",1,12,31,9,"50% 45%"],
     ["grupo-e",1,6,40,5,"50% 45%"],["cesta",7,6,40,5,"45% 50%"],
     ["selfie-a",1,6,45,5,"50% 50%"],["grupo-a",7,6,45,5,"50% 45%"],
-    ["selfie-c",1,12,50,9,"50% 50%"]
+    ["selfie-c",1,12,50,9,"50% 50%"],
+    ["montaje",1,12,59,8,"50% 50%"],["salida-a",1,12,67,8,"50% 45%"],["salto-a",1,12,75,8,"50% 50%"],
+    ["salida-b",1,12,83,8,"50% 45%"],["salida-c",1,12,91,8,"50% 45%"],["salto-b",1,12,99,8,"50% 50%"],
+    ["piscina-ancha",1,12,107,8,"50% 50%"],["banderines",1,12,115,8,"50% 45%"],["nadando",1,12,123,8,"50% 50%"],
+    ["premio-a",1,12,131,8,"50% 40%"],["premio-b",1,12,139,8,"50% 50%"],["regalo-a",1,12,147,8,"50% 40%"],
+    ["regalo-b",1,12,155,8,"50% 45%"],["premio-c",1,12,163,8,"50% 40%"],
+    ["retrato-a",1,12,171,8,"50% 40%"],["salida-d",1,12,179,8,"50% 45%"],["piscina-c",1,12,187,8,"50% 50%"],
+    ["piscina-d",1,12,195,8,"50% 50%"],["crol",1,12,203,8,"50% 50%"],["calles",1,12,211,8,"50% 50%"],
+    ["piscina-e",1,12,219,8,"50% 50%"],["crol-b",1,12,227,8,"50% 50%"],["retrato-b",1,12,235,8,"50% 40%"],
+    ["premio-d",1,12,243,8,"50% 40%"],["retrato-c",1,12,251,8,"50% 40%"],["abrazo",1,12,259,8,"50% 40%"],
+    ["salto-c",1,12,267,8,"50% 45%"],["retrato-d",1,12,275,8,"50% 40%"],["premio-e",1,12,283,8,"50% 40%"],
+    ["entrega",1,12,291,8,"50% 45%"],
+    ["piscina-f",1,12,299,8,"50% 50%"],["piscina-g",1,12,307,8,"50% 50%"],["piscina-h",1,12,315,8,"50% 50%"],
+    ["premio-f",1,12,323,8,"50% 35%"],["premio-g",1,12,331,8,"50% 45%"],["premio-h",1,12,339,8,"50% 35%"],
+    ["nadadores-a",1,12,347,8,"50% 50%"],["grada",1,12,355,8,"50% 50%"],["selfie-d",1,12,363,9,"50% 40%"],
+    ["selfie-e",1,12,372,9,"50% 40%"],["selfie-f",1,12,381,9,"50% 40%"],["selfie-g",1,12,390,9,"50% 40%"],
+    ["redexis-adiva",1,12,399,16,"50% 30%"],["cartel-club",1,12,415,21,"50% 40%"],["cartel-adiva",1,12,436,21,"50% 30%"]
   ]
 };
 const $ = id => document.getElementById(id);
