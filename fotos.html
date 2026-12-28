@@ -209,6 +209,20 @@ body:not(.cerrada) .gate{display:none}
       <span class="pie-f">Todos juntos, antes de empezar</span>
     </button>
 
+    <section class="salida" aria-label="Vídeo: antes del pistoletazo de salida">
+      <h2>Antes del <span>pistoletazo</span> de salida</h2>
+      <p class="t">Todos alineados junto a la piscina, a punto de empezar. Dale a salida y mira cómo estaba el ambiente.</p>
+      <div class="movil">
+        <div class="pantalla" id="pantalla">
+          <video id="v-salida" playsinline preload="metadata" data-poster="video/antes-de-la-salida.jpg" aria-label="Participantes alineados junto a la piscina antes de la salida">
+            <source data-src="video/antes-de-la-salida.mp4" type="video/mp4">
+          </video>
+          <div class="rec" aria-hidden="true"><i></i>REC</div>
+          <div class="marco" aria-hidden="true"></div>
+          <button class="cuenta" id="cuenta" type="button" aria-label="Dar la salida y ver el vídeo"><span class="ini"><span class="play" aria-hidden="true"></span>Dar la salida</span></button>
+        </div>
+      </div>
+    </section>
 
     <div class="muro" id="muro" aria-label="Galería de fotos del evento. Pulsa una foto para verla grande."><div class="mosaico" id="cols"></div><div class="vistas" id="vistas" aria-hidden="true"><span id="vistas-t">0 / 58</span><i><b id="vistas-b"></b></i></div></div>
 
@@ -395,6 +409,7 @@ let rz; addEventListener("resize",()=>{ clearTimeout(rz); rz = setTimeout(constr
 let abierto = false;
 function abrirGaleria(){
   document.querySelectorAll("[data-src]").forEach(e=>{ e.src = e.dataset.src; });
+  const vv = document.getElementById("v-salida"); if(vv){ vv.poster = vv.dataset.poster; vv.load(); }
   document.body.classList.remove("cerrada");
   construirMuro(); requestAnimationFrame(bucle);
 }
@@ -574,6 +589,22 @@ fig.addEventListener("pointerup",suelta); fig.addEventListener("pointercancel",s
 fig.addEventListener("click",e=>{ if(e.target===fig) cerrar(); });
 fig.addEventListener("wheel",e=>{ if(Math.abs(e.deltaX)>Math.abs(e.deltaY) && Math.abs(e.deltaX)>30) ir(e.deltaX>0?1:-1); },{passive:true});
 
+/* Cuenta atrás y pitido de salida antes del vídeo */
+(function(){
+  const c = document.getElementById("cuenta"), v = document.getElementById("v-salida"), p = document.getElementById("pantalla");
+  let ctx = null;
+  const pit = (f,d)=>{ try{ ctx = ctx || new (window.AudioContext||window.webkitAudioContext)(); const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = "square"; o.frequency.value = f; g.gain.value = .12; o.connect(g); g.connect(ctx.destination); o.start(); g.gain.setTargetAtTime(0,ctx.currentTime+d,.02); o.stop(ctx.currentTime+d+.1); }catch(e){} };
+  const quieto = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const pausa = ms => new Promise(r=>setTimeout(r,ms));
+  c.addEventListener("click", async ()=>{
+    c.disabled = true; c.classList.add("va");
+    for(const n of ["3","2","1"]){ c.innerHTML = '<span class="num">'+n+'</span>'; c.classList.remove("va"); void c.offsetWidth; c.classList.add("va"); pit(660,.12); await pausa(quieto?600:800); }
+    c.innerHTML = '<span class="num">¡YA!</span>'; c.classList.remove("va"); void c.offsetWidth; c.classList.add("va"); c.classList.add("gun"); pit(1200,.6);
+    v.play().catch(()=>{}); await pausa(450); c.remove(); v.controls = true;
+  });
+  v.addEventListener("ended",()=>{ v.controls = true; });
+})();
 </script>
 </body>
 </html>
